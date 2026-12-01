@@ -23,7 +23,6 @@ input,textarea{font:inherit;color:inherit}
 .app{display:grid;grid-template-columns:290px 1fr;grid-template-rows:56px 1fr;height:100dvh}
 header{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--blue-800);color:#fff}
 header h1{font-size:18px;font-weight:700;letter-spacing:.01em}
-header .sub{font-size:13px;opacity:.75}
 header .sp{flex:1}
 .hbtn{padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.12);font-size:14px;font-weight:600}
 .hbtn:active{background:rgba(255,255,255,.25)}
@@ -48,8 +47,8 @@ aside{border-right:1px solid var(--line);background:#fff;display:flex;flex-direc
 /* Hauptbereich */
 main{overflow-y:auto;min-height:0;padding:18px 22px 40px}
 .empty{height:100%;display:grid;place-items:center;color:var(--muted);text-align:center;line-height:1.6}
-.head{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap}
-.head h2{font-size:26px;font-weight:800}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.head h2{font-size:24px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .head label{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px}
 .head input[type=time]{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
 .steps{display:flex;gap:6px;margin-left:auto;background:#e8eef3;padding:4px;border-radius:12px}
@@ -90,6 +89,26 @@ main{overflow-y:auto;min-height:0;padding:18px 22px 40px}
 .pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#eef2f6;color:var(--muted)}
 .pill.ok{background:var(--mint-100);color:var(--mint-700)}.pill.no{background:var(--orange-100);color:var(--orange-700)}
 
+
+/* Zeitplan-Status */
+.status{display:flex;align-items:center;gap:10px;margin-left:18px;font-size:13px}
+.badge{padding:6px 12px;border-radius:999px;font-weight:800;font-size:14px;background:var(--mint-500);color:#fff;white-space:nowrap}
+.badge.warn{background:var(--orange-500)}.badge.bad{background:#c0392b}.badge.idle{background:rgba(255,255,255,.18)}
+.stxt{opacity:.9;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:420px}
+.stxt b{font-weight:700}
+.item .tm{width:40px;text-align:right}
+.item .tm.late{color:var(--orange-700);font-weight:700}
+.item.past .nm{color:var(--muted)}
+.state{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;flex:none}
+.state.done{background:var(--mint-700)}.state.run{background:var(--orange-500);animation:pulse 1.4s infinite}.state.abs{background:#9aa8b6}
+@keyframes pulse{50%{opacity:.45}}
+.ctl{display:flex;gap:8px;align-items:center}
+.go{padding:9px 16px;border-radius:10px;background:var(--orange-500);color:#fff;font-weight:800}
+.ghost{padding:9px 12px;border-radius:10px;background:#eef2f6;color:var(--muted);font-weight:700;font-size:14px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;padding:8px 12px;border-radius:10px;background:var(--orange-100);color:var(--orange-700)}
+.timer.over{background:#fbe0dc;color:#a02c1f}
+.info{font-size:14px;color:var(--muted)}
+
 /* Dialog */
 .ov{position:fixed;inset:0;background:rgba(15,33,52,.45);display:none;place-items:center;z-index:10}
 .ov.show{display:grid}
@@ -110,15 +129,15 @@ main{overflow-y:auto;min-height:0;padding:18px 22px 40px}
 <body>
 <div class="app">
   <header>
-    <h1>Sprechtag 5.3</h1><span class="sub">Mi, 02.12.2026 · 9–12 &amp; 16–19 Uhr</span>
+    <h1>Sprechtag 5.3</h1>
+    <div class="status" id="status"></div>
     <span class="sp"></span>
-    <button class="hbtn" id="bNames">Namen</button>
+    <button class="hbtn" id="bNames">Zeitplan</button>
     <button class="hbtn" id="bExport">Export</button>
   </header>
   <aside>
     <div class="listtools">
-      <button id="sortNr" class="on">Nr.</button>
-      <button id="sortTime">Uhrzeit</button>
+      <button id="sortTime" class="on">Zeitplan</button>
       <button id="sortOpen">Offen zuerst</button>
     </div>
     <div id="list"></div>
@@ -127,8 +146,8 @@ main{overflow-y:auto;min-height:0;padding:18px 22px 40px}
 </div>
 
 <div class="ov" id="ovNames"><div class="dlg">
-  <h3>Namen der Kinder</h3>
-  <p>Ein Name pro Zeile, in der Reihenfolge der Klassenliste. Die Daten bleiben nur in diesem Browser auf diesem Gerät.</p>
+  <h3>Zeitplan bearbeiten</h3>
+  <p>Eine Zeile pro Termin: <b>Uhrzeit Name</b>, für längere Termine z.&nbsp;B. <b>17:00 van Elk (20 min)</b>. Notizen bleiben beim Namen erhalten. Die Daten liegen nur in diesem Browser auf diesem Gerät.</p>
   <textarea id="taNames"></textarea>
   <div class="row"><button class="sec" data-close>Abbrechen</button><button class="primary" id="saveNames">Übernehmen</button></div>
 </div></div>
@@ -136,19 +155,42 @@ main{overflow-y:auto;min-height:0;padding:18px 22px 40px}
 <div class="ov" id="ovExport"><div class="dlg">
   <h3>Export &amp; Sicherung</h3>
   <div class="exp">
-    <button id="eTxt"><b>Gesprächsprotokoll (.txt)</b><span>Alle Kinder mit Abfrage und Notizen, gut lesbar</span></button>
+    <button id="eTxt"><b>Gesprächsprotokoll (.txt)</b><span>Alle Termine mit Abfrage, Notizen und Uhrzeiten</span></button>
     <button id="eCsv"><b>Checkliste (.csv)</b><span>Übersichtstabelle für Excel / Numbers</span></button>
     <button id="eJson"><b>Sicherung (.json)</b><span>Vollständige Daten, wieder importierbar</span></button>
     <button id="eImp"><b>Sicherung importieren</b><span>Ersetzt die aktuellen Daten auf diesem Gerät</span></button>
   </div>
   <input type="file" id="fileImp" accept=".json,application/json" hidden>
-  <div class="row"><button class="sec danger" id="eReset">Alles löschen</button><button class="sec" data-close>Schließen</button></div>
+  <div class="row"><button class="sec danger" id="eReset">Auf Standard-Zeitplan zurücksetzen</button><button class="sec" data-close>Schließen</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
 
 <script>
-const KEY='sprechtag53-v1';
-const N=27;
+const KEY='sprechtag53-v2';
+const DEFAULT_PLAN=`9:00 Svirhun
+9:20 Tunc
+9:30 Noetzel
+10:00 Ewers
+10:10 Meyer
+10:30 Kaya
+11:00 Berber
+15:50 Schwarz
+16:00 Aljabbarin
+16:10 Steil
+16:20 Borzov
+16:30 Graf
+16:40 Haj Khalil
+16:50 Koeta
+17:00 van Elk (20 min)
+17:20 Moritz
+17:30 Mika
+17:40 Sippel
+17:50 Ryzhkova
+18:00 Bah
+18:10 Cisse
+18:20 Abdalla
+18:30 Hyllus`;
+const SLOT=10;
 const CHECKS=[
   {id:'iserv',  lab:'IServ-Zugang',   sub:'Elternmodul'},
   {id:'untis',  lab:'WebUntis',       sub:'Elternzugang'},
@@ -178,38 +220,92 @@ const QS=[
     AR:'ماذا يمكننا أن نفعل معًا لمساعدة الطفل على مواصلة النمو والتطور في مدرستنا؟'}}
 ];
 
-function blank(i){return {nr:i+1,name:'',time:'',checks:{},cnotes:{},lang:'DE',notes:{},misc:'',done:false}}
-function fresh(){return {kids:Array.from({length:N},(_,i)=>blank(i)),sel:0,step:'abfrage',sort:'nr'}}
+function blank(){return {name:'',time:'',dur:SLOT,checks:{},cnotes:{},lang:'DE',notes:{},misc:'',done:false,absent:false,start:null,end:null}}
+function parsePlan(txt){
+  return txt.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
+    const m=l.match(/^(\d{1,2}[:.]\d{2})?\s*(.*?)\s*(?:\((\d+)\s*min\.?\))?$/i);
+    return {time:m[1]?m[1].replace('.',':').padStart(5,'0'):'',name:m[2]||'',dur:m[3]?+m[3]:SLOT};
+  });
+}
+const mins=t=>{if(!t)return 9999;const[h,m]=t.split(':').map(Number);return h*60+m};
+const msMin=ms=>{const d=new Date(ms);return d.getHours()*60+d.getMinutes()+d.getSeconds()/60};
+const nowMin=()=>msMin(Date.now());
+const tt=t=>(t||'').replace(/^0/,'');
+const clock=ms=>new Date(ms).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+function sortKids(){S.kids.sort((a,b)=>mins(a.time)-mins(b.time))}
+function fresh(){const s={kids:parsePlan(DEFAULT_PLAN).map(p=>Object.assign(blank(),p)),sel:0,step:'abfrage',sort:'time'};return s}
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
 if(!Array.isArray(S.kids)) S=fresh();
 let saveT;
-function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Speichern nicht möglich – bitte exportieren!')}},250)}
-function flush(){clearTimeout(saveT);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){clearTimeout(saveT);saveT=setTimeout(flush,250)}
+function flush(){clearTimeout(saveT);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Speichern nicht möglich – bitte exportieren!')}}
 addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
-function nm(k){return k.name||('Kind '+String(k.nr).padStart(2,'0'))}
+const nm=k=>k.name||'(ohne Name)';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1800)}
+const running=()=>S.kids.find(k=>k.start&&!k.done&&!k.absent);
+const pending=k=>!k.done&&!k.absent&&!k.start;
+const openCount=k=>CHECKS.filter(c=>k.checks[c.id]!=='ok').length;
 
-function openCount(k){return CHECKS.filter(c=>k.checks[c.id]!=='ok').length}
+/* Zeitplan-Status: Verzug = wann wir frei sind minus geplanter Beginn des nächsten Termins */
+function calcStatus(){
+  const now=nowMin(), run=running();
+  const sched=S.kids.filter(k=>k.time).sort((a,b)=>mins(a.time)-mins(b.time));
+  // Nachmittags zählen offene Vormittagstermine nicht mehr (vermutlich nicht erschienen)
+  const block=now>=12*60+15?12*60+15:0;
+  const next=sched.find(k=>pending(k)&&k!==run&&mins(k.time)>=block);
+  if(!run&&!next) return {state:'end'};
+  const free=run?Math.max(now,msMin(run.start)+run.dur):now;
+  const target=next?mins(next.time):mins(run.time)+run.dur;
+  return {state:'live',delay:free-target,run,next,now};
+}
+function renderStatus(){
+  const st=calcStatus();let h='';
+  if(st.state==='end'){h='<span class="badge">Alle Termine erledigt</span>'}
+  else{
+    const d=Math.round(st.delay);
+    const cls=d>10?'bad':d>2?'warn':'';
+    const lab=d>2?`+${d} min Verzug`:d<-2&&st.run?`${-d} min Puffer`:'Im Zeitplan';
+    h=`<span class="badge ${cls}">${lab}</span><span class="stxt">`;
+    if(st.run) h+=`Jetzt: <b>${esc(nm(st.run))}</b> · `;
+    if(st.next) h+=`Nächster: <b>${esc(nm(st.next))}</b> ${tt(st.next.time)}`;
+    h+='</span>';
+  }
+  $('#status').innerHTML=h;
+}
 function renderList(){
   let ks=S.kids.map((k,i)=>({k,i}));
-  if(S.sort==='time') ks.sort((a,b)=>(a.k.time||'99')<(b.k.time||'99')?-1:(a.k.time||'99')>(b.k.time||'99')?1:a.i-b.i);
-  if(S.sort==='open') ks.sort((a,b)=>(a.k.done-b.k.done)||(openCount(b.k)-openCount(a.k))||a.i-b.i);
-  $('#list').innerHTML=ks.map(({k,i})=>`<button class="item ${i===S.sel?'active':''}" data-i="${i}">
-    <span class="nr">${String(k.nr).padStart(2,'0')}</span>
-    <span class="nm">${esc(nm(k))}</span>
-    ${k.time?`<span class="tm">${esc(k.time)}</span>`:''}
-    <span class="dots">${CHECKS.map(c=>`<span class="dot ${k.checks[c.id]||''}"></span>`).join('')}</span>
-    <span class="done-mark ${k.done?'on':''}">${k.done?'✓':''}</span></button>`).join('');
-  ['nr','time','open'].forEach(s=>$('#sort'+{nr:'Nr',time:'Time',open:'Open'}[s]).classList.toggle('on',S.sort===s));
+  if(S.sort==='open') ks.sort((a,b)=>((a.k.done||a.k.absent)-(b.k.done||b.k.absent))||(mins(a.k.time)-mins(b.k.time)));
+  const now=nowMin();
+  $('#list').innerHTML=ks.map(({k,i})=>{
+    const late=pending(k)&&k.time&&mins(k.time)<now-2;
+    const st=k.absent?'<span class="state abs">✕</span>':k.done?'<span class="state done">✓</span>':k.start?'<span class="state run">●</span>':'<span class="state"></span>';
+    return `<button class="item ${i===S.sel?'active':''} ${k.done||k.absent?'past':''}" data-i="${i}">
+    <span class="tm ${late?'late':''}">${esc(tt(k.time))}</span>
+    <span class="nm">${esc(nm(k))}${k.dur!==SLOT?` <small style="color:var(--muted);font-weight:400">${k.dur}′</small>`:''}</span>
+    <span class="dots">${CHECKS.map(c=>`<span class="dot ${k.checks[c.id]||''}"></span>`).join('')}</span>${st}</button>`}).join('');
+  $('#sortTime').classList.toggle('on',S.sort==='time');$('#sortOpen').classList.toggle('on',S.sort==='open');
+}
+function ctlHTML(k){
+  if(k.absent) return `<span class="info">Nicht erschienen</span><button class="ghost" data-act="unabsent">rückgängig</button>`;
+  if(k.done) return `<span class="info">${k.start?`${clock(k.start)}–${clock(k.end)} Uhr (${Math.max(1,Math.round((k.end-k.start)/60000))} min)`:'abgeschlossen'}</span>`;
+  if(k.start) return `<span class="timer" id="timer"></span>`;
+  return `<button class="go" data-act="start">▶ Gespräch starten</button><button class="ghost" data-act="absent">nicht da</button>`;
+}
+function renderTimer(){
+  const k=S.kids[S.sel],t=$('#timer');if(!t||!k||!k.start)return;
+  const s=Math.floor((Date.now()-k.start)/1000);
+  t.textContent=`läuft ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} / ${k.dur}:00`;
+  t.classList.toggle('over',s>k.dur*60);
 }
 function renderMain(){
   const k=S.kids[S.sel];
-  if(!k){$('#main').innerHTML='<div class="empty">Kind links auswählen</div>';return}
+  if(!k){$('#main').innerHTML='<div class="empty">Termin links auswählen</div>';return}
   let h=`<div class="head"><h2>${esc(nm(k))}</h2>
-    <label>Uhrzeit <input type="time" id="fTime" value="${esc(k.time)}" step="300"></label>
+    <label><input type="time" id="fTime" value="${esc(k.time)}" step="300"></label>
+    <div class="ctl" id="ctl">${ctlHTML(k)}</div>
     <div class="steps"><button data-step="abfrage" class="${S.step==='abfrage'?'on':''}">1 Abfrage</button><button data-step="gespraech" class="${S.step==='gespraech'?'on':''}">2 Gespräch</button></div></div>`;
   if(S.step==='abfrage'){
     h+=`<div class="checks">${CHECKS.map(c=>{const v=k.checks[c.id]||'';return `<div class="crow">
@@ -227,38 +323,64 @@ function renderMain(){
     <div class="misc"><textarea id="fMisc" placeholder="Sonstiges / Vereinbarungen …">${esc(k.misc)}</textarea>
       <button class="primary ${k.done?'done':''}" id="bDone">${k.done?'✓ Gespräch geführt':'Gespräch abschließen'}</button></div>`;
   }
-  $('#main').innerHTML=h;
+  $('#main').innerHTML=h;renderTimer();
 }
-function render(){renderList();renderMain()}
+function render(){renderStatus();renderList();renderMain()}
+function startKid(k){
+  const r=running();
+  if(r&&r!==k){r.done=true;r.end=Date.now();toast(nm(r)+' automatisch abgeschlossen')}
+  k.start=Date.now();k.absent=false;
+}
+function selectNext(){
+  const st=calcStatus();if(st.next){S.sel=S.kids.indexOf(st.next);S.step='abfrage'}
+}
 
 /* Ereignisse */
 $('#list').addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;S.sel=+b.dataset.i;S.step='abfrage';save();render();$('#main').scrollTop=0});
-['Nr','Time','Open'].forEach(s=>$('#sort'+s).onclick=()=>{S.sort=s.toLowerCase();save();renderList()});
+$('#sortTime').onclick=()=>{S.sort='time';save();renderList()};
+$('#sortOpen').onclick=()=>{S.sort='open';save();renderList()};
 $('#main').addEventListener('click',e=>{
   const k=S.kids[S.sel];const t=e.target;
-  const st=t.closest('[data-step]');if(st){S.step=st.dataset.step;save();renderMain();$('#main').scrollTop=0;return}
-  const sb=t.closest('.seg button');if(sb){const c=sb.parentElement.dataset.c;k.checks[c]=k.checks[c]===sb.dataset.v?'':sb.dataset.v;save();render();return}
+  const act=t.closest('[data-act]');
+  if(act){const a=act.dataset.act;
+    if(a==='start'){startKid(k)}
+    if(a==='absent'){k.absent=true;selectNext();toast(nm(k)+': nicht erschienen')}
+    if(a==='unabsent'){k.absent=false}
+    save();render();return}
+  const st=t.closest('[data-step]');if(st){S.step=st.dataset.step;if(st.dataset.step==='gespraech'&&!k.start&&!k.done&&!k.absent)startKid(k);save();render();$('#main').scrollTop=0;return}
+  const sb=t.closest('.seg button');if(sb){const c=sb.parentElement.dataset.c;k.checks[c]=k.checks[c]===sb.dataset.v?'':sb.dataset.v;if(!k.start&&!k.done&&!k.absent)startKid(k);save();render();return}
   const lb=t.closest('[data-lang]');if(lb){k.lang=lb.dataset.lang;save();renderMain();return}
-  if(t.closest('#bDone')){k.done=!k.done;save();render();if(k.done)toast('Gespeichert: '+nm(k))}
+  if(t.closest('#bDone')){
+    if(k.done){k.done=false;k.end=null}
+    else{k.done=true;k.end=Date.now();toast('Abgeschlossen: '+nm(k));selectNext();$('#main').scrollTop=0}
+    save();render()}
 });
 $('#main').addEventListener('input',e=>{
   const k=S.kids[S.sel];const t=e.target;
-  if(t.id==='fTime'){k.time=t.value;save();renderList()}
+  if(t.id==='fTime'){k.time=t.value;save();renderList();renderStatus()}
   else if(t.dataset.cn){k.cnotes[t.dataset.cn]=t.value;save()}
   else if(t.dataset.q){k.notes[t.dataset.q]=t.value;save()}
   else if(t.id==='fMisc'){k.misc=t.value;save()}
 });
+setInterval(()=>{renderStatus();renderTimer()},1000);
+setInterval(renderList,30000);
 
 /* Dialoge */
 function ov(id,on){$(id).classList.toggle('show',on)}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.ov').classList.remove('show'));
 document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('show')}));
-$('#bNames').onclick=()=>{$('#taNames').value=S.kids.map(k=>k.name).join('\n').replace(/\n+$/,'');ov('#ovNames',true)};
+$('#bNames').onclick=()=>{
+  $('#taNames').value=S.kids.map(k=>`${k.time?k.time.replace(/^0/,''):''} ${k.name}${k.dur!==SLOT?` (${k.dur} min)`:''}`.trim()).join('\n');
+  ov('#ovNames',true)};
 $('#saveNames').onclick=()=>{
-  const lines=$('#taNames').value.split('\n').map(s=>s.trim());
-  S.kids.forEach((k,i)=>k.name=lines[i]||'');
-  for(let i=N;i<lines.length;i++) if(lines[i]){const b=blank(S.kids.length);b.name=lines[i];S.kids.push(b)}
-  save();render();ov('#ovNames',false);toast('Namen übernommen');
+  const cur=S.kids[S.sel];const pool=[...S.kids];
+  S.kids=parsePlan($('#taNames').value).map(p=>{
+    const j=pool.findIndex(k=>k.name===p.name);
+    const k=j>=0?pool.splice(j,1)[0]:blank();
+    return Object.assign(k,p);
+  });
+  sortKids();S.sel=Math.max(0,S.kids.indexOf(cur));
+  save();render();ov('#ovNames',false);toast('Zeitplan übernommen');
 };
 $('#bExport').onclick=()=>ov('#ovExport',true);
 
@@ -269,12 +391,14 @@ function dl(name,content,type){
 }
 const stamp=()=>new Date().toISOString().slice(0,10);
 const lbl=v=>v==='ok'?'ok':v==='no'?'fehlt':'offen';
+const stateTxt=k=>k.absent?'nicht erschienen':k.done?'geführt':k.start?'läuft':'offen';
 $('#eTxt').onclick=()=>{
   let o=`SPRECHTAG 5.3 – Mi, 02.12.2026\nExport: ${new Date().toLocaleString('de-DE')}\n`;
   S.kids.forEach(k=>{
-    const has=k.done||Object.values(k.checks).some(Boolean)||Object.values(k.notes).some(Boolean)||k.misc;
-    o+=`\n${'='.repeat(50)}\n${String(k.nr).padStart(2,'0')} ${nm(k)}${k.time?' · '+k.time+' Uhr':''}${k.done?' · Gespräch geführt':''}\n`;
-    if(!has){o+='(keine Einträge)\n';return}
+    o+=`\n${'='.repeat(50)}\n${k.time||'--:--'}  ${nm(k)} · ${stateTxt(k)}`;
+    if(k.start) o+=` · ${clock(k.start)}${k.end?'–'+clock(k.end):''} Uhr`;
+    o+='\n';
+    if(k.absent) return;
     o+='\nABFRAGE\n'+CHECKS.map(c=>`  ${c.lab}${c.sub?' ('+c.sub+')':''}: ${lbl(k.checks[c.id])}${k.cnotes[c.id]?' – '+k.cnotes[c.id]:''}`).join('\n')+'\n';
     o+='\nGESPRÄCH'+(k.lang!=='DE'?` (Zweitsprache ${k.lang})`:'')+'\n';
     QS.forEach(q=>{o+=`\n${q.tag}: ${q.t.DE}\n${(k.notes[q.id]||'–').replace(/^/gm,'  ')}\n`});
@@ -284,8 +408,8 @@ $('#eTxt').onclick=()=>{
 };
 $('#eCsv').onclick=()=>{
   const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
-  const head=['Nr','Name','Uhrzeit',...CHECKS.flatMap(c=>[c.lab,c.lab+' Notiz']),'Gespräch geführt'];
-  const rows=S.kids.map(k=>[k.nr,nm(k),k.time,...CHECKS.flatMap(c=>[lbl(k.checks[c.id]),k.cnotes[c.id]||'']),k.done?'ja':'nein']);
+  const head=['Termin','Name','Status','Beginn','Ende',...CHECKS.flatMap(c=>[c.lab,c.lab+' Notiz'])];
+  const rows=S.kids.map(k=>[k.time,nm(k),stateTxt(k),k.start?clock(k.start):'',k.end?clock(k.end):'',...CHECKS.flatMap(c=>[lbl(k.checks[c.id]),k.cnotes[c.id]||''])]);
   dl(`sprechtag-5-3-checkliste-${stamp()}.csv`,'﻿'+[head,...rows].map(r=>r.map(q).join(';')).join('\r\n'),'text/csv;charset=utf-8');
 };
 $('#eJson').onclick=()=>dl(`sprechtag-5-3-sicherung-${stamp()}.json`,JSON.stringify(S,null,1),'application/json');
@@ -298,7 +422,7 @@ $('#fileImp').onchange=async e=>{
   catch(err){toast('Datei nicht lesbar')}
   e.target.value='';
 };
-$('#eReset').onclick=()=>{if(confirm('Wirklich alle Daten auf diesem Gerät löschen? Vorher exportieren!')){S=fresh();save();render();ov('#ovExport',false)}};
+$('#eReset').onclick=()=>{if(confirm('Alle Notizen löschen und den Standard-Zeitplan laden? Vorher exportieren!')){S=fresh();save();render();ov('#ovExport',false)}};
 
 render();
 </script>
