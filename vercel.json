@@ -25,6 +25,11 @@
       "source": "/expedition",
       "destination": "/expedition/",
       "permanent": false
+    },
+    {
+      "source": "/sprechtag",
+      "destination": "/sprechtag/",
+      "permanent": false
     }
   ]
 }
