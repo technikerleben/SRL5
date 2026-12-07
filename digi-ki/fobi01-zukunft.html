@@ -863,6 +863,8 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
 .bildsplit .kw-list.mid{gap:18px}
 .bildsplit.oben .kibild img{width:700px}
 .slide .h.ueber{margin-bottom:30px}
+.bildsplit .numbered li{padding-left:84px;text-indent:-84px}
+.bildsplit .numbered li::before{text-indent:0}
 .zahlen{display:grid;gap:34px;margin-top:10px}
 .zahlen .z{font:400 130px/1 Gagalin,sans-serif;color:var(--navy);margin:0}
 .zahlen .z.neg{color:var(--rust-dark)}
@@ -1077,11 +1079,16 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
 <section class="slide seq" data-part="2" data-title="Keine Vorhersagen" data-cam="off">
   <p class="label">Strategic Foresight</p>
   <h2 class="h">Szenarien sind keine <em>Vorhersagen.</em></h2>
-  <ol class="kw-list mid numbered">
+  <div class="bildsplit quer oben">
+    <div>
+      <ol class="kw-list mid numbered">
     <li class="kw step">Mehrere plausible Zukünfte denken</li>
     <li class="kw step">Folgen für Lernen und Lehren durchspielen</li>
     <li class="kw step">Grenzen abstecken: <em>vorsichtigste</em> und <em>weitreichendste</em> Entwicklung</li>
   </ol>
+    </div>
+    <figure class="kibild quer"><img src="assets/bilder/ki-07-weggabelung.webp" alt="Bleistiftzeichnung: Ein Mädchen mit Rucksack steht vor einer Landschaft, in der sich der Weg in mehrere Pfade teilt; einer ist mit einer roten Linie markiert."><figcaption>Bild: KI-generiert</figcaption></figure>
+  </div>
   <div class="notes"><ul><li>In der Bildung arbeitet vor allem die OECD seit über 20 Jahren mit Szenarien, angefangen mit „Schooling for Tomorrow“ 2001.</li><li>Szenarien haben keinen Wert an sich – erst das Gespräch über sie macht sie wertvoll.</li></ul></div>
 </section>
 
@@ -1458,14 +1465,19 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <div class="notes"><ul><li>Eine ehrliche Einordnung des Forschungsstands.</li></ul></div>
 </section>
 
-<section class="slide effect" data-part="8" data-title="Der Forschungsstand" data-cam="off">
-  <p class="label">Stanford · Forschungsagenda 2026</p>
-  <div class="hero"><p class="hero-n">1.600+</p><p class="hero-t">Studien zu KI in Schulen – nur <em>wenige</em> liefern belastbare Kausalbelege.</p></div>
-  <ul class="kw-list mid dotted" style="margin-top:60px">
-    <li class="kw step"><span>Langzeitwirkungen sind kaum untersucht.</span></li>
-    <li class="kw step"><span>Der Platz von KI soll <em>verdient</em>, nicht vorausgesetzt werden.</span></li>
-  </ul>
-  <p class="src" style="margin-top:30px">Robinson, Agnew &amp; Loeb (2026), SCALE Stanford · Walker et al. (2026), Evidence Review Nov. 2026</p>
+<section class="slide seq" data-part="8" data-title="Der Forschungsstand" data-cam="off">
+  <div class="bildsplit">
+    <figure class="kibild hoch"><img src="assets/bilder/ki-08-studienstapel.webp" alt="Bleistiftzeichnung: Eine Forscherin prüft mit einer Lupe einen hohen Stapel Studien; nur wenige Blätter darin sind rot markiert."><figcaption>Bild: KI-generiert</figcaption></figure>
+    <div>
+      <p class="label">Stanford · Forschungsagenda 2026</p>
+      <div class="zahlen"><div><p class="z neg">1.600+</p><small>Studien zu KI in Schulen – nur <b style="color:var(--rust-dark)">wenige</b> liefern belastbare Kausalbelege.</small></div></div>
+      <ul class="kw-list mid dotted" style="margin-top:44px">
+        <li class="kw step"><span>Langzeitwirkungen sind kaum untersucht.</span></li>
+        <li class="kw step"><span>Der Platz von KI soll <em>verdient</em>, nicht vorausgesetzt werden.</span></li>
+      </ul>
+      <p class="src" style="margin-top:30px">Robinson, Agnew &amp; Loeb (2026), SCALE Stanford · Walker et al. (2026), Evidence Review Nov. 2026</p>
+    </div>
+  </div>
   <div class="notes"><ul><li>Die Stanford-Agenda fordert: Auch Null- und Negativbefunde sind wertvoll.</li></ul></div>
 </section>
 
