@@ -869,6 +869,67 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
 .zahlen small{display:block;font:600 28px/1.2 "Glacial Indifference",sans-serif;color:var(--muted);margin-top:6px}
 .read .bildsplit,.read .bildsplit.quer{grid-template-columns:1fr}
 .read .kibild img{width:100%;height:auto}
+
+/* Korridor-Navigator (Kapitel-Startfolien) */
+.knav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:900px;margin-top:46px}
+.knav i{font-style:normal;display:flex;align-items:center;gap:10px;height:62px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:#fff;font:700 19px/1.1 "Glacial Indifference",sans-serif;color:var(--muted)}
+.knav i b{font:400 30px/1 Gagalin,sans-serif;color:var(--slate-mid)}
+.knav i.reach{background:var(--rust-pale);border-color:var(--rust-pale);color:var(--rust-dark)}
+.knav i.reach b{color:var(--rust-dark)}
+.knav i.on{background:var(--rust-dark);border-color:var(--rust-dark);color:#fff}
+.knav i.on b{color:#fff}
+.knav.all i{border-color:var(--slate-pale);color:var(--navy)}
+.knav.all i b{color:var(--navy)}
+.knav-ends{grid-column:1/-1;display:flex;justify-content:space-between;font:700 16px "Glacial Indifference",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);padding:4px 2px 0}
+.knav-ends span:last-child{color:var(--rust-dark)}
+.slide.active .knav i{animation:kin .5s var(--ease) both;animation-delay:calc(var(--k)*90ms + 400ms)}
+@keyframes kin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* Zeitleiste */
+.zl{position:relative;height:330px;max-width:1360px;margin-top:6px}
+.zl-axis{position:absolute;left:0;right:0;top:160px;height:6px;border-radius:3px;background:var(--slate-pale)}
+.zl-ki{position:absolute;top:0;bottom:0;left:56%;right:0;border-radius:3px;background:var(--rust-dark);transform-origin:left center;transform:scaleX(0);transition:transform .9s var(--ease)}
+.zl:has(.ki:not(.hidden)) .zl-ki{transform:none}
+.zl-break{position:absolute;top:146px;width:22px;height:34px;margin-left:-11px;background:#fff;border-left:3px solid var(--slate-mid);border-right:3px solid var(--slate-mid);transform:skewX(-18deg)}
+.zl-ev{position:absolute;width:330px;margin-left:-165px;text-align:center}
+.zl-ev::before{content:"";position:absolute;left:50%;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;border:5px solid var(--navy)}
+.zl-ev.up{bottom:194px}.zl-ev.up::before{bottom:-46px}
+.zl-ev.down{top:186px}.zl-ev.down::before{top:-38px}
+.zl-ev.ki::before{border-color:var(--rust-dark);background:var(--rust-dark)}
+.zl-ev.start{margin-left:-60px;text-align:left}.zl-ev.start::before{left:60px}
+.zl-ev.end{width:400px;margin-left:-340px;text-align:right}.zl-ev.end::before{left:340px}
+.zl-ev b{display:block;font:400 44px/1 Gagalin,sans-serif;color:var(--navy);margin-bottom:6px}
+.zl-ev.ki b{color:var(--rust-dark)}
+.zl-ev span{display:block;font:600 24px/1.25 "Glacial Indifference",sans-serif;color:var(--ink)}
+.zl-ev.up span{margin-bottom:6px}
+/* Wachsende Evidenz */
+.ev{display:grid;grid-template-columns:220px 220px 1fr;gap:0 60px;align-items:end;height:400px;max-width:1360px}
+.ev-col{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.ev-bar{height:calc(var(--h) * .62);background:var(--slate-mid);border-radius:12px 12px 0 0;transform-origin:bottom;animation:barup .9s var(--ease) both .3s}
+.ev-col.hot .ev-bar{background:var(--rust-dark)}
+.ev-n{font:400 84px/1 Gagalin,sans-serif;color:var(--navy);margin:14px 0 0;text-align:center}
+.ev-col.hot .ev-n{color:var(--rust-dark)}
+.ev-t{font:700 22px "Glacial Indifference",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:6px 0 0;text-align:center}
+.ev-say{align-self:center;font-size:44px!important;max-width:760px}
+@keyframes barup{from{transform:scaleY(0)}to{transform:none}}
+.ev-col.step.hidden .ev-bar{animation:none}
+/* Zwei Geschwindigkeiten */
+.gesch{width:1360px;height:420px;overflow:visible}
+.gesch .ax{fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round}
+.gesch .axt{font:700 18px "Glacial Indifference",sans-serif;letter-spacing:.14em;text-transform:uppercase;fill:var(--muted)}
+.gesch .cyc-line{fill:none;stroke-width:9;stroke-linecap:round}
+.gesch .tech{stroke:var(--rust-dark)}.gesch .inst{stroke:var(--navy)}
+.gesch g:not(.step) .cyc-line{stroke-dasharray:1;stroke-dashoffset:1}
+.slide.active .gesch g:not(.step) .cyc-line{animation:draw 1.2s var(--ease) both .35s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.gesch .ct{font:700 30px "Glacial Indifference",sans-serif}
+.gesch text.tech{fill:var(--rust-dark)}.gesch text.inst{fill:var(--navy)}
+.gesch .luecke{fill:var(--rust-pale);opacity:.7}
+.gesch .lt{font:400 46px Gagalin,sans-serif;fill:var(--rust-dark)}
+.read .gesch{width:100%;height:auto}.read .gesch .cyc-line{stroke-dashoffset:0!important;animation:none!important}
+.read .zl{height:auto}.read .zl-axis,.read .zl-break,.read .zl-ev::before{display:none}.read .zl-ev{position:static;width:auto;margin:0 0 18px!important;text-align:left!important}
+.read .ev{height:auto;grid-template-columns:1fr 1fr}.read .ev-say{grid-column:1/-1}.read .ev-bar{height:120px}
+.read .knav{width:100%}
+@media print{.gesch .cyc-line{stroke-dashoffset:0!important}.zl-ki{transform:none!important}}
 </style>
 </head>
 <body>
@@ -1009,6 +1070,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <p class="chap-no">1</p>
   <p class="label">Kapitel 1 von 7 · KI und die Zukunft der Lernkultur</p>
   <h2 class="h">Wie Zukunfts&shy;forschung<br><em>arbeitet.</em></h2>
+  <div class="knav" data-on="all" aria-hidden="true"></div>
   <div class="notes"><ul><li>Was Szenarien leisten – und welche es zu Schule und KI gibt.</li></ul></div>
 </section>
 
@@ -1032,6 +1094,22 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   </div>
   <p class="kw step punch" style="margin-top:56px!important">Je weiter rechts, desto wichtiger die Kennzeichnung.</p>
   <div class="notes"><ul><li>Diese drei Ebenen halte ich im ganzen Video auseinander.</li></ul></div>
+</section>
+
+<section class="slide" data-part="2" data-title="Zeitleiste" data-cam="off">
+  <p class="label">Zukunftsforschung zur Schule</p>
+  <h2 class="h m">Lange Ruhe, dann <em>Verdichtung.</em></h2>
+  <div class="zl">
+    <div class="zl-axis"><i class="zl-ki"></i></div>
+    <span class="zl-break" style="left:15%"></span>
+    <div class="zl-ev up start" style="left:5%"><b>2001</b><span>OECD: erste Szenarien „Schooling for Tomorrow“</span></div>
+    <div class="zl-ev down step" style="left:25%"><b>2020</b><span>OECD: vier Szenarien für 2040</span></div>
+    <div class="zl-ev up ki step" style="left:56%"><b>Nov. 2022</b><span>ChatGPT erscheint</span></div>
+    <div class="zl-ev down step" style="left:78.6%"><b>2025</b><span>Bastani et al. · EdTech Hub · Wieczorek</span></div>
+    <div class="zl-ev up end step" style="left:89%"><b>2026</b><span>EDUsummIT · Stanford-Agenda und Evidence Review</span></div>
+  </div>
+  <p class="src">Zeitachse ab 2019 maßstäblich, davor verkürzt</p>
+  <div class="notes"><ul><li>Die OECD denkt seit über 20 Jahren in Szenarien über Schule nach.</li><li>Klick 1: 2020 die vier Szenarien – vor ChatGPT.</li><li>Klick 2: Ende 2022 kommt ChatGPT. Ab hier ist die Linie rot: KI prägt das Feld.</li><li>Klick 3–4: In zwei Jahren entstehen mehr Studien und Szenarien als im Jahrzehnt davor.</li></ul></div>
 </section>
 
 <section class="slide" data-part="2" data-title="Vier Zukünfte" data-cam="off">
@@ -1076,6 +1154,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <p class="chap-no">2</p>
   <p class="label">Kapitel 2 von 7 · Stufe 1</p>
   <h2 class="h">Lower Boundary:<br>KI als <em>Werkzeug.</em></h2>
+  <div class="knav" data-on="1" aria-hidden="true"></div>
   <div class="notes"><ul><li>Die vorsichtigste Entwicklung – und warum sie schon begonnen hat.</li></ul></div>
 </section>
 
@@ -1137,6 +1216,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <p class="chap-no">3</p>
   <p class="label">Kapitel 3 von 7 · Stufen 2 und 3</p>
   <h2 class="h">Lernassistent und<br>neuer <em>Unterricht.</em></h2>
+  <div class="knav" data-on="2 3" aria-hidden="true"></div>
   <div class="notes"><ul><li>Was ein persönlicher KI-Lernassistent verändern könnte – und was die Forschung dazu weiß.</li></ul></div>
 </section>
 
@@ -1177,6 +1257,18 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <div class="notes"><ul><li>In der Übung helfen beide KI-Varianten deutlich.</li><li>Klick 1–2: In der Prüfung ohne KI schneidet die Chatbot-Gruppe schlechter ab als die Gruppe ohne KI.</li><li>Klick 3: Beim Tutor ist der negative Effekt weitgehend abgemildert. Die Gestaltung macht den Unterschied.</li></ul></div>
 </section>
 
+<section class="slide" data-part="4" data-title="Wachsende Evidenz" data-cam="off">
+  <p class="label">Stanford Evidence Review · Studien mit kausalem Design</p>
+  <h2 class="h m">Die Evidenz <em>wächst.</em></h2>
+  <div class="ev">
+    <div class="ev-col"><div class="ev-bar" style="--h:38%"></div><p class="ev-n">20</p><p class="ev-t">März 2026</p></div>
+    <div class="ev-col step hot"><div class="ev-bar" style="--h:100%"></div><p class="ev-n"><span class="count" data-to="52" data-dec="0">52</span></p><p class="ev-t">November 2026</p></div>
+    <p class="kw step ev-say">In acht Monaten mehr als <em>verdoppelt</em> – und trotzdem noch ein junges Feld.</p>
+  </div>
+  <p class="src">Walker et al. (2026): The Evidence Base on AI in K-12. SCALE Initiative, Stanford · gezählt werden nur Studien mit kausalem Design</p>
+  <div class="notes"><ul><li>Stanford sammelt laufend Studien, die Ursache und Wirkung belastbar prüfen.</li><li>Klick 1: Im November sind es 52. Klick 2: Das ist viel Bewegung – aber noch wenig für sichere Aussagen.</li><li>Nicht mit den über 1.600 Studien aus Kapitel 7 verrechnen: anders gezählt.</li></ul></div>
+</section>
+
 <section class="slide seq" data-part="4" data-title="Was 52 Studien zeigen" data-cam="off">
   <div class="bildsplit">
     <figure class="kibild hoch"><img src="assets/bilder/ki-02-lernassistent.webp" alt="Bleistiftzeichnung: Ein Mädchen rechnet im Heft; eine rote Linie führt vom Tablet zu einem Fragezeichen im Heft – ein Hinweis, keine Lösung."><figcaption>Bild: KI-generiert</figcaption></figure>
@@ -1211,6 +1303,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <p class="chap-no">4</p>
   <p class="label">Kapitel 4 von 7 · Stufe 4</p>
   <h2 class="h">Schule als<br><em>Lernzentrum.</em></h2>
+  <div class="knav" data-on="4" aria-hidden="true"></div>
   <div class="notes"><ul><li>Nicht nur der Unterricht ändert sich, sondern die Organisation. Ein ausdrückliches OECD-Szenario.</li></ul></div>
 </section>
 
@@ -1261,6 +1354,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <p class="chap-no">5</p>
   <p class="label">Kapitel 5 von 7 · Stufe 5</p>
   <h2 class="h">Upper Boundary:<br>Lernen ohne <em>Schule.</em></h2>
+  <div class="knav" data-on="5" aria-hidden="true"></div>
   <div class="notes"><ul><li>Die weitreichendste Zukunft, die die Forschung ernsthaft durchdenkt.</li></ul></div>
 </section>
 
@@ -1313,6 +1407,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <p class="chap-no">6</p>
   <p class="label">Kapitel 6 von 7</p>
   <h2 class="h">Chancen und<br><em>Risiken.</em></h2>
+  <div class="knav" data-on="all" aria-hidden="true"></div>
   <div class="notes"><ul><li>Die Upper Boundary der Technik ist kein pädagogischer Best Case.</li></ul></div>
 </section>
 
@@ -1359,6 +1454,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <p class="chap-no">7</p>
   <p class="label">Kapitel 7 von 7</p>
   <h2 class="h">Wie belastbar ist<br>das <em>alles?</em></h2>
+  <div class="knav" data-on="all" aria-hidden="true"></div>
   <div class="notes"><ul><li>Eine ehrliche Einordnung des Forschungsstands.</li></ul></div>
 </section>
 
@@ -1374,14 +1470,18 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
 </section>
 
 <section class="slide" data-part="8" data-title="Zwei Geschwindigkeiten" data-cam="off">
-  <p class="label">Technik und Institutionen</p>
+  <p class="label">Technik und Institutionen · schematisch</p>
   <h2 class="h m">Zwei <em>Geschwindigkeiten.</em></h2>
-  <div class="lanes c2">
-    <div class="step"><b>Technik: schnell</b><span class="t">Vieles aus den Stufen 2 und 3 ist heute schon machbar.</span></div>
-    <div class="step hot"><b>Institutionen: langsam</b><span class="t">Lehrpläne, Prüfungen und Schulstrukturen ändern sich über Jahre.</span></div>
-  </div>
-  <p class="kw step punch" style="margin-top:56px!important">Machbar heißt nicht umgesetzt – und umgesetzt heißt nicht wirksam.</p>
-  <div class="notes"><ul><li>Darum ist der Korridor eine Spannweite des Möglichen, keine Zeitleiste.</li></ul></div>
+  <svg class="gesch" viewBox="0 0 1360 420" role="img" aria-label="Schematische Darstellung: Die Kurve der Technik steigt steil, die Kurve der Institutionen flach; dazwischen wächst eine Lücke.">
+    <path class="ax" d="M60 380H1320M60 380V20"/>
+    <text class="axt" x="1320" y="410" text-anchor="end">Zeit</text>
+    <text class="axt" x="44" y="24" text-anchor="end" transform="rotate(-90 44 24)">Veränderung</text>
+    <g class="step"><path class="luecke" d="M60 360C420 352 760 330 1300 280L1300 60C900 130 560 230 60 360Z"/><text class="lt" x="1110" y="215" text-anchor="middle">Lücke</text></g>
+    <g><path class="cyc-line tech" pathLength="1" d="M60 360C420 330 760 230 1300 60"/><text class="ct tech" x="1300" y="40" text-anchor="end">Technik: schnell</text></g>
+    <g class="step"><path class="cyc-line inst" pathLength="1" d="M60 360C420 352 760 330 1300 280"/><text class="ct inst" x="1300" y="350" text-anchor="end">Institutionen: langsam</text></g>
+  </svg>
+  <p class="kw step punch" style="margin-top:26px!important">Machbar heißt nicht umgesetzt – und umgesetzt heißt nicht wirksam.</p>
+  <div class="notes"><ul><li>Schematisch, ohne Messwerte: Vieles aus den Stufen 2 und 3 ist technisch schon machbar.</li><li>Klick 1: Lehrpläne, Prüfungen und Schulstrukturen ändern sich über Jahre.</li><li>Klick 2: Dazwischen öffnet sich eine Lücke. Darum ist der Korridor eine Spannweite des Möglichen, keine Zeitleiste.</li></ul></div>
 </section>
 
 <section class="slide" data-part="8" data-title="Zum Schluss" data-cam="big">
@@ -1474,6 +1574,18 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   </div>
 </div>
 
+<script>
+/* Korridor-Navigator: fünf Stufen, aktuelle rot, erreichte blassrot (data-on="1" · "2 3" · "all") */
+(function(){
+  const N=['Werkzeug','Lernassistent','Neuer Unterricht','Lernzentrum','Umbruch'];
+  document.querySelectorAll('.knav').forEach(el=>{
+    const on=(el.dataset.on||'').split(/\s+/).filter(Boolean), all=on.includes('all'), mx=all?0:Math.max(0,...on.map(Number));
+    el.classList.toggle('all',all);
+    el.innerHTML=N.map((n,i)=>{ const k=i+1, c=all?'':(on.includes(String(k))?'on':(k<mx?'reach':''));
+      return '<i class="'+c+'" style="--k:'+i+'"><b>'+k+'</b>'+n+'</i>'; }).join('')+'<p class="knav-ends"><span>Lower Boundary</span><span>Upper Boundary</span></p>';
+  });
+})();
+</script>
 <script>
 /* ---------- Eine Präsentation: Überblick (data-part 1) und sieben Kapitel (data-part 2–8) ----------
    Ältere Links mit ?teil=n springen an den Anfang von Kapitel n. */
