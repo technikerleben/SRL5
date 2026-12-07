@@ -849,6 +849,26 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
 .read .bars .lab,.read .dv .lab,.read .gg .d,.read .wd .a{text-align:left}
 .read .mx{grid-template-columns:1fr;grid-template-rows:none;height:auto}.read .mx .ay,.read .mx .ax{display:none}
 .read .lit{columns:1}
+
+/* KI-Bilder (Bleistift mit rotem KI-Akzent) */
+.kibild{margin:0}
+.kibild img{display:block;border-radius:14px;box-shadow:0 0 0 2px var(--line)}
+.kibild.hoch img{height:660px;width:auto}
+.kibild.quer img{width:780px;height:auto}
+.kibild figcaption{font:400 18px "Glacial Indifference",sans-serif;color:var(--muted);margin-top:10px}
+.bildsplit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:80px;align-items:center;max-width:1360px}
+.bildsplit.quer{grid-template-columns:minmax(0,1fr) auto;gap:64px}
+.bildsplit .h{font-size:78px;margin-bottom:34px}
+.bildsplit .kw-list.mid .kw{font-size:36px}
+.bildsplit .kw-list.mid{gap:18px}
+.bildsplit.oben .kibild img{width:700px}
+.slide .h.ueber{margin-bottom:30px}
+.zahlen{display:grid;gap:34px;margin-top:10px}
+.zahlen .z{font:400 130px/1 Gagalin,sans-serif;color:var(--navy);margin:0}
+.zahlen .z.neg{color:var(--rust-dark)}
+.zahlen small{display:block;font:600 28px/1.2 "Glacial Indifference",sans-serif;color:var(--muted);margin-top:6px}
+.read .bildsplit,.read .bildsplit.quer{grid-template-columns:1fr}
+.read .kibild img{width:100%;height:auto}
 </style>
 </head>
 <body>
@@ -875,26 +895,36 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
 </section>
 
 <section class="slide seq" data-part="1" data-title="Lower Boundary" data-cam="off">
-  <p class="label">Lower Boundary · die vorsichtigste Entwicklung</p>
-  <h2 class="h">KI als <em>Werkzeug.</em></h2>
-  <ul class="kw-list mid dotted">
-    <li class="kw step"><span>Klassen, Fächer und Stundenpläne bleiben.</span></li>
-    <li class="kw step"><span>KI hilft bei Vorbereitung, Material und Feedback.</span></li>
-    <li class="kw step"><span>Trotzdem ändert sich das <em>Prüfen</em> – Kinder nutzen KI ohnehin.</span></li>
-  </ul>
-  <p class="src" style="margin-top:40px">OECD (2020): Szenario „Schooling extended“ · OECD Digital Education Outlook 2026 · KMK (2024)</p>
+  <div class="bildsplit">
+    <figure class="kibild hoch"><img src="assets/bilder/ki-01-lower-boundary.webp" alt="Bleistiftzeichnung: Ein Lehrer bereitet im Klassenzimmer den Unterricht an einem rot hervorgehobenen Tablet vor."><figcaption>Bild: KI-generiert</figcaption></figure>
+    <div>
+      <p class="label">Lower Boundary · die vorsichtigste Entwicklung</p>
+      <h2 class="h">KI als <em>Werkzeug.</em></h2>
+      <ul class="kw-list mid dotted">
+        <li class="kw step"><span>Klassen, Fächer und Stundenpläne bleiben.</span></li>
+        <li class="kw step"><span>KI hilft bei Vorbereitung, Material und Feedback.</span></li>
+        <li class="kw step"><span>Trotzdem ändert sich das <em>Prüfen</em> – Kinder nutzen KI ohnehin.</span></li>
+      </ul>
+      <p class="src" style="margin-top:36px">OECD (2020): Szenario „Schooling extended“ · OECD Digital Education Outlook 2026 · KMK (2024)</p>
+    </div>
+  </div>
   <div class="notes"><ul><li>Die untere Grenze: Die Schule als Organisation ändert sich kaum.</li><li>Aber auch dieses konservative Szenario ist kein „weiter so“. → Kapitel 2</li></ul></div>
 </section>
 
 <section class="slide seq" data-part="1" data-title="Upper Boundary" data-cam="off">
   <p class="label">Upper Boundary · die weitreichendste Entwicklung</p>
-  <h2 class="h">Lernen ohne <em>Schule.</em></h2>
-  <ul class="kw-list mid dotted">
-    <li class="kw step"><span>Jeder Mensch hat einen dauerhaften KI-Lernbegleiter.</span></li>
-    <li class="kw step"><span>Lernen löst sich von Ort, Zeit, Alter und Institution.</span></li>
-    <li class="kw step"><span>Schule bleibt Ort der Begegnung – <em>wenn überhaupt.</em></span></li>
-  </ul>
-  <p class="src" style="margin-top:40px">OECD (2020): Back to the Future of Education, Szenario „Learn-as-you-go“ · Wieczorek (2025)</p>
+      <h2 class="h">Lernen ohne <em>Schule.</em></h2>
+  <div class="bildsplit quer oben">
+    <div>
+      <ul class="kw-list mid dotted">
+        <li class="kw step"><span>Ein dauerhafter KI-Lernbegleiter für jeden Menschen</span></li>
+        <li class="kw step"><span>Lernen löst sich von Ort, Zeit, Alter und Institution.</span></li>
+        <li class="kw step"><span>Schule bleibt Ort der Begegnung – <em>wenn überhaupt.</em></span></li>
+      </ul>
+    </div>
+    <figure class="kibild quer"><img src="assets/bilder/ki-05-upper-boundary.webp" alt="Bleistiftzeichnung: Ein Mädchen lernt im Park mit Lupe und Heft; eine rote Linie begleitet sie, im Hintergrund nur der Umriss eines Schulgebäudes."><figcaption>Bild: KI-generiert</figcaption></figure>
+  </div>
+  <p class="src" style="margin-top:30px">OECD (2020): Back to the Future of Education, Szenario „Learn-as-you-go“ · Wieczorek (2025)</p>
   <div class="notes"><ul><li>Die obere Grenze: Die Schule verliert ihre zentrale Funktion der Wissensvermittlung.</li><li>Kein Tech-Märchen: Die OECD hat das schon 2020 als Szenario für 2040 beschrieben – für 2035 wäre es sehr spekulativ. → Kapitel 5</li></ul></div>
 </section>
 
@@ -914,13 +944,18 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
 </section>
 
 <section class="slide" data-part="1" data-title="Was die Empirie zeigt" data-cam="off">
-  <p class="label">Was die Empirie heute zeigt</p>
-  <div class="dv">
-    <div class="row"><div class="lab">Übungsphase<small>mit KI-Chatbot</small></div><div class="tr"><div class="fl" style="--w:28%"></div></div><div class="val">+48 %</div></div>
-    <div class="row step"><div class="lab">Prüfung danach<small>ohne KI</small></div><div class="tr"><div class="fl neg" style="--w:10%"></div></div><div class="val neg">−17 %</div></div>
+  <div class="bildsplit quer">
+    <div>
+      <p class="label">Was die Empirie heute zeigt</p>
+      <div class="zahlen">
+        <div><p class="z">+48 %</p><small>in der Übung mit KI-Chatbot</small></div>
+        <div class="step"><p class="z neg">−17 %</p><small>in der Prüfung danach, ohne KI</small></div>
+      </div>
+    </div>
+    <figure class="kibild quer"><img src="assets/bilder/ki-03-ergebnis-lernen.webp" alt="Bleistiftzeichnung in zwei Hälften: links ein Mädchen mit rotem Bildschirm und perfekt gelöstem Arbeitsblatt, rechts dasselbe Mädchen ohne Bildschirm ratlos vor einem fast leeren Prüfungsblatt."><figcaption>Bild: KI-generiert</figcaption></figure>
   </div>
-  <p class="kw step" style="margin-top:56px">Ein besseres Ergebnis ist nicht dasselbe wie <em>Lernen.</em></p>
-  <p class="src" style="margin-top:36px">Bastani et al. (2025), PNAS · rund 1.000 Schüler:innen, Mathematik, Oberstufe, Türkei · Veränderung gegenüber der Gruppe ohne KI</p>
+  <p class="kw step" style="margin-top:40px">Ein besseres Ergebnis ist nicht dasselbe wie <em>Lernen.</em></p>
+  <p class="src">Bastani et al. (2025), PNAS · rund 1.000 Schüler:innen, Mathematik, Oberstufe, Türkei · Veränderung gegenüber der Gruppe ohne KI</p>
   <div class="notes"><ul><li>Szenarien müssen sich daran messen lassen, was wir heute beobachten.</li><li>Klick 1: Wer mit einem normalen Chatbot übt, schneidet danach ohne KI schlechter ab als die Gruppe, die nie KI hatte.</li><li>Klick 2: Leistung und Lernen sind zweierlei. → Kapitel 3</li></ul></div>
 </section>
 
@@ -1143,15 +1178,20 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
 </section>
 
 <section class="slide seq" data-part="4" data-title="Was 52 Studien zeigen" data-cam="off">
-  <p class="label">Stanford Evidence Review · November 2026</p>
-  <h2 class="h m">Was 52 Studien <em>zeigen.</em></h2>
-  <ul class="kw-list mid dotted">
-    <li class="kw step"><span>KI hilft eher beim <em>Verstehen</em> als beim Erledigen.</span></li>
-    <li class="kw step"><span>Keine Nutzungsart verbessert Lernen <em>zuverlässig.</em></span></li>
-    <li class="kw step"><span>Lernen kann sich besser anfühlen, ohne besser zu sein.</span></li>
-    <li class="kw step"><span>Ob Effekte anhalten, ist noch offen.</span></li>
-  </ul>
-  <p class="src" style="margin-top:36px">Walker, Fesler, Martinez Claeys, Agnew &amp; Loeb (2026): The Evidence Base on AI in K-12. A November 2026 Review. SCALE Initiative, Stanford</p>
+  <div class="bildsplit">
+    <figure class="kibild hoch"><img src="assets/bilder/ki-02-lernassistent.webp" alt="Bleistiftzeichnung: Ein Mädchen rechnet im Heft; eine rote Linie führt vom Tablet zu einem Fragezeichen im Heft – ein Hinweis, keine Lösung."><figcaption>Bild: KI-generiert</figcaption></figure>
+    <div>
+      <p class="label">Stanford Evidence Review · Nov. 2026</p>
+      <h2 class="h">Was 52 Studien <em>zeigen.</em></h2>
+      <ul class="kw-list mid dotted">
+        <li class="kw step"><span>KI hilft eher beim <em>Verstehen</em> als beim Erledigen.</span></li>
+        <li class="kw step"><span>Keine Nutzungsart verbessert Lernen <em>zuverlässig.</em></span></li>
+        <li class="kw step"><span>Lernen kann sich besser anfühlen, ohne besser zu sein.</span></li>
+        <li class="kw step"><span>Ob Effekte anhalten, ist noch offen.</span></li>
+      </ul>
+      <p class="src" style="margin-top:30px">Walker, Fesler, Martinez Claeys, Agnew &amp; Loeb (2026): The Evidence Base on AI in K-12. SCALE Initiative, Stanford</p>
+    </div>
+  </div>
   <div class="notes"><ul><li>Stanford sammelt Studien mit kausalem Design: im März 20, im November 52.</li><li>Die Forschung ist jung und uneinheitlich.</li></ul></div>
 </section>
 
@@ -1176,13 +1216,18 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
 
 <section class="slide seq" data-part="5" data-title="Was sich verschiebt" data-cam="off">
   <p class="label">OECD 2020 · Schools as learning hubs</p>
-  <h2 class="h m">Was sich <em>verschiebt.</em></h2>
-  <ul class="kw-list mid dotted">
-    <li class="kw step"><span>Gruppen nach Kompetenz statt nach Alter</span></li>
-    <li class="kw step"><span>flexible Lernzeiten statt starrer Stundenraster</span></li>
-    <li class="kw step"><span>Fächergrenzen verlieren an Bedeutung</span></li>
-    <li class="kw step"><span>mehr Raum für Begegnung, Projekte und <em>Praxis</em></span></li>
-  </ul>
+      <h2 class="h">Was sich <em>verschiebt.</em></h2>
+  <div class="bildsplit quer oben">
+    <div>
+      <ul class="kw-list mid dotted">
+        <li class="kw step"><span>Gruppen nach Kompetenz statt nach Alter</span></li>
+        <li class="kw step"><span>flexible Lernzeiten statt Stundenraster</span></li>
+        <li class="kw step"><span>Fächergrenzen verlieren an Bedeutung</span></li>
+        <li class="kw step"><span>mehr Raum für Begegnung und <em>Praxis</em></span></li>
+      </ul>
+    </div>
+    <figure class="kibild quer"><img src="assets/bilder/ki-04-lernzentrum.webp" alt="Bleistiftzeichnung: offener Lernraum mit gemischten Altersgruppen an Werkbank, Gesprächskreis, Leseecke und Tisch; einzelne Geräte sind rot."><figcaption>Bild: KI-generiert</figcaption></figure>
+  </div>
   <div class="notes"><ul><li>Fachliches Lernen wird durch adaptive KI ergänzt. Das Menschliche bekommt mehr Gewicht.</li></ul></div>
 </section>
 
@@ -1286,10 +1331,15 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <div class="notes"><ul><li>Je Klick eine Dimension. Die Technik entscheidet nicht allein, wie es ausgeht.</li></ul></div>
 </section>
 
-<section class="slide" data-part="7" data-title="Ein Paradox" data-cam="big">
-  <p class="label">Ein Paradox · EDUsummIT, 13 Länder</p>
-  <p class="statement kin">Mehr KI könnte <em>mehr</em> menschliche Pädagogik bedeuten.</p>
-  <p class="src" style="margin-top:40px;max-width:900px">Navigating AI’s educational future: expert scenarios and implications for teaching and teacher preparation. Computers and Education Open (2026)</p>
+<section class="slide" data-part="7" data-title="Ein Paradox" data-cam="off">
+  <div class="bildsplit">
+    <figure class="kibild hoch"><img src="assets/bilder/ki-06-mehr-mensch.webp" alt="Bleistiftzeichnung: Eine Lehrerin und ein Schüler unterhalten sich zugewandt über ein Buch; ein rotes Tablet liegt beiseitegelegt am Tischrand."><figcaption>Bild: KI-generiert</figcaption></figure>
+    <div>
+      <p class="label">Ein Paradox · EDUsummIT, 13 Länder</p>
+      <p class="statement kin" style="font-size:76px">Mehr KI könnte <em>mehr</em> menschliche Pädagogik bedeuten.</p>
+      <p class="src" style="margin-top:40px">Navigating AI’s educational future: expert scenarios and implications for teaching and teacher preparation. Computers and Education Open (2026)</p>
+    </div>
+  </div>
   <div class="notes"><ul><li>„More-human paradox“: Eine internationale Expertengruppe aus 13 Ländern und 18 Institutionen erwartet, dass KI pädagogische Arbeit nicht verdrängt, sondern verstärkt.</li><li>Weitere Erkenntnisse nach Lektüre des Volltexts ergänzen.</li></ul></div>
 </section>
 
