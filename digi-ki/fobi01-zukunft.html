@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="KI & Lernkultur">
 <title>KI und die Zukunft der Lernkultur · Online-Fortbildung · HBG</title>
-<meta name="description" content="Online-Fortbildung: Zukunftsszenarien der Forschung zu KI und Lernkultur – Überblick in fünf Minuten und sieben Vertiefungskapitel, von der Lower bis zur Upper Boundary.">
+<meta name="description" content="Online-Fortbildung: Zukunftsszenarien der Forschung zu KI und Lernkultur – Überblick in fünf Minuten und sieben Vertiefungskapitel, vom kleinsten bis zum größten Wandel.">
 <!-- Ordner-URL ohne "/" am Ende: sonst lädt der Browser keine Bilder und Schriften -->
 <script>if(location.protocol!=='file:'&&!/\/$|\.html?$/.test(location.pathname))location.replace(location.pathname+'/'+location.search+location.hash);</script>
 <style>
@@ -94,45 +94,24 @@ figure{margin:0}
 .slide.full{padding:30px;background:white}
 .slide.full img{width:100%;height:100%;object-fit:contain;display:block}
 .slide.full .src{position:absolute;left:40px;bottom:22px;margin:0;background:rgba(255,255,255,.85);padding:4px 10px;border-radius:6px}
-.slide.kipper{padding:0;background:#222}
-.slide.kipper img{object-fit:cover}
-.slide.kipper .src{background:rgba(0,0,0,.55);color:#eee}
 
 /* Aussage-Folie */
 .statement{font:400 96px/1.08 Gagalin,sans-serif;color:var(--navy);margin:0;max-width:1300px;text-wrap:balance}
 .quote{font:600 64px/1.3 "Glacial Indifference",sans-serif;color:var(--navy);margin:0;max-width:1300px;text-wrap:balance}
 
 /* Vorab mit Kipper */
-.kipper-teaser{width:420px}
-.kipper-teaser img{width:100%;display:block;border-radius:16px}
-.kipper-teaser .sm{margin-top:18px;color:var(--navy);font-weight:600}
 
 /* Mythen: rechte Bildhälfte verdeckt bis zur Auflösung */
 .myth-art{position:relative;width:760px}
 .myth-art img{display:block;width:100%;border-radius:14px}
-.myth-cover{position:absolute;top:0;right:0;bottom:0;background:var(--paper);transform-origin:right center;transition:transform .7s var(--ease)}
-.slide.steps-done .myth-cover{transform:scaleX(0)}
-.myth .split{gap:70px}
-.myth .h{font-size:74px;margin-bottom:44px}
-.myth .kw{font-size:46px}
+
 /* Salbeigrün = was stimmt, wirkt, gelingt */
-.myth .kw.step{position:relative;border-left:8px solid var(--sage-dark);padding:6px 0 6px 92px;border-radius:4px}
-.myth .kw.step::before{content:"";position:absolute;left:26px;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;background:var(--sage-dark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.2 4.2L19 7' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/30px no-repeat}
-.checks li{padding-left:84px;text-indent:-84px}
-.checks li::before{content:"";display:inline-block;width:58px;height:58px;vertical-align:-.28em;border-radius:14px;background:var(--sage-dark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.2 4.2L19 7' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/38px no-repeat;margin-right:26px}
-.recs.dotted li::before,.blocks.dotted li::before{background:var(--sage-dark)}
 
 /* SRL ist … */
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px 80px}
+
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 60px}
- .tried .kw{font-size:36px;margin-top:22px}
-.tried .sm{font-size:24px;margin:4px 0 0}
-.about{display:grid;grid-template-columns:1fr 560px;gap:70px;align-items:center}
-.about .h{font-size:84px;margin-bottom:34px}
-.about .kw-list{gap:16px}
-.about .kw{font-size:40px}
-.about-img{margin:0}
-.about-img img{display:block;width:560px;height:560px;border-radius:14px;box-shadow:0 2px 4px rgba(44,61,76,.12),0 18px 40px -16px rgba(44,61,76,.4)}
+ 
+
 .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:56px}
 .ways>div{padding-top:28px;background:linear-gradient(var(--sage-dark),var(--sage-dark)) left top/100% 6px no-repeat}
 .ways .name{font:400 58px/1.05 Gagalin,sans-serif;color:var(--navy);margin:0 0 14px}
@@ -143,32 +122,16 @@ figure{margin:0}
 .stackv ul{list-style:none;margin:0;padding:0 0 0 60px;border-left:6px solid var(--line);display:grid;gap:12px}
 .stackv li{font:600 54px/1.15 "Glacial Indifference",sans-serif;color:var(--navy)}
 .stackv li.all{margin-top:18px;justify-self:start;background:var(--sage-dark);color:white;padding:10px 30px;border-radius:14px}
-.recs{gap:22px}
-.recs .kw{font-size:44px}
-.thanks-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:90px;align-items:center}
+
 .thanks .h{font-size:130px;margin-bottom:40px}
 .thanks .url{font:700 48px/1.2 "Glacial Indifference",sans-serif;color:var(--sage-dark);margin:10px 0 0;letter-spacing:-.005em}
 .qr-box{background:white;border-radius:26px;padding:34px;box-shadow:0 0 0 2px var(--line)}
-.qr-box .qr{display:block;width:440px;height:440px}
+
 .qr-box figcaption{font:600 24px "Glacial Indifference",sans-serif;color:var(--muted);text-align:center;margin-top:18px}
 .scale{position:relative;margin-top:120px;height:84px}
-.sc-above{position:absolute;bottom:calc(100% + 26px);font:500 24px/1.25 "Glacial Indifference",sans-serif;color:var(--muted);white-space:nowrap}
-.sc-above b{color:var(--navy);font-weight:700}
-.sc-srl b{color:var(--ink)}
-.sc-track{position:absolute;left:0;right:0;top:0;height:22px;border-radius:11px;background:var(--slate-ghost)}
-.sc-zone{position:absolute;top:0;bottom:0;border-radius:0 11px 11px 0;background:var(--slate-pale)}
-.sc-band{position:absolute;top:-8px;bottom:-8px;border-radius:9px;background:var(--sage-dark);transform-origin:left center}
-.sc-hinge{position:absolute;top:-30px;bottom:-14px;width:4px;margin-left:-2px;background:var(--navy);border-radius:2px}
-.sc-ticks{position:absolute;left:0;right:0;top:36px}
-.sc-ticks span{position:absolute;transform:translateX(-50%);font:600 22px "Glacial Indifference",sans-serif;color:var(--navy);text-align:center}
-.sc-ticks span:first-child{transform:none}
-.sc-ticks span:last-child{transform:translateX(-100%)}
-.sc-ticks i{display:block;font:500 20px "Glacial Indifference",sans-serif;font-style:normal;color:var(--muted)}
-.scale.stag .sc-band{animation:grow .8s var(--ease) both;animation-delay:calc(var(--i,0)*70ms + 300ms)}
+
 @keyframes grow{from{transform:scaleX(0)}to{transform:none}}
-.blocks{gap:30px 70px;grid-template-rows:repeat(4,auto);grid-auto-flow:column;grid-template-columns:.85fr 1.15fr}
-.blocks .kw{font-size:46px}
-.blocks small{display:block;font:500 26px/1.3 "Glacial Indifference",sans-serif;color:var(--muted);margin-top:4px}
+
 .thanks .contact{margin-top:40px;display:grid;gap:4px}
 .thanks .contact .sm{color:var(--navy);font-size:28px}
 .thanks .contact b{font-weight:700}
@@ -176,9 +139,7 @@ figure{margin:0}
 .ai-note{position:absolute;left:120px;bottom:40px;margin:0;font:400 20px "Glacial Indifference",sans-serif;color:var(--muted)}
 .thanks .contact .link{display:flex;align-items:center;gap:14px}
 .ico{width:30px;height:30px;flex:none;fill:none;stroke:var(--red);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.res-link{display:flex;align-items:center;gap:10px;margin-top:22px!important;font-size:24px!important}
-.res-link .ico{width:24px;height:24px}
-.res-link a{color:var(--navy);text-decoration:none;border-bottom:2px solid var(--line)}
+
 .dotted li{display:grid;grid-template-columns:38px 1fr;align-items:baseline}
 .dotted li::before{content:"";width:16px;height:16px;border-radius:5px;background:var(--red);transform:translateY(-.12em)}
 
@@ -190,36 +151,19 @@ figure{margin:0}
 .terms .on b{color:var(--red)}
 
 /* Turbine & Bilder */
-.turbine{width:700px;height:700px;display:block;object-fit:contain}
-.turbine.big{width:760px;height:760px}
+
 .numbered{counter-reset:n}
 .numbered li{counter-increment:n}
-.rings li{display:flex;align-items:center;gap:26px}
-.rings small{display:block;font:500 24px/1.2 "Glacial Indifference",sans-serif;color:var(--muted);letter-spacing:.04em;margin-top:2px}
-.ring-ico{width:74px;height:74px;flex:none}
-.ring-ico .off{stroke:var(--slate-pale)}.ring-ico .off.fill{fill:var(--slate-pale);stroke:none}
-.ring-ico .on{stroke:var(--sage-dark)}.ring-ico .on.fill{fill:var(--sage-dark);stroke:none}
+
 .numbered li::before{content:counter(n);display:inline-grid;place-items:center;width:58px;height:58px;border-radius:14px;background:var(--navy);color:white;font:700 32px "Glacial Indifference",sans-serif;margin-right:26px;vertical-align:.08em}
-.cyc{position:relative;width:max-content;padding-right:120px}
-.cyc-back{position:absolute;right:0;top:0;width:120px;height:100%;overflow:visible}
-.cyc-back.step.hidden{opacity:1;transform:none}
+
 .cyc-line{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s var(--ease)}
-.cyc-head{opacity:0;transition:opacity .25s ease .75s}
-.cyc-back:not(.hidden) .cyc-line{stroke-dashoffset:0}
-.cyc-back:not(.hidden) .cyc-head{opacity:1}
-.read .cyc-line{stroke-dashoffset:0!important}.read .cyc-head{opacity:1!important}
-.arrows li+li::before{content:"";display:block;width:24px;height:52px;margin:-2px 0 12px 4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 52'%3E%3Cpath d='M12 4V28' stroke='%234D8B3F' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M1.5 28H22.5L12 49Z' fill='%234D8B3F' stroke='%234D8B3F' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+
+.read .cyc-line{stroke-dashoffset:0!important}
+
 .buddy{height:720px;width:auto;display:block;border-radius:10px;box-shadow:0 0 0 2px var(--line)}
 /* Lernbuddy: Klick 1 obere Hälfte, Klick 2 untere Hälfte, Klick 3 zurück */
-.zs{display:none!important}
-.buddy-zoom{position:relative;z-index:5;transform-origin:0 0;transition:transform 1s cubic-bezier(.65,0,.35,1)}
-.buddy-zoom+div{transition:opacity .5s ease}
-.zs1:not(.hidden)~.split .buddy-zoom{transform:translate(57px,-80px) scale(2.444)}
-.zs2:not(.hidden)~.split .buddy-zoom{transform:translate(57px,-960px) scale(2.444)}
-.zs3:not(.hidden)~.split .buddy-zoom{transform:none}
-.zs1:not(.hidden)~.split .buddy-zoom+div{opacity:0}
-.zs3:not(.hidden)~.split .buddy-zoom+div{opacity:1}
-.no-anim .buddy-zoom,.no-anim .buddy-zoom+div{transition:none}
+
 /* Wandernde Begriffe zwischen Folien */
 .slide.measure,.slide.measure *{animation:none!important;transition:none!important}
 #morphLayer{position:absolute;inset:0;z-index:40;pointer-events:none}
@@ -230,24 +174,6 @@ figure{margin:0}
 @keyframes flash{0%,100%{transform:none}35%,60%{transform:scale(1.14);color:var(--red);text-shadow:0 0 18px rgba(201,119,58,.55)}}
 
 /* Forschung / Erprobung */
-.col .name{font:400 60px/1.05 Gagalin,sans-serif;color:var(--navy);margin:0 0 10px}
-.books{gap:56px;align-items:start}
-.book{display:flex;flex-direction:column;gap:22px}
-.book .cover{height:250px;width:auto;align-self:flex-start;border-radius:3px;box-shadow:0 1px 2px rgba(44,61,76,.18),0 10px 24px -8px rgba(44,61,76,.35)}
-.book .who{font:600 19px/1.3 "Glacial Indifference",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin:0 0 8px}
-.book .name{font-size:40px;margin-bottom:0}
-.book .sm{font-size:24px}
-.book .desc{font:400 25px/1.4 "Glacial Indifference",sans-serif;color:var(--ink);margin:14px 0 0}
-.book .res-link{margin-top:16px!important}
-.book .res-link .pub{color:var(--muted);margin-right:14px}
-.read .book .desc{font-size:36px}
-.read .book .sm{font-size:34px}
-.read .book .who{font-size:26px}
-.read .book{flex-direction:row;align-items:flex-start;gap:36px}
-.read .book .cover{width:220px;height:auto;flex:none}
-.col .sm{margin-bottom:18px}
-.col .kw{font-size:40px;line-height:1.3}
-.bottom{margin-top:70px}
 
 /* Werkzeuge */
 .pairs{display:grid;grid-template-columns:max-content 1fr;gap:22px 50px;align-items:baseline}
@@ -288,7 +214,7 @@ body.dark-slide #progress .bar{background:var(--rust-mid)}
 #menu .m-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
 #menu button{font:600 13px "Glacial Indifference",sans-serif;color:#EFF4F9;background:#1D4670;border:1px solid #2E5E8C;border-radius:10px;padding:9px 4px;cursor:pointer}
 #menu button:hover{background:#2C4862}
-#menu button.wide{grid-column:span 3}
+
 #menu table{width:100%;border-collapse:collapse}
 #menu td{padding:3px 2px;vertical-align:top}
 #menu td:first-child{white-space:nowrap;padding-right:10px}
@@ -327,40 +253,9 @@ body.notes-mode #notesView{display:grid;grid-template-rows:auto 1fr auto;min-hei
 .chapters li{display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:26px;border-bottom:2px solid var(--line);padding-bottom:16px;max-width:1150px}
 .chapters .cn{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--slate-dark);color:#fff;font:400 32px Gagalin,sans-serif}
 .chapters small{font:500 28px "Glacial Indifference",sans-serif;color:var(--muted)}
-.pack{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 48px;margin-top:40px}
-.pack>div{border-top:6px solid var(--sage-dark);padding-top:16px;display:grid;grid-template-columns:52px 1fr;column-gap:16px;align-content:start}
-.pack>div .sm{grid-column:2}
-.pack .ring-ico{width:48px;height:48px;grid-row:1/span 2;align-self:start;margin-top:4px}
-.pack .name{grid-column:2}
-.pack .name{font:400 42px/1.05 Gagalin,sans-serif;color:var(--navy);margin:0}
-.pack .sm{font-size:25px;line-height:1.3;margin-top:6px}
-.lever-grid{display:grid;grid-template-columns:1fr 150px 1fr;align-items:center;gap:36px}
-.lever-grid .col-h{font:700 24px "Glacial Indifference",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
-.lever-grid .kw{font-size:42px}
-.lever-grid .kw-list{gap:10px}
-.target-list .kw{font-size:38px}
-.lever-arrow svg{width:150px;height:60px;display:block}
-.lever-arrow{opacity:0;transition:opacity .5s ease}
-.lever-grid:has(.step:not(.hidden)) .lever-arrow,.read .lever-arrow,body.no-anim .lever-arrow{opacity:1}
-.target-list li{display:flex;align-items:center;gap:18px}
-.target-list .ring-ico{width:48px;height:48px;flex:none}
-.lever .label{display:flex;align-items:center;gap:14px}
-.lever .label .ring-ico{width:38px;height:38px;flex:none}
-.lever .h{font-size:100px;margin-bottom:14px}
-.lever .lead{font:500 38px/1.3 "Glacial Indifference",sans-serif;color:var(--muted);margin:0 0 34px}
-.lever .kw-list{gap:16px}
-.lever .kw{font-size:42px}
-.lever .dotted li::before,.lever-grid .dotted li::before{background:var(--sage-dark)}
-.tried{margin:40px 0 0;font:500 27px/1.4 "Glacial Indifference",sans-serif;color:var(--muted)}
-.tried b{color:var(--navy);font-weight:700}
-.read .pack{grid-template-columns:1fr 1fr}
-.read .lever-grid{grid-template-columns:1fr}
-.read .lever-arrow svg{transform:rotate(90deg);margin:0 0 0 20px}
-.read .lever .tried{font-size:34px}
-.team li{padding-left:84px;text-indent:-84px}
-.team li::before{text-indent:0}
+
 .thanks .contact{margin-top:46px}
-body.rec #progress,body.rec #readNote,body.rec .toast{display:none!important}
+body.rec #progress,body.rec #readNote{display:none!important}
 body.rec,body.rec *{cursor:none!important}
 .read .chapter .chap-no{display:none}
 .read .chapters li{grid-template-columns:60px 1fr;}
@@ -373,40 +268,37 @@ html.read,html.read body{overflow:auto;height:auto}
 .read .slide{display:flex!important;position:relative;inset:auto;width:1000px;zoom:var(--z,.39);padding:90px 50px;justify-content:flex-start;border-bottom:2px solid var(--line)}
 .read .slide,.read .slide *{animation:none!important;transition:none!important}
 .read .step.hidden{opacity:1;transform:none}
-.read .myth-cover{transform:scaleX(0)}
+
 .read .slide.cover{padding:120px 50px}
 .read .cover .h{font-size:120px}
 .read .slide.full{padding:0;background:white;border:0}
 .read .slide.full img{height:auto}
 .read .slide.full .src,.read .ai-note{position:static;margin:16px 30px}
-.read .slide.kipper .src{margin:0;border-radius:0;padding:12px 30px}
+
 .read .label{font-size:30px}
 .read .sm{font-size:36px}
 .read .src{font-size:30px}
-.read .res-link{font-size:34px!important}
-.read .res-link .ico{width:32px;height:32px}
+
 .read .ai-note{font-size:28px}
-.read .about,.read .split,.read .stackv,.read .thanks-grid,.read .grid2,.read .grid3,.read .ways,.read .blocks{grid-template-columns:1fr!important;grid-template-rows:none;grid-auto-flow:row}
-.read .split,.read .thanks-grid{gap:50px}
-.read .split>figure,.read .split>.buddy-zoom{justify-self:center}
+.read .split,.read .stackv,.read .grid3,.read .ways{grid-template-columns:1fr!important;grid-template-rows:none;grid-auto-flow:row}
+.read .split{gap:50px}
+.read .split>figure{justify-self:center}
 .read .stackv{gap:40px}
 .read .stackv ul{padding-left:40px}
 .read .terms{grid-template-columns:1fr 1fr}
 .read .ways{gap:44px}
-.read .myth-art,.read .kipper-teaser{width:100%}
-.read .turbine,.read .turbine.big{width:900px;height:auto}
-.read .about-img img{width:100%;height:auto}
+.read .myth-art{width:100%}
+
 .read .buddy{height:auto;width:100%;max-width:900px}
-.read .buddy-zoom+div{opacity:1!important}
+
 .read .qr-box{justify-self:start}
 .read .scale{margin-top:200px}
-.read .sc-above{font-size:28px;white-space:normal;width:300px}
-.read .sc-ticks span,.read .sc-ticks i{font-size:26px}
+
 /* ================= Videofassung in fünf Kapiteln: Sprechtakt, Turbine, Webcam ================= */
 .slide.cover{overflow:hidden}
 /* Punkte im Sprechtakt: der aktuelle Punkt steht voll, frühere treten zurück */
 .seq:not(.steps-done) .step:not(.hidden):not(.cur){opacity:.42}
-.dotted li small,.areas small{display:block;grid-column:2;font:500 25px/1.25 "Glacial Indifference",sans-serif;color:var(--muted);margin-top:2px}
+.dotted li small{display:block;grid-column:2;font:500 25px/1.25 "Glacial Indifference",sans-serif;color:var(--muted);margin-top:2px}
 .punch{margin-top:34px!important;color:var(--rust-dark)!important;font-weight:700!important;font-size:32px!important}
 em.r{font-style:normal;color:var(--red)}
 /* bewegte Typo: Aussagen bauen sich Wort für Wort auf */
@@ -414,9 +306,7 @@ em.r{font-style:normal;color:var(--red)}
 .slide.active .kin .w{animation:word .55s var(--ease) both;animation-delay:calc(var(--w)*70ms + 220ms)}
 @keyframes word{from{opacity:0;transform:translateY(.38em)}to{opacity:1;transform:none}}
 /* Mythos wird bei der Auflösung durchgestrichen */
-.myth .h{text-decoration:line-through;text-decoration-thickness:5px;text-decoration-color:transparent;transition:text-decoration-color .5s ease .25s,opacity .5s ease .25s}
-.myth.steps-done .h{text-decoration-color:var(--rust-dark);opacity:.6}
-.read .myth .h{text-decoration:none;opacity:1}
+
 /* drehender Turbinenring auf dunklen Folien */
 .orbit{position:absolute;left:800px;top:-50px;width:1000px;height:1000px;border-radius:50%;pointer-events:none;
   background:repeating-conic-gradient(rgba(255,255,255,.075) 0 55deg,transparent 55deg 60deg);
@@ -425,31 +315,20 @@ em.r{font-style:normal;color:var(--red)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .cover>*:not(.orbit):not(.chap-no){position:relative}
 .chapter .chap-no{right:auto;left:1300px;transform:translate(-50%,-50%);transition:opacity .4s ease}
-.outro .h{font-size:92px}
+
 .read .orbit{display:none}
 /* Einstiegsgeschichte */
-.story .split{align-items:start;gap:80px}
-.story-img img{display:block;height:700px;width:auto;border-radius:14px}
-.story .h{margin-bottom:36px}
-.read .story-img img{height:auto;width:100%}
+
 /* Kein Zusatzprogramm */
-.nots{gap:24px}
-.nots li{display:grid;grid-template-columns:78px 1fr;align-items:center}
-.nots li::before{content:"";width:54px;height:54px;border-radius:50%;background:var(--rust-dark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7L7 17' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/32px no-repeat}
-.nots li.yes::before{background-color:var(--sage-dark);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.2 4.2L19 7' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+
 .chapters li{max-width:1050px}
 .chapters li.on .cn{background:var(--rust-base)}
 /* Definition: drei Phasen als Schleife */
-.phases{position:relative;display:flex;align-items:center;gap:22px;width:max-content;margin-top:64px;padding-bottom:96px}
-.phases .ph{font:400 52px/1 Gagalin,sans-serif;color:#fff;background:var(--slate-dark);padding:18px 34px;border-radius:16px}
-.ph-arr{position:relative;width:74px;height:6px;border-radius:3px;background:var(--sage-dark)}
-.ph-arr::after{content:"";position:absolute;right:-4px;top:50%;margin-top:-13px;border-left:22px solid var(--sage-dark);border-top:13px solid transparent;border-bottom:13px solid transparent}
-.ph-back{position:absolute;left:0;bottom:0;width:100%;height:84px;overflow:visible}
+
 .step .cyc-line{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s var(--ease) .45s}
-.step .cyc-head{opacity:0;transition:opacity .25s ease 1.25s}
+
 .step:not(.hidden) .cyc-line{stroke-dashoffset:0}
-.step:not(.hidden) .cyc-head{opacity:1}
-.read .phases{flex-wrap:wrap}.read .ph-back{display:none}
+
 /* Wirksamkeit */
 .hero{display:flex;align-items:center;gap:44px}
 .hero-n{font:400 230px/.9 Gagalin,sans-serif;color:var(--rust-base);margin:0}
@@ -457,222 +336,65 @@ em.r{font-style:normal;color:var(--red)}
 .hero-t em{font-style:normal;color:var(--rust-dark)}
 .hero-t small{display:block;font:500 28px/1.3 "Glacial Indifference",sans-serif;color:var(--muted);margin-top:12px}
 .effect .scale{margin-top:128px}
-.effect .scale.stag .sc-band{animation:none}
-.effect .sc-hinge{opacity:0;transition:opacity .4s ease}
-.effect .sc-band{transform:scaleX(0);transition:transform .8s var(--ease) .15s}
-.effect .scale:has(.sc-above:not(.sc-srl):not(.hidden)) .sc-hinge,.read .effect .sc-hinge{opacity:1}
-.effect .scale:has(.sc-srl:not(.hidden)) .sc-band,.read .effect .sc-band{transform:none}
+
 .read .hero{flex-direction:column;align-items:flex-start;gap:10px}
 /* Turbine als gezeichnetes Bauteil */
 .tb{display:block;flex:none}
 .tb svg{display:block;width:100%;height:100%;overflow:visible}
-.tb .shape{transition:fill .45s ease}
+
 .tb .g{transition:opacity .5s ease}
 .tb text{font-family:"Glacial Indifference",sans-serif;font-weight:700;font-size:17px;transition:fill .45s ease,opacity .45s ease}
-.tb .g-areas .shape{fill:var(--slate-pale)}
-.tb .g-areas text{fill:var(--slate-base)}
-.tb .g-proc .shape{fill:var(--slate-base)}
-.tb .g-proc text{fill:#fff}
-.tb .g-needs .shape{fill:var(--slate-ghost);stroke:var(--slate-pale);stroke-width:2;transition:fill .45s ease,stroke .45s ease}
-.tb .g-needs text{fill:var(--slate-base);font-size:15px;font-weight:600}
-.tb[data-focus=needs] .g-proc,.tb[data-focus=needs] .g-areas,.tb[data-focus=process] .g-needs,.tb[data-focus=process] .g-areas,.tb[data-focus=areas] .g-needs,.tb[data-focus=areas] .g-proc{opacity:.26}
-.tb[data-focus=needs] .g-needs .shape{fill:#fff;stroke:var(--sage-dark);stroke-width:4}
-.tb .g-areas .on .shape{fill:var(--sage-dark)}
-.tb .g-areas .on text{fill:#fff}
-.tb .g-proc .on .shape{fill:var(--rust-base)}
-.tb .g-needs text.on{fill:var(--rust-dark);font-weight:800}
+
 .tb .k{transform-box:view-box;transform-origin:center}
 .tb.build .k{animation:segIn .6s var(--ease) both;animation-delay:calc(var(--i)*55ms + 140ms)}
 @keyframes segIn{from{opacity:0;transform:scale(.8) rotate(-16deg)}to{opacity:1;transform:none}}
 .tb .k.pulse{animation:segPulse .65s var(--ease)}
 @keyframes segPulse{40%{transform:scale(1.07)}}
-.tb .runner{display:none}
-.tb.run .runner{display:block}
+
 .tbbig{width:700px;height:700px}
 .tbmid{width:430px;height:430px}
-.tbmid .g-proc text,.tbmid .g-needs text,.tbnav .g-proc text,.tbnav .g-needs text,.tbico text{display:none}
-.tbico{width:74px;height:74px}
-.tbico[data-focus=needs] .g-needs .shape,.tbico[data-focus=process] .g-proc .shape,.tbico[data-focus=areas] .g-areas .shape{fill:var(--sage-dark);stroke:none}
+
 .tbnav{position:absolute;right:80px;top:230px;width:420px;height:420px;transition:top .7s var(--ease),right .7s var(--ease),width .7s var(--ease),height .7s var(--ease)}
-.tbnav .g-areas text{opacity:0}
-.tbnav .g-areas .on text{opacity:1}
-.lvl .h{margin-bottom:34px}
-.lvl .kw-list{gap:18px}
-.areas{gap:11px!important}
-.areas .kw{font-size:38px;line-height:1.1;padding-left:20px;border-left:7px solid var(--slate-pale);transition:opacity .4s ease,transform .4s ease,border-color .4s ease}
-.areas .kw:not(.hidden){border-left-color:var(--sage-dark)}
-.areas small{font-size:23px}
-.means .lever-grid{grid-template-columns:1fr 150px 430px;gap:50px}
-.means .lever-arrow{opacity:1}
-.means .lever-arrow.step.hidden{opacity:1;transform:none}
+
 /* Hebel-Folien */
-.slide.lever{padding:64px 120px}
-.lever .h{font-size:86px;max-width:940px}
-.lever .lead{font-size:34px;margin-bottom:26px;max-width:940px}
-.lever .kw-list{gap:14px;max-width:940px}
-.lever .kw{font-size:38px}
-.lever .tried{margin-top:26px;max-width:940px}
+
 .eg{margin:24px 0 0;max-width:900px;font:500 28px/1.35 "Glacial Indifference",sans-serif;color:var(--navy);background:#fff;border-left:8px solid var(--rust-base);border-radius:6px 16px 16px 6px;padding:14px 22px;box-shadow:0 0 0 2px var(--line)}
 .eg b{font-weight:700;color:var(--rust-dark)}
 .read .seq .step{opacity:1!important}
 .read .tbnav{position:static;width:300px;height:300px;margin-bottom:30px}
 .read .tbbig,.read .tbmid{width:860px;height:860px;max-width:100%}
-.read .means .lever-grid{grid-template-columns:1fr}
 
 /* Strategie konkret (nach Stebner et al. 2015) und lautes Denken */
-.strat .h{font-size:68px;margin-bottom:20px}
-.strat .tbnav{width:360px;height:360px;right:70px;top:270px}
-.flow{display:grid;gap:9px;max-width:1010px;padding-left:22px;border-left:8px solid var(--slate-pale);transition:border-color .5s ease}
+
 .fl{display:grid;grid-template-columns:50px 1fr auto;align-items:center;gap:16px;background:#fff;border-radius:12px;padding:9px 16px;box-shadow:0 0 0 2px var(--line)}
 .fl p{margin:0;font:500 27px/1.25 "Glacial Indifference",sans-serif;color:var(--muted)}
 .fl b{font:700 32px/1.2 "Glacial Indifference",sans-serif;color:var(--navy);margin-right:10px}
-.fl .fn{display:grid;place-items:center;width:44px;height:44px;border-radius:11px;background:var(--navy);color:#fff;font:700 24px "Glacial Indifference",sans-serif}
+
 .fl>i{font:700 16px "Glacial Indifference",sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--slate-base);background:var(--slate-ghost);border-radius:99px;padding:5px 12px}
 .fl.meta{opacity:0;transform:translateX(-14px);transition:opacity .5s ease,transform .5s var(--ease);box-shadow:0 0 0 2px var(--sage-dark)}
-.fl.meta .fn{background:var(--sage-dark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.2 4.2L19 7' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/28px no-repeat;border-radius:50%}
+
 .fl.meta>i{color:#fff;background:var(--sage-dark)}
-.strat:has(.zm:not(.hidden)) .fl.meta,.read .fl.meta{opacity:1;transform:none}
-.strat:has(.zm:not(.hidden)) .flow{border-left-color:var(--sage-dark)}
-.strat .tried{margin-top:16px;max-width:1010px}
-.strat .src{font-size:18px;max-width:940px;margin-top:10px}
-.talkslide{padding:64px 120px}
-.talkslide .h{font-size:76px;margin-bottom:26px}
-.talk{display:grid;gap:11px;max-width:1120px}
-.tk{display:grid;grid-template-columns:170px 1fr;align-items:center;gap:16px}
-.tk>i{justify-self:end;font:700 16px "Glacial Indifference",sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-base);background:var(--slate-ghost);border-radius:99px;padding:6px 13px;white-space:nowrap}
-.tk.meta>i{color:#fff;background:var(--sage-dark)}
-.tk p{margin:0;justify-self:start;font:500 29px/1.3 "Glacial Indifference",sans-serif;color:var(--navy);background:#fff;border-radius:6px 22px 22px 22px;padding:11px 22px;box-shadow:0 0 0 2px var(--line)}
-.talkslide .tried{margin-top:22px;max-width:1000px}
-.talkslide .src{font-size:18px}
-body.cam-on .talk{max-width:910px}
-body.cam-on .talkslide .tried{max-width:900px}
-body.cam-on .talkslide .h{font-size:58px;margin-bottom:22px}
-body.cam-on .tk p{font-size:27px;padding:9px 20px}
-body.cam-on .tk{grid-template-columns:160px 1fr}
+.read .fl.meta{opacity:1;transform:none}
+
 .read .fl{grid-template-columns:50px 1fr}.read .fl>i{grid-column:2;justify-self:start}
-.read .tk{grid-template-columns:1fr}.read .tk>i{justify-self:start}
 
 /* Szenenbilder: erscheinen per Klick bildschirmfüllend, solange sie der aktuelle Schritt sind */
-.pic{position:absolute;inset:0;z-index:20;margin:0;background:#fff;display:grid;place-items:center}
-.pic img{width:100%;height:100%;object-fit:contain;display:block}
-.slide .pic.step{transition:opacity .5s ease,transform .6s var(--ease),visibility 0s linear .6s}
-.slide .pic.step:not(.cur){opacity:0!important;visibility:hidden;transform:scale(1.03)}
-.slide .pic.step.cur{opacity:1!important;visibility:visible;transform:none;transition:opacity .5s ease,transform .6s var(--ease),visibility 0s}
+
 body:has(.slide.active .pic.cur) #cam{opacity:0!important}
-.read .slide .pic.step{position:static;opacity:1!important;visibility:visible;transform:none;margin-top:28px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px var(--line)}
-@media print{.slide .pic.step{position:static;opacity:1!important;visibility:visible;transform:none;margin-top:20px}}
+
 /* Klare Erwartungen: drei Niveaus als Treppe */
-.expect .h{font-size:86px;margin-bottom:14px}
-.expect .lead{margin-bottom:22px}
-.stairs{display:flex;align-items:flex-end;gap:14px;max-width:960px}
+
 .st{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;border-radius:16px 16px 6px 6px;padding:16px 20px;color:#fff;position:relative}
 .st b{font:400 34px/1 Gagalin,sans-serif;letter-spacing:.01em}
 .st span{font:500 22px/1.25 "Glacial Indifference",sans-serif;opacity:.92}
-.st1{height:140px;background:var(--rust-dark)}
-.st2{height:190px;background:var(--slate-base)}
-.st3{height:240px;background:var(--slate-dark)}
-.st1 i{position:absolute;left:16px;top:-16px;font:700 15px "Glacial Indifference",sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--rust-dark);background:#fff;border:2px solid var(--rust-dark);border-radius:99px;padding:4px 12px}
-.expect .punch{margin-top:22px!important}
-.why{margin:14px 0 0;max-width:960px;font:500 22px/1.35 "Glacial Indifference",sans-serif;color:var(--navy);background:var(--slate-ghost);border-left:8px solid var(--slate-base);border-radius:6px 14px 14px 6px;padding:11px 18px}
-.why b{color:var(--slate-dark)}
-.expect .tried{margin-top:14px}
-.expect .src{font-size:16px;margin-top:8px;max-width:960px}
-.read .stairs{flex-wrap:wrap}.read .st{height:auto;min-width:220px}
-/* ---------- Praxisfolien Kapitel 5 (Namensraum pr-) ---------- */
-.slide.praxis{padding:56px 110px 50px;justify-content:flex-start}
-.praxis .label{margin-bottom:12px}
-.praxis .h{font-size:80px;margin:0 0 10px;max-width:1080px}
-.pr-lead{font:500 28px/1.3 "Glacial Indifference",sans-serif;color:var(--muted);margin:0 0 6px;max-width:1080px}
-.pr-meter{position:absolute;right:110px;top:56px;text-align:right;font:700 15px "Glacial Indifference",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.pr-meter div{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
-.pr-meter i{width:34px;height:12px;border-radius:6px;background:var(--slate-pale)}
-.pr-meter i.on{background:var(--sage-dark)}
-.pr-body{display:grid;grid-template-columns:1fr 500px;gap:56px;align-items:center;margin-top:18px;flex:1;min-height:0}
-.pr-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.pr-steps li{display:grid;grid-template-columns:190px 1fr;column-gap:20px;align-items:baseline;background:#fff;border-radius:14px;padding:14px 22px;box-shadow:0 0 0 2px var(--line)}
-.pr-steps .pr-ph{grid-row:span 2;align-self:center;justify-self:start;font:700 16px "Glacial Indifference",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;border-radius:99px;padding:6px 14px}
-.pr-ph.pl{background:var(--slate-base)}.pr-ph.du{background:var(--rust-dark)}.pr-ph.re{background:var(--sage-dark)}
-.pr-steps b{font:700 30px/1.15 "Glacial Indifference",sans-serif;color:var(--navy)}
-.pr-t{font:500 24px/1.3 "Glacial Indifference",sans-serif;color:var(--ink)}
-.pr-vis{position:relative;display:grid;place-items:center}
-.pr-vis svg{width:500px;height:auto;overflow:visible}
-.pr-foot{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:20px}
-.pr-eg,.pr-key{margin:0;font:500 21px/1.4 "Glacial Indifference",sans-serif;border-radius:6px 14px 14px 6px;padding:12px 18px}
-.pr-eg{color:var(--navy);background:#fff;border-left:8px solid var(--rust-base);box-shadow:0 0 0 2px var(--line)}
-.pr-eg b{color:var(--rust-dark)}
-.pr-key{color:var(--ink);font-weight:600;background:var(--slate-ghost);border-left:8px solid var(--sage-dark)}
-/* Skizzen: Grundformen */
-.pr-vis svg *{transition:fill .45s ease,stroke .45s ease,opacity .45s ease,stroke-dashoffset .8s var(--ease)}
-.v-board{fill:var(--slate-dark)}.v-chalk{stroke:#fff;stroke-width:6;stroke-linecap:round;fill:none;opacity:.8}
-.v-time{stroke:var(--slate-pale);stroke-width:8;stroke-linecap:round}
-.v-n>circle:first-child{fill:#fff;stroke:var(--slate-pale);stroke-width:5}
-.v-ic{fill:none;stroke:var(--slate-pale);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
-.pr-front:has(.step[data-v="1"]:not(.hidden)) .v-n1>circle:first-child{fill:var(--slate-base);stroke:var(--slate-base)}
-.pr-front:has(.step[data-v="2"]:not(.hidden)) .v-n2>circle:first-child{fill:var(--rust-dark);stroke:var(--rust-dark)}
-.pr-front:has(.step[data-v="3"]:not(.hidden)) .v-n3>circle:first-child{fill:var(--sage-dark);stroke:var(--sage-dark)}
-.pr-front:has(.step[data-v="1"]:not(.hidden)) .v-n1 .v-ic,.pr-front:has(.step[data-v="2"]:not(.hidden)) .v-n2 .v-ic,.pr-front:has(.step[data-v="3"]:not(.hidden)) .v-n3 .v-ic{stroke:#fff}
-.lw-n.lw-nw{fill:#fff}
 
-.pm-outer{fill:#fff;stroke:var(--slate-base);stroke-width:4}.pm-diag{stroke:var(--slate-base);stroke-width:3}
-.pm-f{fill:transparent}.pm-ink{stroke:var(--slate-mid);stroke-width:5;stroke-linecap:round;opacity:.0}
-.pm-center{fill:var(--slate-ghost);stroke:var(--slate-base);stroke-width:4}
-.pm-check{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:0}
-.pm-loop{fill:none;stroke:var(--sage-dark);stroke-width:5;opacity:0}
-.pr-pm:has(.step[data-v="1"]:not(.hidden)) .pm-f{fill:var(--slate-ghost)}
-.pr-pm:has(.step[data-v="1"]:not(.hidden)) .pm-ink{opacity:1}
-.pr-pm:has(.step[data-v="2"]:not(.hidden)) .pm-center{fill:var(--rust-dark);stroke:var(--rust-dark)}
-.pr-pm:has(.step[data-v="2"]:not(.hidden)) .pm-check{opacity:1}
-.pr-pm:has(.step[data-v="3"]:not(.hidden)) .pm-outer{stroke:var(--sage-dark);stroke-width:8}
-.lw-path{fill:none;stroke:var(--slate-pale);stroke-width:12;stroke-linecap:round;stroke-dasharray:2 22}
-.lw-s{fill:#fff;stroke:var(--slate-base);stroke-width:4}.lw-done{fill:var(--slate-base)}
-.lw-n{font:700 16px "Glacial Indifference",sans-serif;fill:var(--slate-base);text-anchor:middle}
-.lw-ring{fill:none;stroke:var(--slate-base);stroke-width:4;stroke-dasharray:6 6;opacity:0}
-.lw-test{fill:#fff;stroke:var(--rust-dark);stroke-width:4;stroke-linejoin:round;opacity:0}
-.lw-alt{fill:none;stroke:var(--sage-dark);stroke-width:5;stroke-linecap:round;opacity:0}
-.lw-flag{fill:var(--slate-pale);stroke:var(--slate-base);stroke-width:3}
-.pr-lw:has(.step[data-v="1"]:not(.hidden)) .lw-ring{opacity:1}
-.pr-lw:has(.step[data-v="2"]:not(.hidden)) .lw-test{opacity:1}
-.pr-lw:has(.step[data-v="3"]:not(.hidden)) .lw-alt{opacity:1}
-.lt-shelf{stroke:var(--slate-base);stroke-width:6;stroke-linecap:round}
-.lt-tray rect{fill:#fff;stroke:var(--slate-base);stroke-width:4}.lt-tray circle{fill:var(--slate-base)}
-.lt-arc{fill:none;stroke:var(--slate-pale);stroke-width:14;stroke-linecap:round}.lt-needle{stroke:var(--navy);stroke-width:6;stroke-linecap:round}.lt-hub{fill:var(--navy)}
-.lt-gauge,.lt-swap{opacity:.25}.lt-swap{fill:none;stroke:var(--sage-dark);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:0}
-.pr-lt:has(.step[data-v="1"]:not(.hidden)) .lt-gauge{opacity:1}
-.pr-lt:has(.step[data-v="1"]:not(.hidden)) .lt-arc{stroke:var(--slate-base)}
-.pr-lt:has(.step[data-v="2"]:not(.hidden)) .lt-2 rect{fill:var(--rust-dark);stroke:var(--rust-dark)}
-.pr-lt:has(.step[data-v="2"]:not(.hidden)) .lt-2 circle{fill:#fff}
-.pr-lt:has(.step[data-v="3"]:not(.hidden)) .lt-swap{opacity:1}
-.lt-badge{position:absolute;left:0;right:0;bottom:-30px;margin:0;text-align:center;font:700 18px "Glacial Indifference",sans-serif;color:var(--rust-dark)}
-.pj-line{stroke:var(--slate-pale);stroke-width:12;stroke-linecap:round}
-.pj-prog{stroke:var(--slate-base);stroke-width:12;stroke-linecap:round;stroke-dasharray:160;stroke-dashoffset:160}
-.pj-ms path{fill:#fff;stroke:var(--slate-base);stroke-width:4;opacity:0}
-.pj-goal rect{fill:var(--slate-ghost);stroke:var(--slate-base);stroke-width:4}.pj-goal path{fill:none;stroke:var(--slate-base);stroke-width:4;stroke-linecap:round}
-.pj-warn path{fill:none;stroke:var(--rust-dark);stroke-width:5;stroke-linejoin:round;stroke-linecap:round;opacity:0}
-.pj-new{fill:none;stroke:var(--sage-dark);stroke-width:5;stroke-linecap:round;stroke-dasharray:6 8;opacity:0}
-.pr-pj:has(.step[data-v="1"]:not(.hidden)) .pj-ms path{opacity:1}
-.pr-pj:has(.step[data-v="2"]:not(.hidden)) .pj-prog{stroke-dashoffset:0}
-.pr-pj:has(.step[data-v="2"]:not(.hidden)) .pj-warn path{opacity:1}
-.pr-pj:has(.step[data-v="3"]:not(.hidden)) .pj-new{opacity:1}
-.pr-pm .pr-vis svg{width:330px}
-.read .slide.praxis{padding:60px 40px}
-.read .pr-body,.read .pr-foot{grid-template-columns:1fr}
-.read .pr-steps li{grid-template-columns:1fr}.read .pr-meter{position:static;text-align:left;margin-bottom:16px}.read .pr-meter div{justify-content:flex-start}
-.read .pr-vis svg{width:100%;max-width:420px}
+.read .st{height:auto;min-width:220px}
+/* ---------- Praxisfolien Kapitel 5 (Namensraum pr-) ---------- */
+
+/* Skizzen: Grundformen */
+
 /* Fazit */
-.fazit .split{grid-template-columns:1fr 600px;gap:60px;align-items:center}
-.fazit .h{font-size:84px;margin-bottom:28px}
-.fz-list{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-.fz-list li{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start}
-.fz-n{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--rust-base);color:#fff;font:400 28px Gagalin,sans-serif}
-.fz-list li:nth-child(2) .fz-n{background:var(--sage-dark)}
-.fz-list li:nth-child(3) .fz-n{background:var(--slate-base)}
-.fz-tb .g-areas [data-k=motivation].on .shape,.fz-tb .g-areas [data-k=emotion].on .shape,.fz-tb .g-areas [data-k=mindset].on .shape,.fz-tb .g-areas [data-k=ressourcen].on .shape{fill:var(--slate-base)}
-.fz-list b{display:block;font:700 34px/1.15 "Glacial Indifference",sans-serif;color:var(--navy)}
-.fz-list span:not(.fz-n){display:block;font:500 25px/1.32 "Glacial Indifference",sans-serif;color:var(--ink);margin-top:4px}
-.fz-goal{margin:30px 0 0;font:700 34px/1.25 "Glacial Indifference",sans-serif;color:var(--navy);padding:16px 22px;background:#fff;border-left:10px solid var(--rust-base);border-radius:6px 16px 16px 6px;box-shadow:0 0 0 2px var(--line)}
-.fz-goal em{font-style:normal;color:var(--rust-dark)}
-.fz-tb{width:600px;height:600px}
-.read .fazit .split{grid-template-columns:1fr}.read .fz-tb{width:100%;height:auto;aspect-ratio:1}
+
 /* Pausenfolien: deutlicher Pausenknopf am Ende jedes Kapitels */
 .pz-head{display:flex;align-items:center;gap:34px;margin-bottom:40px}
 .pz-btn{position:relative;flex:none;width:190px;height:190px;border-radius:50%;background:var(--rust-base);display:grid;place-items:center;box-shadow:0 18px 40px -14px rgba(158,78,34,.55)}
@@ -710,16 +432,15 @@ body.cam-on .slide[data-cam=big] .sm,body.cam-on .slide[data-cam=big] .kw{max-wi
 body.cam-on .slide.cover:not(.chapter) .h{font-size:124px}
 body.cam-on .slide.cover:not(.chapter) .kw{font-size:42px}
 body.cam-on .chapter .h{font-size:104px}
-body.cam-on .outro .h{font-size:76px;max-width:900px}
+
 body.cam-on .thanks .h{font-size:104px}
 body.cam-on .chap-no{opacity:0}
 body.cam-on .tbnav{top:66px;right:60px;width:320px;height:320px}
-body.cam-on .slide[data-cam=pip] .recs,body.cam-on .slide[data-cam=pip] .team,body.cam-on .slide[data-cam=pip] .sdev,body.cam-on .slide[data-cam=pip] .rub{max-width:1090px}
-body.cam-on .termsl{padding-bottom:210px}
+
 body.cam-on .chapters~.sm{max-width:1080px}
 #menu .m-parts{display:flex;align-items:center;gap:6px;margin:0 2px 12px;color:#CBDBE9;font-size:13px}
 #menu .m-parts a{flex:1;text-align:center;color:#EFF4F9;text-decoration:none;background:#1D4670;border:1px solid #2E5E8C;border-radius:8px;padding:6px 0;font-weight:600}
-#menu .m-parts a.m-alt{flex:2.4}
+
 #menu .m-parts a.cur{background:var(--rust-dark);border-color:var(--rust-base)}
 body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -729,7 +450,7 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{animation:none!impor
   #stage{position:relative;left:auto;top:auto;transform:none;page-break-inside:avoid}
   .slide{position:relative;display:flex!important;width:1600px;height:900px;page-break-after:always}
   .step.hidden{opacity:1;transform:none}
-  .myth-cover,#progress,#jump,#black,#menu{display:none!important}
+  #progress,#jump,#black,#menu{display:none!important}
 }
 
 /* ================= HBG Corporate Design (erzeugt von build_hbg.py) ================= */
@@ -758,8 +479,7 @@ body.cam-on #cam{box-shadow:0 0 0 6px #fff,0 0 0 12px var(--slate-base),0 20px 4
 #cd-logo{position:absolute;z-index:25;right:56px;top:12px;width:156px;height:44px;color:#791D22;pointer-events:none;transition:opacity .3s ease}
 body:has(.slide.active.kipper) #cd-head,body:has(.slide.active.kipper) #cd-logo,
 body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-logo{opacity:0}
-.pr-meter{top:84px}
-.slide.praxis{padding-top:64px}
+
 .read #cd-head,.read #cd-logo{display:none}
 @media print{#cd-head,#cd-logo{display:none}}
 
@@ -771,7 +491,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
 .kw.lead{font-size:44px;font-weight:500;max-width:1300px}
 /* Spalten mit Linie oben (wie „Drei Wege“) */
 .lanes{display:grid;gap:44px;max-width:1360px}
-.lanes.c2{grid-template-columns:repeat(2,1fr);gap:70px}
+
 .lanes.c3{grid-template-columns:repeat(3,1fr)}
 .lanes.c4{grid-template-columns:repeat(4,1fr);gap:36px}
 .lanes.c5{grid-template-columns:repeat(5,1fr);gap:28px}
@@ -784,8 +504,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
 .lanes .t{display:block;font:500 28px/1.32 "Glacial Indifference",sans-serif;color:var(--ink)}
 .lanes.c4 b{font-size:33px}.lanes.c4 .t{font-size:26px}
 .lanes.c5 b{font-size:30px}.lanes.c5 .t{font-size:24px}
-.axis{display:flex;justify-content:space-between;max-width:1360px;margin-top:30px;padding-top:14px;border-top:3px solid var(--line);font:700 20px "Glacial Indifference",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
-.axis span:last-child{color:var(--rust-dark)}
+
 /* Balken */
 .bars{display:grid;gap:18px;max-width:1360px}
 .bars .row{display:grid;grid-template-columns:400px 1fr 130px;gap:26px;align-items:center}
@@ -862,7 +581,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
 .bildsplit .kw-list.mid .kw{font-size:36px}
 .bildsplit .kw-list.mid{gap:18px}
 .bildsplit.oben .kibild img{width:700px}
-.slide .h.ueber{margin-bottom:30px}
+
 .bildsplit .numbered li{padding-left:84px;text-indent:-84px}
 .bildsplit .numbered li::before{text-indent:0}
 .zahlen{display:grid;gap:34px;margin-top:10px}
@@ -872,7 +591,8 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
 .read .bildsplit,.read .bildsplit.quer{grid-template-columns:1fr}
 .read .kibild img{width:100%;height:auto}
 
-/* Korridor-Navigator (Kapitel-Startfolien) */
+#menu button.wide2{grid-column:span 2}
+/* Stufen-Navigator (Kapitel-Startfolien) */
 .knav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:900px;margin-top:46px}
 .knav i{font-style:normal;display:flex;align-items:center;gap:10px;height:62px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:#fff;font:700 19px/1.1 "Glacial Indifference",sans-serif;color:var(--muted)}
 .knav i b{font:400 30px/1 Gagalin,sans-serif;color:var(--slate-mid)}
@@ -886,6 +606,11 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
 .knav-ends span:last-child{color:var(--rust-dark)}
 .slide.active .knav i{animation:kin .5s var(--ease) both;animation-delay:calc(var(--k)*90ms + 400ms)}
 @keyframes kin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* Trichter: Möglichkeitsraum vom kleinsten zum größten Wandel */
+.trichter{width:1360px;height:110px;margin-top:26px;overflow:visible}
+.trichter .tl{font:700 20px "Glacial Indifference",sans-serif;letter-spacing:.14em;text-transform:uppercase;fill:var(--navy)}
+.trichter .tl.hot{fill:var(--rust-dark)}
+.read .trichter{width:100%;height:auto}
 /* Zeitleiste */
 .zl{position:relative;height:330px;max-width:1360px;margin-top:6px}
 .zl-axis{position:absolute;left:0;right:0;top:160px;height:6px;border-radius:3px;background:var(--slate-pale)}
@@ -943,25 +668,26 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <div class="orbit" aria-hidden="true"></div>
   <div class="mark">KI</div>
   <h1 class="h">KI und die Zukunft<br>der <em>Lernkultur.</em></h1>
-  <p class="kw">Von der Lower Boundary bis zur Upper Boundary.</p>
+  <p class="kw">Vom kleinsten bis zum größten Wandel.</p>
   <div class="line"></div>
   <p class="sm">Christoph Wegemann</p>
   <p class="sm event">Online-Fortbildung · Überblick und sieben Kapitel</p>
   <div class="notes"><ul><li>Worum es geht: wie die Forschung die Zukunft von Schule und Lernen mit KI beschreibt – vom vorsichtigsten bis zum weitreichendsten Szenario.</li><li>Die <b>ersten fünf Minuten</b> geben den ganzen Überblick. Danach folgen sieben Kapitel zum Vertiefen.</li></ul></div>
 </section>
 
-<section class="slide" data-part="1" data-title="Eine Spannweite" data-cam="big">
+<section class="slide" data-part="1" data-title="Ein Möglichkeitsraum" data-cam="big">
   <p class="label">Worum es geht</p>
-  <p class="statement kin">Nicht eine Zukunft – sondern eine <em>Spannweite.</em></p>
+  <p class="statement kin">Nicht eine Zukunft – sondern ein <em>Möglichkeitsraum.</em></p>
   <p class="kw step" style="margin-top:44px;font-weight:500;max-width:900px">Wie weit könnte sich Lernen durch KI <em>verändern?</em></p>
-  <div class="notes"><ul><li>Die Forschung fragt nicht mehr nur, wie KI den heutigen Unterricht verbessert. Sie fragt, wie weit sich Lernen verändern könnte.</li><li>Ich beschreibe die untere und die obere Grenze: die Lower und die Upper Boundary. Szenarien sind Denkwerkzeuge, keine Vorhersagen.</li></ul></div>
+  <p class="sm step" style="margin-top:30px;max-width:900px">Dafür ordne ich die Studien in fünf Stufen an – eine <b>eigene Ordnung</b>, kein Modell aus der Forschung.</p>
+  <div class="notes"><ul><li>Die Forschung fragt nicht mehr nur, wie KI den heutigen Unterricht verbessert. Sie fragt, wie weit sich Lernen verändern könnte.</li><li>Ich beschreibe den kleinsten und den größten Wandel, den die Forschung für plausibel hält – und alles dazwischen. Szenarien sind Denkwerkzeuge, keine Vorhersagen.</li><li>Klick 2: Die fünf Stufen sind meine Ordnung der Studien. Das sage ich gleich zu Beginn, damit niemand sie für ein Forschungsmodell hält.</li></ul></div>
 </section>
 
-<section class="slide seq" data-part="1" data-title="Lower Boundary" data-cam="off">
+<section class="slide seq" data-part="1" data-title="Kleinster Wandel" data-cam="off">
   <div class="bildsplit">
     <figure class="kibild hoch"><img src="assets/bilder/ki-01-lower-boundary.webp" alt="Bleistiftzeichnung: Ein Lehrer bereitet im Klassenzimmer den Unterricht an einem rot hervorgehobenen Tablet vor."><figcaption>Bild: KI-generiert</figcaption></figure>
     <div>
-      <p class="label">Lower Boundary · die vorsichtigste Entwicklung</p>
+      <p class="label">Kleinster Wandel · die vorsichtigste Entwicklung</p>
       <h2 class="h">KI als <em>Werkzeug.</em></h2>
       <ul class="kw-list mid dotted">
         <li class="kw step"><span>Klassen, Fächer und Stundenpläne bleiben.</span></li>
@@ -971,11 +697,11 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
       <p class="src" style="margin-top:36px">OECD (2020): Szenario „Schooling extended“ · OECD Digital Education Outlook 2026 · KMK (2024)</p>
     </div>
   </div>
-  <div class="notes"><ul><li>Die untere Grenze: Die Schule als Organisation ändert sich kaum.</li><li>Aber auch dieses konservative Szenario ist kein „weiter so“. → Kapitel 2</li></ul></div>
+  <div class="notes"><ul><li>Der kleinste Wandel: Die Schule als Organisation ändert sich kaum.</li><li>Aber auch dieses konservative Szenario ist kein „weiter so“. → Kapitel 2</li></ul></div>
 </section>
 
-<section class="slide seq" data-part="1" data-title="Upper Boundary" data-cam="off">
-  <p class="label">Upper Boundary · die weitreichendste Entwicklung</p>
+<section class="slide seq" data-part="1" data-title="Größter Wandel" data-cam="off">
+  <p class="label">Größter Wandel · die weitreichendste Entwicklung</p>
       <h2 class="h">Lernen ohne <em>Schule.</em></h2>
   <div class="bildsplit quer oben">
     <div>
@@ -987,13 +713,13 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     </div>
     <figure class="kibild quer"><img src="assets/bilder/ki-05-upper-boundary.webp" alt="Bleistiftzeichnung: Ein Mädchen lernt im Park mit Lupe und Heft; eine rote Linie begleitet sie, im Hintergrund nur der Umriss eines Schulgebäudes."><figcaption>Bild: KI-generiert</figcaption></figure>
   </div>
-  <p class="src" style="margin-top:30px">OECD (2020): Back to the Future of Education, Szenario „Learn-as-you-go“ · Wieczorek (2025)</p>
-  <div class="notes"><ul><li>Die obere Grenze: Die Schule verliert ihre zentrale Funktion der Wissensvermittlung.</li><li>Kein Tech-Märchen: Die OECD hat das schon 2020 als Szenario für 2040 beschrieben – für 2035 wäre es sehr spekulativ. → Kapitel 5</li></ul></div>
+  <p class="src" style="margin-top:30px">OECD (2020): Szenario „Learn-as-you-go“ – damals zu digitaler Technik allgemein, hier mit Blick auf KI gelesen · Wieczorek (2025)</p>
+  <div class="notes"><ul><li>Der größte Wandel: Die Schule verliert ihre zentrale Funktion der Wissensvermittlung.</li><li>Kein Tech-Märchen: Die OECD hat das schon 2020 als Szenario für 2040 beschrieben – für 2035 wäre es sehr spekulativ. → Kapitel 5</li></ul></div>
 </section>
 
-<section class="slide" data-part="1" data-title="Fünf Stufen" data-cam="off">
-  <p class="label">Dazwischen</p>
-  <h2 class="h m">Fünf <em>Stufen.</em></h2>
+<section class="slide" data-part="1" data-title="Möglichkeitsraum" data-cam="off">
+  <p class="label">Dazwischen · fünf Stufen</p>
+  <h2 class="h m">Der <em>Möglichkeitsraum.</em></h2>
   <div class="lanes c5">
     <div class="step"><p class="n">1</p><b>Werkzeug</b><span class="t">Schule bleibt, KI unterstützt.</span></div>
     <div class="step"><p class="n">2</p><b>Lern&shy;assistent</b><span class="t">Jedes Kind hat individuelle Hilfe.</span></div>
@@ -1001,9 +727,14 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     <div class="step hot"><p class="n">4</p><b>Lern&shy;zentrum</b><span class="t">Zeiten, Gruppen und Fächer werden flexibel.</span></div>
     <div class="step hot"><p class="n">5</p><b>Umbruch</b><span class="t">Lernen löst sich von der Schule.</span></div>
   </div>
-  <div class="axis"><span>Lower Boundary · Optimierung</span><span>Systemwandel · Upper Boundary</span></div>
+  <svg class="trichter" viewBox="0 0 1360 110" role="img" aria-label="Trichter: eng beim kleinsten Wandel, weit beim größten Wandel">
+    <defs><linearGradient id="trg" x1="0" x2="1"><stop offset="0" stop-color="var(--slate-ghost)"/><stop offset="1" stop-color="var(--rust-pale)"/></linearGradient></defs>
+    <path d="M0 47L1360 4V106L0 63Z" fill="url(#trg)"/>
+    <path d="M0 47L1360 4M0 63L1360 106" fill="none" stroke="var(--slate-mid)" stroke-width="3"/>
+    <text x="16" y="96" class="tl">Kleinster Wandel</text><text x="1344" y="58" text-anchor="end" class="tl hot">Größter Wandel</text>
+  </svg>
   <p class="tag">Synthese aus mehreren Studien – kein einzelnes Forschungsmodell</p>
-  <div class="notes"><ul><li>Diese Ordnung fasse ich aus mehreren Studien zusammen. Kein Forschungsteam hat sie so veröffentlicht.</li><li>Echte Entwicklungen verlaufen nicht linear. → Kapitel 3 und 4</li></ul></div>
+  <div class="notes"><ul><li>Diese Ordnung fasse ich aus mehreren Studien zusammen. Kein Forschungsteam hat sie so veröffentlicht. Der Trichter zeigt: Je größer der Wandel, desto offener und unsicherer wird es.</li><li>Echte Entwicklungen verlaufen nicht linear. → Kapitel 3 und 4</li></ul></div>
 </section>
 
 <section class="slide" data-part="1" data-title="Was die Empirie zeigt" data-cam="off">
@@ -1031,7 +762,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     <li class="kw step"><span>Mehr KI kann <em>mehr</em> menschliche Pädagogik bedeuten.</span></li>
   </ul>
   <p class="src" style="margin-top:40px">Robinson, Agnew &amp; Loeb (2026), Stanford · Wieczorek (2025) · EDUsummIT-Expertengruppe, Computers and Education Open (2026)</p>
-  <div class="notes"><ul><li>Klick 1: Technische und gesellschaftliche Geschwindigkeit liegen weit auseinander. → Kapitel 7</li><li>Klick 2: Die Upper Boundary der Technik ist kein pädagogischer Best Case. → Kapitel 6</li><li>Klick 3: „More-human paradox“.</li></ul></div>
+  <div class="notes"><ul><li>Klick 1: Technische und gesellschaftliche Geschwindigkeit liegen weit auseinander. → Kapitel 7</li><li>Klick 2: Der größte Wandel ist kein pädagogischer Best Case. → Kapitel 6</li><li>Klick 3: „More-human paradox“.</li></ul></div>
 </section>
 
 <section class="slide" data-part="1" data-title="Die offene Frage" data-cam="big">
@@ -1045,8 +776,8 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <h2 class="h m">Sieben <em>Kapitel.</em></h2>
   <ol class="kw-list chapters two">
     <li class="kw"><span class="cn">1</span><span>Wie Zukunftsforschung arbeitet</span></li>
-    <li class="kw"><span class="cn">5</span><span>Upper Boundary</span></li>
-    <li class="kw"><span class="cn">2</span><span>Lower Boundary</span></li>
+    <li class="kw"><span class="cn">5</span><span>Größter Wandel</span></li>
+    <li class="kw"><span class="cn">2</span><span>Kleinster Wandel</span></li>
     <li class="kw"><span class="cn">6</span><span>Chancen und Risiken</span></li>
     <li class="kw"><span class="cn">3</span><span>Lernassistent und Unterricht</span></li>
     <li class="kw"><span class="cn">7</span><span>Wie belastbar ist das?</span></li>
@@ -1061,7 +792,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     <div class="pz-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5.5" y="4" width="4.5" height="16" rx="1.2"/><rect x="14" y="4" width="4.5" height="16" rx="1.2"/></svg></div>
     <div><p class="label">Ende des Überblicks</p><p class="pz-call">Jetzt auf Pause klicken.</p></div>
   </div>
-  <p class="statement kin pz-q">Wo würdest du den heutigen Unterricht im Korridor <em>verorten?</em></p>
+  <p class="statement kin pz-q">Wo würdest du den heutigen Unterricht im Möglichkeitsraum <em>verorten?</em></p>
   <p class="pz-note"><b>Nachdenken oder notieren</b> – und dann weiter. <b>Oder später hier einsteigen:</b> Als Nächstes kommt Kapitel 1, „Wie Zukunftsforschung arbeitet“.</p>
   <div class="notes"><ul><li>Pause zum Nachdenken. Wer jetzt aufhört, steigt später mit Kapitel 1, „Wie Zukunftsforschung arbeitet“ wieder ein.</li></ul></div>
 </section>
@@ -1109,7 +840,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <div class="zl">
     <div class="zl-axis"><i class="zl-ki"></i></div>
     <span class="zl-break" style="left:15%"></span>
-    <div class="zl-ev up start" style="left:5%"><b>2001</b><span>OECD: erste Szenarien „Schooling for Tomorrow“</span></div>
+    <div class="zl-ev up start" style="left:5%"><b>2001</b><span>OECD-Szenarien „Schooling for Tomorrow“</span></div>
     <div class="zl-ev down step" style="left:25%"><b>2020</b><span>OECD: vier Szenarien für 2040</span></div>
     <div class="zl-ev up ki step" style="left:56%"><b>Nov. 2022</b><span>ChatGPT erscheint</span></div>
     <div class="zl-ev down step" style="left:78.6%"><b>2025</b><span>Bastani et al. · EdTech Hub · Wieczorek</span></div>
@@ -1130,7 +861,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   </div>
   <p class="kw step" style="margin-top:40px;font-size:36px">Gleichrangige <em>Alternativen</em> – keine Stufen.</p>
   <p class="src">OECD (2020): Back to the Future of Education. Four OECD Scenarios for Schooling · doi.org/10.1787/178ef527-en</p>
-  <div class="notes"><ul><li>Entstanden 2020, also vor ChatGPT.</li><li>Letzter Klick: Mein Korridor ordnet nach der Tiefe der Veränderung. Die Auslagerung an private Anbieter liegt quer dazu – und ist durch KI-Plattformen greifbarer geworden.</li></ul></div>
+  <div class="notes"><ul><li>Entstanden 2020, also vor ChatGPT.</li><li>Letzter Klick: Meine fünf Stufen ordnen nach der Tiefe der Veränderung. Die Auslagerung an private Anbieter liegt quer dazu – und ist durch KI-Plattformen greifbarer geworden.</li></ul></div>
 </section>
 
 <section class="slide" data-part="2" data-title="Neuere Szenarien" data-cam="off">
@@ -1151,16 +882,16 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     <div><p class="label">Ende von Kapitel 1</p><p class="pz-call">Jetzt auf Pause klicken.</p></div>
   </div>
   <p class="statement kin pz-q">Welches der vier Szenarien hältst du für <em>am plausibelsten?</em></p>
-  <p class="pz-note"><b>Nachdenken oder notieren</b> – und dann weiter. <b>Oder später hier einsteigen:</b> Als Nächstes kommt Kapitel 2, „Lower Boundary: KI als Werkzeug“.</p>
-  <div class="notes"><ul><li>Pause zum Nachdenken. Wer jetzt aufhört, steigt später mit Kapitel 2, „Lower Boundary: KI als Werkzeug“ wieder ein.</li></ul></div>
+  <p class="pz-note"><b>Nachdenken oder notieren</b> – und dann weiter. <b>Oder später hier einsteigen:</b> Als Nächstes kommt Kapitel 2, „Kleinster Wandel: KI als Werkzeug“.</p>
+  <div class="notes"><ul><li>Pause zum Nachdenken. Wer jetzt aufhört, steigt später mit Kapitel 2, „Kleinster Wandel: KI als Werkzeug“ wieder ein.</li></ul></div>
 </section>
 
 <!-- ================= Kapitel 2 ================= -->
-<section class="slide cover chapter" data-part="3" data-title="Kapitel 2" data-cam="big" data-section="2 · Lower Boundary">
+<section class="slide cover chapter" data-part="3" data-title="Kapitel 2" data-cam="big" data-section="2 · Kleinster Wandel">
   <div class="orbit" aria-hidden="true"></div>
   <p class="chap-no">2</p>
   <p class="label">Kapitel 2 von 7 · Stufe 1</p>
-  <h2 class="h">Lower Boundary:<br>KI als <em>Werkzeug.</em></h2>
+  <h2 class="h">Kleinster Wandel:<br>KI als <em>Werkzeug.</em></h2>
   <div class="knav" data-on="1" aria-hidden="true"></div>
   <div class="notes"><ul><li>Die vorsichtigste Entwicklung – und warum sie schon begonnen hat.</li></ul></div>
 </section>
@@ -1169,7 +900,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <p class="label">Was schon heute ist</p>
   <div class="hero"><p class="hero-n"><span class="count" data-to="92" data-dec="0">92</span> %</p><p class="hero-t">der 12- bis 19-Jährigen nutzen <em>KI</em><small>zumindest gelegentlich · JIM-Studie 2026, 1.200 Befragte</small></p></div>
   <p class="kw step" style="margin-top:70px">Drei von vier Nutzenden setzen sie für <em>Hausaufgaben und Lernen</em> ein.</p>
-  <div class="notes"><ul><li>Die Lower Boundary ist keine Zukunft, sondern Gegenwart: Lernen mit KI findet statt, unabhängig von der Schule.</li></ul></div>
+  <div class="notes"><ul><li>Der kleinste Wandel ist keine Zukunft, sondern Gegenwart: Lernen mit KI findet statt, unabhängig von der Schule.</li></ul></div>
 </section>
 
 <section class="slide" data-part="3" data-title="Wofür Jugendliche KI nutzen" data-cam="off">
@@ -1187,21 +918,21 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
 </section>
 
 <section class="slide" data-part="3" data-title="Lehrkräfte" data-cam="off">
-  <p class="label">Lehrkräfte der Sekundarstufe I · TALIS 2024</p>
+  <p class="label">Lehrkräfte der Sekundarstufe I · TALIS 2024 · Anteil aller Befragten</p>
   <h2 class="h m">Auch Lehrkräfte nutzen <em>KI.</em></h2>
   <div class="bars">
     <div class="row"><span class="lab">nutzen KI im Beruf</span><div class="tr"><div class="fl" style="--w:37%"></div></div><span class="val">37 %</span></div>
-    <div class="row"><span class="lab">KI hilft beim Planen</span><div class="tr"><div class="fl" style="--w:57%"></div></div><span class="val">57 %</span></div>
-    <div class="row hot"><span class="lab">Sorge um Täuschung</span><div class="tr"><div class="fl" style="--w:72%"></div></div><span class="val">72 %</span></div>
+    <div class="row soft"><span class="lab">finden: KI hilft beim Planen</span><div class="tr"><div class="fl" style="--w:57%"></div></div><span class="val">57 %</span></div>
+    <div class="row hot"><span class="lab">befürchten Täuschung</span><div class="tr"><div class="fl" style="--w:72%"></div></div><span class="val">72 %</span></div>
   </div>
   <p class="kw step" style="margin-top:44px;font-size:38px">Die Wirkung hängt von der <em>Erfahrung</em> der Lehrkraft ab.</p>
   <p class="src">OECD Digital Education Outlook 2026 (Daten: TALIS 2024) · Stanford Evidence Review, Nov. 2026</p>
-  <div class="notes"><ul><li>Vorbereitung, Material, Rückmeldung: Das ist der Kern der Lower Boundary.</li><li>KI kann Planungszeit sparen und mehr Feedback ermöglichen.</li></ul></div>
+  <div class="notes"><ul><li>Vorbereitung, Material, Rückmeldung: Das ist der Kern des kleinsten Wandels.</li><li>Achtung beim Lesen: Nur der erste Balken misst Nutzung. Die anderen beiden sind Einschätzungen – alle drei bezogen auf alle befragten Lehrkräfte.</li><li>KI kann Planungszeit sparen und mehr Feedback ermöglichen.</li></ul></div>
 </section>
 
 <section class="slide" data-part="3" data-title="Kein weiter so" data-cam="big">
-  <p class="label">Was sich trotzdem ändert</p>
-  <p class="statement kin">Auch die Lower Boundary ist kein <em>„weiter so“.</em></p>
+  <p class="label">Was sich trotzdem ändert · Bildungspolitik</p>
+  <p class="statement kin">Auch der kleinste Wandel ist kein <em>„weiter so“.</em></p>
   <p class="kw step" style="margin-top:44px;font-weight:500;max-width:900px">Prüfungen sollen <em>KI-bezogene Kompetenzen</em> berücksichtigen.</p>
   <p class="src" style="max-width:900px">KMK: Handlungsempfehlung zum Umgang mit KI in schulischen Bildungsprozessen (10.10.2024)</p>
   <div class="notes"><ul><li>Kinder nutzen KI außerhalb der Schule. Darum ändert sich die Prüfungskultur auch im konservativsten Szenario.</li></ul></div>
@@ -1212,7 +943,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     <div class="pz-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5.5" y="4" width="4.5" height="16" rx="1.2"/><rect x="14" y="4" width="4.5" height="16" rx="1.2"/></svg></div>
     <div><p class="label">Ende von Kapitel 2</p><p class="pz-call">Jetzt auf Pause klicken.</p></div>
   </div>
-  <p class="statement kin pz-q">Woran merkst du schon heute, dass die Lower Boundary <em>erreicht</em> ist?</p>
+  <p class="statement kin pz-q">Woran merkst du schon heute, dass der kleinste Wandel <em>begonnen</em> hat?</p>
   <p class="pz-note"><b>Nachdenken oder notieren</b> – und dann weiter. <b>Oder später hier einsteigen:</b> Als Nächstes kommt Kapitel 3, „Lernassistent und neuer Unterricht“.</p>
   <div class="notes"><ul><li>Pause zum Nachdenken. Wer jetzt aufhört, steigt später mit Kapitel 3, „Lernassistent und neuer Unterricht“ wieder ein.</li></ul></div>
 </section>
@@ -1351,16 +1082,16 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     <div><p class="label">Ende von Kapitel 4</p><p class="pz-call">Jetzt auf Pause klicken.</p></div>
   </div>
   <p class="statement kin pz-q">Was bliebe von Schule, wenn Zeit, Raum und Gruppen <em>flexibel</em> wären?</p>
-  <p class="pz-note"><b>Nachdenken oder notieren</b> – und dann weiter. <b>Oder später hier einsteigen:</b> Als Nächstes kommt Kapitel 5, „Upper Boundary: Lernen ohne Schule“.</p>
-  <div class="notes"><ul><li>Pause zum Nachdenken. Wer jetzt aufhört, steigt später mit Kapitel 5, „Upper Boundary: Lernen ohne Schule“ wieder ein.</li></ul></div>
+  <p class="pz-note"><b>Nachdenken oder notieren</b> – und dann weiter. <b>Oder später hier einsteigen:</b> Als Nächstes kommt Kapitel 5, „Größter Wandel: Lernen ohne Schule“.</p>
+  <div class="notes"><ul><li>Pause zum Nachdenken. Wer jetzt aufhört, steigt später mit Kapitel 5, „Größter Wandel: Lernen ohne Schule“ wieder ein.</li></ul></div>
 </section>
 
 <!-- ================= Kapitel 5 ================= -->
-<section class="slide cover chapter" data-part="6" data-title="Kapitel 5" data-cam="big" data-section="5 · Upper Boundary">
+<section class="slide cover chapter" data-part="6" data-title="Kapitel 5" data-cam="big" data-section="5 · Größter Wandel">
   <div class="orbit" aria-hidden="true"></div>
   <p class="chap-no">5</p>
   <p class="label">Kapitel 5 von 7 · Stufe 5</p>
-  <h2 class="h">Upper Boundary:<br>Lernen ohne <em>Schule.</em></h2>
+  <h2 class="h">Größter Wandel:<br>Lernen ohne <em>Schule.</em></h2>
   <div class="knav" data-on="5" aria-hidden="true"></div>
   <div class="notes"><ul><li>Die weitreichendste Zukunft, die die Forschung ernsthaft durchdenkt.</li></ul></div>
 </section>
@@ -1382,20 +1113,20 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <div class="mx">
     <div class="ay">KI steuert das Lernen</div>
     <div class="f step"><b>KI organisiert</b><span>KI plant und überwacht, Lehrkräfte vermitteln.</span></div>
-    <div class="f hi step"><b>KI macht beides</b><span>Bleiben Lehrkräfte nur Aufsicht?</span><i>Upper Boundary</i></div>
-    <div class="f lo"><b>ohne pädagogische KI</b><span>Schule wie bisher.</span><i>Lower Boundary</i></div>
+    <div class="f hi step"><b>KI macht beides</b><span>Bleiben Lehrkräfte nur Aufsicht?</span><i>Größter Wandel</i></div>
+    <div class="f lo"><b>ohne pädagogische KI</b><span>Schule wie bisher.</span><i>Kleinster Wandel</i></div>
     <div class="f step"><b>KI vermittelt</b><span>Kinder lernen mit Tutoren, Lehrkräfte steuern.</span></div>
     <div class="ax">KI vermittelt Wissen</div>
   </div>
-  <p class="src">nach Wieczorek (2025): Using ethical scenarios to explore the future of AI in primary and secondary education. Learning, Media and Technology</p>
-  <div class="notes"><ul><li>Ein Ethiker aus Dublin ordnet Szenarien nach zwei Fragen: Vermittelt KI? Steuert KI?</li><li>Unten links die Lower Boundary, oben rechts die Upper Boundary – mit der kritischen Frage nach der Rolle der Lehrkraft.</li><li>Vor der Aufnahme Volltext prüfen (Jahreszahl 2037, Aufsichts-Formulierung).</li></ul></div>
+  <p class="src">Eigene Darstellung nach Wieczorek (2025): Using ethical scenarios to explore the future of AI in primary and secondary education. Learning, Media and Technology</p>
+  <div class="notes"><ul><li>Ein Ethiker aus Dublin ordnet Szenarien nach zwei Fragen: Vermittelt KI? Steuert KI?</li><li>Unten links der kleinste Wandel, oben rechts der größte – mit der kritischen Frage nach der Rolle der Lehrkraft.</li><li>Vor der Aufnahme Volltext prüfen (Jahreszahl 2037, Aufsichts-Formulierung).</li></ul></div>
 </section>
 
 <section class="slide" data-part="6" data-title="Was ist noch lernenswert?" data-cam="big">
   <p class="label">OECD 2025 · Fallbeispiel Schreiben</p>
   <p class="quote kin">Wie verändert sich ein Curriculum, wenn KI <em class="r">schreiben</em> kann – und bald noch mehr?</p>
   <p class="src" style="margin-top:40px;max-width:900px">Fuster Rabella (2025): Evolving AI capabilities and the school curriculum. A case study on writing. OECD Education Working Papers</p>
-  <div class="notes"><ul><li>An der Upper Boundary geht es nicht nur um Organisation, sondern um die Inhalte selbst.</li><li>Die OECD spielt auch Fälle durch, in denen KI weitere menschliche Fähigkeiten beherrscht.</li></ul></div>
+  <div class="notes"><ul><li>Beim größten Wandel geht es nicht nur um Organisation, sondern um die Inhalte selbst.</li><li>Die OECD spielt auch Fälle durch, in denen KI weitere menschliche Fähigkeiten beherrscht.</li></ul></div>
 </section>
 
 <section class="slide pause" data-part="6" data-title="Kurz anhalten" data-cam="big">
@@ -1415,7 +1146,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <p class="label">Kapitel 6 von 7</p>
   <h2 class="h">Chancen und<br><em>Risiken.</em></h2>
   <div class="knav" data-on="all" aria-hidden="true"></div>
-  <div class="notes"><ul><li>Die Upper Boundary der Technik ist kein pädagogischer Best Case.</li></ul></div>
+  <div class="notes"><ul><li>Der größte Wandel ist kein pädagogischer Best Case.</li></ul></div>
 </section>
 
 <section class="slide" data-part="7" data-title="Jede Entwicklung kann kippen" data-cam="off">
@@ -1429,7 +1160,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     <div class="r step"><span class="d">Bewertung</span><span class="p">genauere Diagnostik</span><span class="n">ständige Überwachung</span></div>
     <div class="r step"><span class="d">Miteinander</span><span class="p">Raum für Begegnung</span><span class="n">Vereinzelung</span></div>
   </div>
-  <p class="src" style="margin-top:30px">Zusammengeführt aus OECD (2020, 2026), Wieczorek (2025) und EDUsummIT (2026)</p>
+  <p class="src" style="margin-top:30px">Eigene Zusammenstellung, angelehnt an OECD (2020, 2026), Wieczorek (2025) und EDUsummIT (2026)</p>
   <div class="notes"><ul><li>Je Klick eine Dimension. Die Technik entscheidet nicht allein, wie es ausgeht.</li></ul></div>
 </section>
 
@@ -1493,7 +1224,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     <g class="step"><path class="cyc-line inst" pathLength="1" d="M60 360C420 352 760 330 1300 280"/><text class="ct inst" x="1300" y="350" text-anchor="end">Institutionen: langsam</text></g>
   </svg>
   <p class="kw step punch" style="margin-top:26px!important">Machbar heißt nicht umgesetzt – und umgesetzt heißt nicht wirksam.</p>
-  <div class="notes"><ul><li>Schematisch, ohne Messwerte: Vieles aus den Stufen 2 und 3 ist technisch schon machbar.</li><li>Klick 1: Lehrpläne, Prüfungen und Schulstrukturen ändern sich über Jahre.</li><li>Klick 2: Dazwischen öffnet sich eine Lücke. Darum ist der Korridor eine Spannweite des Möglichen, keine Zeitleiste.</li></ul></div>
+  <div class="notes"><ul><li>Schematisch, ohne Messwerte: Vieles aus den Stufen 2 und 3 ist technisch schon machbar.</li><li>Klick 1: Lehrpläne, Prüfungen und Schulstrukturen ändern sich über Jahre.</li><li>Klick 2: Dazwischen öffnet sich eine Lücke. Darum ist der Möglichkeitsraum eine Spannweite des Möglichen, keine Zeitleiste.</li></ul></div>
 </section>
 
 <section class="slide" data-part="8" data-title="Zum Schluss" data-cam="big">
@@ -1511,7 +1242,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     <li>mpfs (2026): JIM-Studie 2026. <span>mpfs.de · lfk.de</span></li>
     <li>Navigating AI’s educational future (2026). <span>Computers and Education Open · doi.org/10.1016/j.caeo.2026.100422</span></li>
     <li>OECD (2020): Back to the Future of Education. <span>doi.org/10.1787/178ef527-en</span></li>
-    <li>OECD (2026): Digital Education Outlook 2026. <span>oecd.org</span></li>
+    <li>OECD (2026): Digital Education Outlook 2026. <span>doi.org/10.1787/062a7394-en</span></li>
     <li>Rahman, A. &amp; Freeman, A. (2025): Artificial Intelligence and Education Systems in 2035. <span>EdTech Hub · edtechhub.org</span></li>
     <li>Robinson, C. D., Agnew, C. &amp; Loeb, S. (2026): A Forward-Looking Research Agenda for AI and Learning. <span>scale.stanford.edu</span></li>
     <li>Walker, S. et al. (2026): The Evidence Base on AI in K-12. A November 2026 Review. <span>doi.org/10.26300/80wn-ca81</span></li>
@@ -1549,7 +1280,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <div class="m-btns">
     <button data-act="prev">◀ Zurück</button><button data-act="jump">☰ Folien</button><button data-act="next">Weiter ▶</button>
     <button data-act="full">⛶ Vollbild</button><button data-act="black">● Schwarz</button><button data-act="anim">⏸ Animation aus</button>
-    <button class="wide" data-act="cam">◉ Webcam an / aus</button>
+    <button data-act="notes">✎ Notizen</button><button class="wide2" data-act="cam">◉ Webcam an / aus</button>
   </div>
   <div class="m-parts"><span>Kapitel</span><a href="#" data-ch="1" title="Überblick">Ü</a><a href="#" data-ch="2">1</a><a href="#" data-ch="3">2</a><a href="#" data-ch="4">3</a><a href="#" data-ch="5">4</a><a href="#" data-ch="6">5</a><a href="#" data-ch="7">6</a><a href="#" data-ch="8">7</a></div>
   <table>
@@ -1558,6 +1289,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     <tr><td><kbd>G</kbd></td><td>Folienübersicht</td></tr>
     <tr><td><kbd>12</kbd> <kbd>Enter</kbd></td><td>zu Folie 12 springen</td></tr>
     <tr><td><kbd>F</kbd></td><td>Vollbild</td></tr>
+    <tr><td><kbd>S</kbd></td><td>Sprechernotizen (zweites Fenster)</td></tr>
     <tr><td><kbd>B</kbd> <kbd>.</kbd></td><td>schwarzer Bildschirm</td></tr>
     <tr><td><kbd>M</kbd></td><td>dieses Menü</td></tr>
     <tr><td><kbd>A</kbd></td><td>Animationen an/aus</td></tr>
@@ -1587,14 +1319,14 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
 </div>
 
 <script>
-/* Korridor-Navigator: fünf Stufen, aktuelle rot, erreichte blassrot (data-on="1" · "2 3" · "all") */
+/* Stufen-Navigator: fünf Stufen, aktuelle rot, erreichte blassrot (data-on="1" · "2 3" · "all") */
 (function(){
   const N=['Werkzeug','Lernassistent','Neuer Unterricht','Lernzentrum','Umbruch'];
   document.querySelectorAll('.knav').forEach(el=>{
     const on=(el.dataset.on||'').split(/\s+/).filter(Boolean), all=on.includes('all'), mx=all?0:Math.max(0,...on.map(Number));
     el.classList.toggle('all',all);
     el.innerHTML=N.map((n,i)=>{ const k=i+1, c=all?'':(on.includes(String(k))?'on':(k<mx?'reach':''));
-      return '<i class="'+c+'" style="--k:'+i+'"><b>'+k+'</b>'+n+'</i>'; }).join('')+'<p class="knav-ends"><span>Lower Boundary</span><span>Upper Boundary</span></p>';
+      return '<i class="'+c+'" style="--k:'+i+'"><b>'+k+'</b>'+n+'</i>'; }).join('')+'<p class="knav-ends"><span>Kleinster Wandel</span><span>Größter Wandel</span></p>';
   });
 })();
 </script>
@@ -1607,31 +1339,6 @@ const chapterStart=n=>slides.findIndex(s=>+s.dataset.part===n);
 const OLD_TEIL=parseInt(QS.get('teil'),10);
 if(QS.has('teil')){ QS.delete('teil'); const q=QS.toString(); try{ history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash); }catch(_){} }
 
-/* ---------- Turbine als SVG (vereinfacht nach Karlen et al.) ----------
-   <div class="tb" data-focus="needs|process|areas" data-on="kognition …">
-   Schritte mit data-tb="schlüssel" lassen beim Aufdecken das passende Teil aufleuchten. */
-(function(){
-  const P=(r,a)=>{ a=a*Math.PI/180; return (r*Math.sin(a)).toFixed(2)+' '+(-r*Math.cos(a)).toFixed(2); };
-  const sector=(r0,r1,a0,a1)=>'M'+P(r1,a0)+'A'+r1+' '+r1+' 0 0 1 '+P(r1,a1)+'L'+P(r0,a1)+'A'+r0+' '+r0+' 0 0 0 '+P(r0,a0)+'Z';
-  const arc=(r,a0,a1,flip)=>flip?'M'+P(r,a1)+'A'+r+' '+r+' 0 0 0 '+P(r,a0):'M'+P(r,a0)+'A'+r+' '+r+' 0 0 1 '+P(r,a1);
-  const AREAS=[['kognition','Kognition',330],['metakognition','Metakognition',30],['motivation','Motivation',90],['emotion','Emotion',150],['ressourcen','Ressourcen',210],['mindset','Mindset',270]];
-  const PROC=[['p1','Planung',0],['p2','Durchführung',120],['p3','Reflexion',240]];
-  const NEEDS=[['n1','Kompetenz',-22],['n2','Autonomie',5],['n3','Eingebundenheit',32]];
-  let uid=0;
-  document.querySelectorAll('.tb').forEach(tb=>{
-    const id='tb'+(uid++)+'-'; let i=0, h='<svg viewBox="-200 -200 400 400" aria-hidden="true"><g class="g g-areas">';
-    AREAS.forEach(([k,t,c])=>{ const flip=c>90&&c<270;
-      h+='<g class="k" data-k="'+k+'" style="--i:'+(i++)+'"><path class="shape" d="'+sector(150,195,c-28,c+28)+'"/><path id="'+id+k+'" d="'+arc(flip?178.5:166.5,c-28,c+28,flip)+'" fill="none"/><text><textPath href="#'+id+k+'" startOffset="50%" text-anchor="middle">'+t+'</textPath></text></g>'; });
-    h+='</g><g class="g g-proc">';
-    PROC.forEach(([k,t,c])=>{ const flip=c>90&&c<270, a0=c-56, a1=c+42;
-      h+='<g class="k" data-k="'+k+'" style="--i:'+(i++)+'"><path class="shape" d="'+sector(96,140,a0,a1)+'M'+P(89,a1)+'L'+P(147,a1)+'L'+P(118,a1+13)+'Z"/><path id="'+id+k+'" d="'+arc(flip?124:112,a0,a1,flip)+'" fill="none"/><text><textPath href="#'+id+k+'" startOffset="50%" text-anchor="middle">'+t+'</textPath></text></g>'; });
-    h+='<circle class="runner" r="8" fill="var(--rust-dark)" stroke="#fff" stroke-width="3"><animateMotion dur="5s" repeatCount="indefinite" path="M0 -145A145 145 0 1 1 0 145A145 145 0 1 1 0 -145"/></circle>';
-    h+='</g><g class="g g-needs"><g class="k" style="--i:'+(i++)+'"><circle class="shape" r="84"/>';
-    NEEDS.forEach(([k,t,y])=>{ h+='<text data-k="'+k+'" y="'+y+'" text-anchor="middle">'+t+'</text>'; });
-    tb.innerHTML=h+'</g></g></svg>';
-    tb.setAttribute('role','img'); tb.setAttribute('aria-label','SRL-Turbine, vereinfachte Darstellung');
-  });
-})();
 function applyTb(sl){
   const tb=sl.querySelector('.tbbig,.tbmid,.tbnav'); if(!tb) return;
   const shown=[...sl.querySelectorAll('.step[data-tb]:not(.hidden)')];
@@ -1885,6 +1592,7 @@ document.addEventListener('keydown',e=>{
   else if(k==='End'){ e.preventDefault(); setSteps(slides[slides.length-1],false); showSlide(slides.length-1); }
   else if(k==='g'||k==='G'){ e.preventDefault(); openJump(); }
   else if(k==='f'||k==='F'){ toggleFullscreen(); }
+  else if(k==='s'||k==='S'){ openNotes(); }
   else if(k==='b'||k==='B'||k==='.'){ document.getElementById('black').classList.toggle('on'); }
   else if(k==='m'||k==='M'){ e.preventDefault(); toggleMenu(); }
   else if(k==='a'||k==='A'){ e.preventDefault(); toggleAnim(); }
