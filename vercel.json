@@ -30,6 +30,11 @@
       "source": "/sprechtag",
       "destination": "/sprechtag/",
       "permanent": false
+    },
+    {
+      "source": "/digi-ki",
+      "destination": "/digi-ki/",
+      "permanent": false
     }
   ]
 }
