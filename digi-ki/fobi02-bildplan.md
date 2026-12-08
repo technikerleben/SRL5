@@ -17,17 +17,17 @@ Kostenlos, keine Quellenangabe nötig. Die schwarze Variante so umbenennen:
 
 ## KI-Bilder (Ordner `assets/bilder/`)
 
-Stil wie fobi01: Bleistiftzeichnung, Rot (#791D22) ausschließlich für KI.
+Stil wie fobi01: Bleistiftzeichnung, Rot (#791D22) ausschließlich für KI, keine lesbare Schrift im Bild. Wiederkehrende Figur: Lehrerin (Mitte 30, kurzes dunkles Haar, runde Brille, Strickjacke).
 Format: hoch = 900 × 1200, quer = 1600 × 900, als WebP.
 
 | Datei | Format | Folie | Motiv |
 |---|---|---|---|
-| `aiact-02-schulbot.webp` | quer | Kap. 1 „Unser Schulbot“ | Schulwebsite auf einem Laptop, rechts unten ein rotes Chatfenster „Unser Schulbot“, daneben ein Fragezeichen auf einem Prüfstempel |
-| `aiact-03-lernchat.webp` | hoch | Kap. 2 „Von Anfang an erkennbar“ | Kind schreibt auf einem Tablet in einen Lernchat; oben in Rot „Du sprichst mit einer KI“ |
+| `aiact-02-schulbot.webp` | quer | Kap. 1 „Unser Schulbot“ | Lehrerin vor Laptop mit Schulwebsite, rotes Chatfenster mit Schulgebäude-Symbol, Prüfstempel mit Fragezeichen |
+| `aiact-03-lernchat.webp` | hoch | Kap. 2 „Von Anfang an erkennbar“ | Kind schreibt auf Tablet in einen Lernchat; roter Hinweisbalken mit Funken-Symbol oben im Chat, Lehrerin zeigt darauf |
 | `aiact-04-fantasie-faelschung.webp` | quer | Kap. 3 „Echt oder erfunden?“ | Zwei Hälften: links verspielter Fantasiedrache über einer Burg, rechts täuschend echte historische Szene mit rotem Rahmen und Fragezeichen |
-| `aiact-05-textpruefung.webp` | hoch | Kap. 4 „Rechtschreibung reicht nicht“ | Lehrkraft prüft mit Stift einen Elternbrief; KI-Stellen rot markiert, daneben ein Quellenheft |
-| `aiact-06-emotionserkennung.webp` | quer | Kap. 5 „Keine KI-Emotionserkennung“ | Klassenzimmer mit Kamera; rote Etiketten „aufmerksam“, „gelangweilt“, „gestresst“ über den Köpfen, deutlich durchgestrichen |
-| `aiact-07-bewertung.webp` | hoch | Kap. 6 „Kein objektives Urteil“ | Bildschirm, auf dem eine rot gezeichnete KI eine Note vorschlägt; Lehrkraft schiebt ihn beiseite und liest selbst im Schülerheft |
+| `aiact-05-textpruefung.webp` | hoch | Kap. 4 „Rechtschreibung reicht nicht“ | Lehrerin prüft mit Stift einen Brief; einzelne Absätze rot unterlegt, daneben Buch und Lupe |
+| `aiact-06-emotionserkennung.webp` | quer | Kap. 5 „Keine KI-Emotionserkennung“ | Klassenzimmer mit Kamera; rote Bewertungsrahmen mit Gesichtssymbolen über den Köpfen, kräftig durchgestrichen |
+| `aiact-07-bewertung.webp` | hoch | Kap. 6 „Kein objektives Urteil“ | Rot leuchtender Bildschirm mit Notenvorschlag (Kästchen mit Häkchen); Lehrerin schiebt ihn beiseite und liest selbst im Schülerheft |
 
 Unter jedem Bild stehen automatisch das Symbol „Fully AI-Generated“ und der Hinweis „Bild vollständig mit KI erzeugt“.
 
