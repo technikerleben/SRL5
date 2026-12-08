@@ -51,9 +51,14 @@ h2{font:400 clamp(34px,4vw,48px)/1.05 Gagalin,sans-serif;color:var(--navy);margi
 .card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:#fff;border-radius:22px;box-shadow:0 0 0 2px var(--line);overflow:hidden;animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0)*90ms + 80ms)}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.card{animation:none}}
-.pic{position:relative;display:block;background:var(--blue-ghost);min-height:300px;overflow:hidden}
+.pic{position:relative;display:block;text-decoration:none;background:var(--blue-ghost);min-height:300px;overflow:hidden}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
 .card:hover .pic img{transform:scale(1.03)}
+.pic.ph{background:radial-gradient(circle at 78% 22%,#245688 0,var(--navy) 60%,#0F2A44 100%);display:grid;place-items:center}
+.pic.ph::before{content:"";position:absolute;right:-90px;bottom:-90px;width:320px;height:320px;border-radius:50%;border:2px solid rgba(255,255,255,.12);box-shadow:0 0 0 50px rgba(255,255,255,.03)}
+.ph-txt{position:relative;font:400 clamp(54px,7vw,92px)/1 Gagalin,sans-serif;color:#fff;letter-spacing:.01em}
+.ph-txt::after{content:"";display:block;width:90px;height:7px;border-radius:9px;margin:22px auto 0;background:linear-gradient(90deg,#B44A50,var(--red-mid))}
+.pic.ph .no{background:#fff;color:var(--navy)}
 .pic .no{position:absolute;left:22px;top:20px;background:var(--navy);color:#fff;font:400 26px/1 Gagalin,sans-serif;padding:12px 16px 10px;border-radius:14px;letter-spacing:.03em}
 .body{padding:38px 44px 40px;display:flex;flex-direction:column}
 .card h3{font:400 clamp(32px,3.4vw,44px)/1.05 Gagalin,sans-serif;color:var(--navy);margin:0 0 12px;text-wrap:balance}
@@ -163,6 +168,17 @@ const FORTBILDUNGEN = [
     ]
   },
   {
+    no: "02",
+    titel: "Der EU AI Act im <em>Schulalltag.</em>",
+    untertitel: "Was du als Lehrkraft wissen solltest.",
+    text: "Was müssen wir wissen, wenn wir KI im beruflichen Schulalltag einsetzen? Die wichtigsten Regeln des EU AI Act – mit fünf Prüffragen für die Praxis.",
+    bild: "",            // Titelbild folgt (siehe fobi02-bildplan.md)
+    platzhalter: "AI Act",
+    link: "fobi02-ai-act.html",
+    chips: ["Überblick + 7 Kapitel", "49 Folien", "Stand Dezember 2026"],
+    downloads: []
+  },
+  {
     no: "SRL",
     titel: "SRL ist keine <em>Methode!</em>",
     untertitel: "Was selbstreguliertes Lernen (nicht) ist.",
@@ -187,7 +203,9 @@ list.innerHTML=FORTBILDUNGEN.map((f,i)=>{
         `<li><a href="${d.datei}" download><span class="ico${d.alt?' alt':''}">PDF</span><span><b>${d.titel}</b><small>${d.info}</small></span>${arrow}</a></li>`).join('')}</ul>`
     : `<p class="none">Begleitmaterial folgt.</p>`;
   return `<li class="card" style="--i:${i}">
-    <a class="pic" href="${f.link}" tabindex="-1" aria-hidden="true"><img src="${f.bild}" alt="${f.bildAlt||''}" loading="lazy" style="object-position:${f.bildPos||'50% 50%'}"><span class="no">${f.no}</span></a>
+    <a class="pic${f.bild?'':' ph'}" href="${f.link}" tabindex="-1" aria-hidden="true">${f.bild
+      ? `<img src="${f.bild}" alt="${f.bildAlt||''}" loading="lazy" style="object-position:${f.bildPos||'50% 50%'}">`
+      : `<span class="ph-txt">${f.platzhalter||''}</span>`}<span class="no">${f.no}</span></a>
     <div class="body">
       <h3>${f.titel}</h3>
       <p class="sub">${f.untertitel}</p>
