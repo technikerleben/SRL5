@@ -592,6 +592,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
 .read .kibild img{width:100%;height:auto}
 
 #menu button.wide2{grid-column:span 2}
+.nv-notes li.hinweis{list-style:none;margin-left:-1.2em;color:#FFB98A;font-style:italic}
 /* Stufen-Navigator (Kapitel-Startfolien) */
 .knav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:900px;margin-top:46px}
 .knav i{font-style:normal;display:flex;align-items:center;gap:10px;height:62px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:#fff;font:700 19px/1.1 "Glacial Indifference",sans-serif;color:var(--muted)}
@@ -650,7 +651,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
 @keyframes draw{to{stroke-dashoffset:0}}
 .gesch .ct{font:700 30px "Glacial Indifference",sans-serif}
 .gesch text.tech{fill:var(--rust-dark)}.gesch text.inst{fill:var(--navy)}
-.gesch .luecke{fill:var(--rust-pale);opacity:.7}
+.gesch .luecke{fill:var(--rust-pale);opacity:.7;mix-blend-mode:multiply}
 .gesch .lt{font:400 46px Gagalin,sans-serif;fill:var(--rust-dark)}
 .read .gesch{width:100%;height:auto}.read .gesch .cyc-line{stroke-dashoffset:0!important;animation:none!important}
 .read .zl{height:auto}.read .zl-axis,.read .zl-break,.read .zl-ev::before{display:none}.read .zl-ev{position:static;width:auto;margin:0 0 18px!important;text-align:left!important}
@@ -804,7 +805,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <p class="label">Kapitel 1 von 7 · KI und die Zukunft der Lernkultur</p>
   <h2 class="h">Wie Zukunfts&shy;forschung<br><em>arbeitet.</em></h2>
   <div class="knav" data-on="all" aria-hidden="true"></div>
-  <div class="notes"><ul><li>Was Szenarien leisten – und welche es zu Schule und KI gibt.</li></ul></div>
+  <div class="notes"><ul><li>Kapitel 1: Wie Zukunftsforschung arbeitet. Bevor wir uns die einzelnen Stufen ansehen, lohnt ein Blick darauf, wie die Forschung überhaupt über Zukunft nachdenkt. Unten siehst du die fünf Stufen. In diesem Kapitel geht es um den ganzen Möglichkeitsraum.</li></ul></div>
 </section>
 
 <section class="slide seq" data-part="2" data-title="Keine Vorhersagen" data-cam="off">
@@ -820,7 +821,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     </div>
     <figure class="kibild quer"><img src="assets/bilder/ki-07-weggabelung.webp" alt="Bleistiftzeichnung: Ein Mädchen mit Rucksack steht vor einer Landschaft, in der sich der Weg in mehrere Pfade teilt; einer ist mit einer roten Linie markiert."><figcaption>Bild: KI-generiert</figcaption></figure>
   </div>
-  <div class="notes"><ul><li>In der Bildung arbeitet vor allem die OECD seit über 20 Jahren mit Szenarien, angefangen mit „Schooling for Tomorrow“ 2001.</li><li>Szenarien haben keinen Wert an sich – erst das Gespräch über sie macht sie wertvoll.</li></ul></div>
+  <div class="notes"><ul><li>Zukunftsforschung, im Englischen Strategic Foresight, arbeitet mit Szenarien. Und Szenarien sind keine Vorhersagen.</li><li>Klick 1: Sie denken bewusst mehrere plausible Zukünfte nebeneinander, nicht nur eine.</li><li>Klick 2: Für jede dieser Zukünfte spielen sie durch, was sie für Lernen und Lehren bedeuten würde.</li><li>Klick 3: Und sie stecken Grenzen ab: Was ist die vorsichtigste, was die weitreichendste Entwicklung, die man ernsthaft für möglich hält? In der Bildung arbeitet vor allem die OECD seit über zwanzig Jahren so. Am meisten bringen Szenarien übrigens, wenn man über sie ins Gespräch kommt.</li></ul></div>
 </section>
 
 <section class="slide" data-part="2" data-title="Drei Arten von Aussagen" data-cam="off">
@@ -831,7 +832,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     <div><p class="name">Extreme</p><p class="kw">Wie weit es reichen <em>könnte.</em></p></div>
   </div>
   <p class="kw step punch" style="margin-top:56px!important">Je weiter rechts, desto wichtiger die Kennzeichnung.</p>
-  <div class="notes"><ul><li>Diese drei Ebenen halte ich im ganzen Video auseinander.</li></ul></div>
+  <div class="notes"><ul><li>Wenn du Aussagen über die Zukunft von Schule hörst, lohnt es sich, drei Arten zu unterscheiden. Empirie: Was verändert KI nachweislich, gemessen in Studien? Szenarien: Was ist unter bestimmten Bedingungen plausibel? Und Extreme: Wie weit könnte es im äußersten Fall reichen?</li><li>Klick 1: Je weiter du nach rechts gehst, desto weniger gesichert ist die Aussage. Und desto wichtiger ist es, sie auch so zu kennzeichnen. Genau das versuche ich in diesem Video.</li></ul></div>
 </section>
 
 <section class="slide" data-part="2" data-title="Zeitleiste" data-cam="off">
@@ -847,7 +848,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     <div class="zl-ev up end step" style="left:89%"><b>2026</b><span>EDUsummIT · Stanford-Agenda und Evidence Review</span></div>
   </div>
   <p class="src">Zeitachse ab 2019 maßstäblich, davor verkürzt</p>
-  <div class="notes"><ul><li>Die OECD denkt seit über 20 Jahren in Szenarien über Schule nach.</li><li>Klick 1: 2020 die vier Szenarien – vor ChatGPT.</li><li>Klick 2: Ende 2022 kommt ChatGPT. Ab hier ist die Linie rot: KI prägt das Feld.</li><li>Klick 3–4: In zwei Jahren entstehen mehr Studien und Szenarien als im Jahrzehnt davor.</li></ul></div>
+  <div class="notes"><ul><li>Ein kurzer Blick zurück. Schon 2001 hat die OECD Szenarien für die Schule der Zukunft entwickelt, unter dem Titel „Schooling for Tomorrow“.</li><li>Klick 1: 2020 folgten vier neue Szenarien für das Jahr 2040. Dazu gleich mehr.</li><li>Klick 2: Ende 2022 erscheint ChatGPT. Ab hier wird die Linie rot: Generative KI prägt das Feld.</li><li>Klick 3: 2025 erscheinen in kurzer Folge wichtige Studien und Szenarien, zum Beispiel die Mathematik-Studie aus der Türkei, die du schon aus dem Überblick kennst.</li><li>Klick 4: Und 2026 kommen weitere dazu, unter anderem eine internationale Expertengruppe und eine Forschungsagenda aus Stanford. Lange war es ruhig. Jetzt verdichtet sich die Forschung in kurzer Zeit.</li></ul></div>
 </section>
 
 <section class="slide" data-part="2" data-title="Vier Zukünfte" data-cam="off">
@@ -861,7 +862,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   </div>
   <p class="kw step" style="margin-top:40px;font-size:36px">Gleichrangige <em>Alternativen</em> – keine Stufen.</p>
   <p class="src">OECD (2020): Back to the Future of Education. Four OECD Scenarios for Schooling · doi.org/10.1787/178ef527-en</p>
-  <div class="notes"><ul><li>Entstanden 2020, also vor ChatGPT.</li><li>Letzter Klick: Meine fünf Stufen ordnen nach der Tiefe der Veränderung. Die Auslagerung an private Anbieter liegt quer dazu – und ist durch KI-Plattformen greifbarer geworden.</li></ul></div>
+  <div class="notes"><ul><li>Schauen wir uns die vier OECD-Szenarien für 2040 genauer an.</li><li>Klick 1: Erstens: Die Schule wird ausgebaut. Mehr Schule, mehr Technik, aber das Grundmodell bleibt.</li><li>Klick 2: Zweitens: Bildung wird ausgelagert. Es entstehen Lernmärkte, und Familien wählen zwischen den Angeboten verschiedener Anbieter.</li><li>Klick 3: Drittens: Schule als Lernzentrum. Die Schule bleibt, aber Zeit, Raum und Gruppen werden flexibel.</li><li>Klick 4: Viertens: Lernen überall. Lernen findet jederzeit und an jedem Ort statt, und die Schule verliert ihre zentrale Rolle.</li><li>Klick 5: Wichtig: Das sind gleichrangige Alternativen, keine Stufen. Meine fünf Stufen ordnen nach der Frage, wie stark sich Lernen verändert. Das zweite Szenario, die Auslagerung an den Markt, liegt quer dazu. Durch KI-Plattformen ist es heute greifbarer als 2020.</li></ul></div>
 </section>
 
 <section class="slide" data-part="2" data-title="Neuere Szenarien" data-cam="off">
@@ -873,7 +874,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     <div class="step hot"><span class="en">Stanford · 2026</span><b>Eine Forschungsagenda</b><span class="t">Forschung soll das heutige System nicht nur optimieren</span></div>
   </div>
   <p class="src" style="margin-top:40px">Rahman &amp; Freeman (2025), EdTech Hub/IDRC · Computers and Education Open (2026) · Robinson, Agnew &amp; Loeb (2026), SCALE Stanford</p>
-  <div class="notes"><ul><li>Drei neuere Arbeiten, die KI ausdrücklich mitdenken.</li><li>Stanford kritisiert, dass viel Forschung die heutige Schule als unveränderlich voraussetzt.</li></ul></div>
+  <div class="notes"><ul><li>Seit 2020 sind neue Szenarien dazugekommen, die KI ausdrücklich mitdenken.</li><li>Klick 1: Der EdTech Hub hat 2025 vierzehn Trends und fünf Szenarien für das Jahr 2035 beschrieben, mit Blick auf Länder mit niedrigem und mittlerem Einkommen.</li><li>Klick 2: Beim EDUsummIT haben Fachleute aus dreizehn Ländern sechs Szenarien für 2030 entworfen, von der Grundschule bis zur Hochschule.</li><li>Klick 3: Und ein Team aus Stanford hat 2026 eine Forschungsagenda vorgelegt. Seine Kritik: Viel Forschung fragt nur, wie man das heutige System mit KI optimiert. Dabei setzt sie stillschweigend voraus, dass Schule bleibt, wie sie ist.</li></ul></div>
 </section>
 
 <section class="slide pause" data-part="2" data-title="Kurz anhalten" data-cam="big">
@@ -883,7 +884,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   </div>
   <p class="statement kin pz-q">Welches der vier Szenarien hältst du für <em>am plausibelsten?</em></p>
   <p class="pz-note"><b>Nachdenken oder notieren</b> – und dann weiter. <b>Oder später hier einsteigen:</b> Als Nächstes kommt Kapitel 2, „Kleinster Wandel: KI als Werkzeug“.</p>
-  <div class="notes"><ul><li>Halte das Video kurz an und denk über die Frage nach. Wenn du jetzt aufhörst, steigst du später mit Kapitel 2, „Kleinster Wandel: KI als Werkzeug“ wieder ein.</li></ul></div>
+  <div class="notes"><ul><li>Halte das Video kurz an. Überleg für dich: Welches der vier Szenarien hältst du für am plausibelsten? Notier dir gern einen Gedanken.</li><li>Wenn du jetzt aufhörst, steigst du später mit Kapitel 2, „Kleinster Wandel: KI als Werkzeug“ wieder ein.</li></ul></div>
 </section>
 
 <!-- ================= Kapitel 2 ================= -->
@@ -893,14 +894,14 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <p class="label">Kapitel 2 von 7 · Stufe 1</p>
   <h2 class="h">Kleinster Wandel:<br>KI als <em>Werkzeug.</em></h2>
   <div class="knav" data-on="1" aria-hidden="true"></div>
-  <div class="notes"><ul><li>Die vorsichtigste Entwicklung – und warum sie schon begonnen hat.</li></ul></div>
+  <div class="notes"><ul><li>Kapitel 2: der kleinste Wandel. Im Stufen-Navigator unten leuchtet jetzt Stufe 1, KI als Werkzeug. Und du wirst sehen: Diese Stufe ist keine Zukunft. Sie hat längst begonnen.</li></ul></div>
 </section>
 
 <section class="slide effect" data-part="3" data-title="92 Prozent" data-cam="off">
   <p class="label">Was schon heute ist</p>
   <div class="hero"><p class="hero-n"><span class="count" data-to="92" data-dec="0">92</span> %</p><p class="hero-t">der 12- bis 19-Jährigen nutzen <em>KI</em><small>zumindest gelegentlich · JIM-Studie 2026, 1.200 Befragte</small></p></div>
   <p class="kw step" style="margin-top:70px">Drei von vier Nutzenden setzen sie für <em>Hausaufgaben und Lernen</em> ein.</p>
-  <div class="notes"><ul><li>Der kleinste Wandel ist keine Zukunft, sondern Gegenwart: Lernen mit KI findet statt, unabhängig von der Schule.</li></ul></div>
+  <div class="notes"><ul><li>92 Prozent der Jugendlichen zwischen 12 und 19 Jahren nutzen KI, zumindest gelegentlich. Das zeigt die JIM-Studie 2026 mit 1.200 Befragten.</li><li>Klick 1: Und drei von vier, die KI nutzen, setzen sie für Hausaufgaben und zum Lernen ein.</li></ul></div>
 </section>
 
 <section class="slide" data-part="3" data-title="Wofür Jugendliche KI nutzen" data-cam="off">
@@ -914,7 +915,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     <div class="row soft step"><span class="lab">Sorgen besprechen</span><div class="tr"><div class="fl" style="--w:15%"></div></div><span class="val">15 %</span></div>
   </div>
   <p class="src" style="margin-top:36px">JIM-Studie 2026 (mpfs) · Basis: Jugendliche, die KI nutzen · Selbstauskünfte</p>
-  <div class="notes"><ul><li>Lernen und Informationssuche stehen ganz oben.</li><li>Klick: KI wird auch Ratgeber.</li></ul></div>
+  <div class="notes"><ul><li>Wofür genau? Ganz oben stehen Informationssuche und Hausaufgaben, dicht gefolgt von Anleitungen. Knapp die Hälfte nutzt KI direkt für Schule und Unterricht. Wichtig beim Lesen: Das sind Selbstauskünfte, und die Prozente beziehen sich auf die Jugendlichen, die KI nutzen.</li><li>Klick 1: Und noch etwas: 15 Prozent besprechen mit einer KI auch ihre Sorgen. KI wird also nicht nur Werkzeug, sondern auch Ratgeber.</li></ul></div>
 </section>
 
 <section class="slide" data-part="3" data-title="Lehrkräfte" data-cam="off">
@@ -927,7 +928,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   </div>
   <p class="kw step" style="margin-top:44px;font-size:38px">Die Wirkung hängt von der <em>Erfahrung</em> der Lehrkraft ab.</p>
   <p class="src">OECD Digital Education Outlook 2026 (Daten: TALIS 2024) · Stanford Evidence Review, Nov. 2026</p>
-  <div class="notes"><ul><li>Vorbereitung, Material, Rückmeldung: Das ist der Kern des kleinsten Wandels.</li><li>Achtung beim Lesen: Nur der erste Balken misst Nutzung. Die anderen beiden sind Einschätzungen – alle drei bezogen auf alle befragten Lehrkräfte.</li><li>KI kann Planungszeit sparen und mehr Feedback ermöglichen.</li></ul></div>
+  <div class="notes"><ul><li>Auch Lehrkräfte nutzen KI. Laut der internationalen TALIS-Befragung von 2024 setzen 37 Prozent der Lehrkräfte in der Sekundarstufe I KI im Beruf ein. 57 Prozent finden, dass KI beim Planen von Unterricht hilft. Und 72 Prozent befürchten, dass Schülerinnen und Schüler mit KI täuschen. Achte darauf: Nur der erste Wert misst Nutzung, die anderen beiden sind Einschätzungen.</li><li>Klick 1: Studien zeigen außerdem: KI kann Planungszeit sparen und mehr Feedback ermöglichen. Wie viel sie bringt, hängt aber auch von der Erfahrung der Lehrkraft ab.</li></ul></div>
 </section>
 
 <section class="slide" data-part="3" data-title="Kein weiter so" data-cam="big">
@@ -935,7 +936,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <p class="statement kin">Auch der kleinste Wandel ist kein <em>„weiter so“.</em></p>
   <p class="kw step" style="margin-top:44px;font-weight:500;max-width:900px">Prüfungen sollen <em>KI-bezogene Kompetenzen</em> berücksichtigen.</p>
   <p class="src" style="max-width:900px">KMK: Handlungsempfehlung zum Umgang mit KI in schulischen Bildungsprozessen (10.10.2024)</p>
-  <div class="notes"><ul><li>Kinder nutzen KI außerhalb der Schule. Darum ändert sich die Prüfungskultur auch im konservativsten Szenario.</li></ul></div>
+  <div class="notes"><ul><li>Und hier zeigt sich: Auch der kleinste Wandel ist kein „weiter so“. Wenn Kinder KI außerhalb der Schule nutzen, verändert das, was Hausaufgaben und Prüfungen aussagen.</li><li>Klick 1: Die Kultusministerkonferenz hat deshalb schon 2024 empfohlen, dass Prüfungen auch KI-bezogene Kompetenzen berücksichtigen. Das ist keine Forschung, sondern Bildungspolitik. Aber es zeigt, dass der Wandel auch dort angekommen ist.</li></ul></div>
 </section>
 
 <section class="slide pause" data-part="3" data-title="Kurz anhalten" data-cam="big">
@@ -945,7 +946,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   </div>
   <p class="statement kin pz-q">Woran merkst du schon heute, dass der kleinste Wandel <em>begonnen</em> hat?</p>
   <p class="pz-note"><b>Nachdenken oder notieren</b> – und dann weiter. <b>Oder später hier einsteigen:</b> Als Nächstes kommt Kapitel 3, „Lernassistent und neuer Unterricht“.</p>
-  <div class="notes"><ul><li>Halte das Video kurz an und denk über die Frage nach. Wenn du jetzt aufhörst, steigst du später mit Kapitel 3, „Lernassistent und neuer Unterricht“ wieder ein.</li></ul></div>
+  <div class="notes"><ul><li>Halte das Video kurz an. Überleg für dich: Woran merkst du schon heute, dass der kleinste Wandel begonnen hat? Notier dir gern einen Gedanken.</li><li>Wenn du jetzt aufhörst, steigst du später mit Kapitel 3, „Lernassistent und neuer Unterricht“ wieder ein.</li></ul></div>
 </section>
 
 <!-- ================= Kapitel 3 ================= -->
@@ -955,7 +956,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <p class="label">Kapitel 3 von 7 · Stufen 2 und 3</p>
   <h2 class="h">Lernassistent und<br>neuer <em>Unterricht.</em></h2>
   <div class="knav" data-on="2 3" aria-hidden="true"></div>
-  <div class="notes"><ul><li>Was ein persönlicher KI-Lernassistent verändern könnte – und was die Forschung dazu weiß.</li></ul></div>
+  <div class="notes"><ul><li>Kapitel 3: Lernassistent und neuer Unterricht. Im Navigator leuchten jetzt die Stufen 2 und 3. Technisch ist vieles davon schon möglich. Die spannende Frage ist: Hilft es auch beim Lernen?</li></ul></div>
 </section>
 
 <section class="slide" data-part="4" data-title="Was sich verschieben könnte" data-cam="off">
@@ -967,7 +968,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     <div class="r step"><span class="a">Bewertung des Produkts</span><span class="ar">→</span><span class="b">Bewertung des Prozesses</span></div>
     <div class="r step"><span class="a">Lehrkraft vermittelt</span><span class="ar">→</span><span class="b">Lehrkraft begleitet</span></div>
   </div>
-  <div class="notes"><ul><li>Stufe 2: Jedes Kind hat einen pädagogisch konfigurierten Lernassistenten. Stufe 3: Die Strukturen des Unterrichts selbst verändern sich.</li><li>Ob das flächendeckend wirkt, ist nicht nachgewiesen.</li></ul></div>
+  <div class="notes"><ul><li>Wenn jedes Kind einen persönlichen KI-Lernassistenten hätte, könnte sich Unterricht verschieben: vom gemeinsamen Lerntempo hin zu individuellen Lernwegen.</li><li>Klick 1: Von punktueller Rückmeldung hin zu laufendem Feedback.</li><li>Klick 2: Von der Bewertung des fertigen Produkts hin zur Bewertung des Lernprozesses.</li><li>Klick 3: Und die Lehrkraft vermittelt nicht mehr nur, sie begleitet. Ob das in der Breite wirkt, ist allerdings noch nicht nachgewiesen.</li></ul></div>
 </section>
 
 <section class="slide" data-part="4" data-title="Das Experiment" data-cam="off">
@@ -979,7 +980,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     <div class="step"><span class="en">Gruppe 3</span><b>ohne KI</b><span class="t">dient als Vergleich</span></div>
   </div>
   <p class="src" style="margin-top:40px">Bastani, Bastani, Sungu, Ge, Kabakcı &amp; Mariman (2025): Generative AI without guardrails can harm learning. PNAS 122(26)</p>
-  <div class="notes"><ul><li>Randomisierte Feldstudie – ein belastbares Design.</li><li>Gruppe 2 entspricht dem Lernassistenten aus Stufe 2.</li></ul></div>
+  <div class="notes"><ul><li>Schauen wir uns die Studie aus dem Überblick genauer an. Rund tausend Schülerinnen und Schüler einer Oberstufe in der Türkei üben Mathematik. Danach schreiben alle eine Prüfung ohne KI. Es gibt drei Gruppen.</li><li>Klick 1: Gruppe 1 übt mit einem normalen Chatbot, GPT-4, ohne besondere pädagogische Vorgaben.</li><li>Klick 2: Gruppe 2 übt mit einem KI-Tutor, der Hinweise gibt statt fertiger Lösungen. Das entspricht dem Lernassistenten aus Stufe 2.</li><li>Klick 3: Und Gruppe 3 übt ohne KI und dient als Vergleich. Weil die Gruppen zufällig eingeteilt wurden, sind die Ergebnisse recht belastbar.</li></ul></div>
 </section>
 
 <section class="slide" data-part="4" data-title="Das Ergebnis" data-cam="off">
@@ -992,7 +993,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     <div class="row step"><div class="lab">Tutor</div><div class="tr"><div class="fl zero"></div></div><div class="val zero">≈ 0</div></div>
   </div>
   <p class="src" style="margin-top:36px">Veränderung gegenüber der Gruppe ohne KI · Bastani et al. (2025), PNAS</p>
-  <div class="notes"><ul><li>In der Übung helfen beide KI-Varianten deutlich.</li><li>Klick 1–2: In der Prüfung ohne KI schneidet die Chatbot-Gruppe schlechter ab als die Gruppe ohne KI.</li><li>Klick 3: Beim Tutor ist der negative Effekt weitgehend abgemildert. Die Gestaltung macht den Unterschied.</li></ul></div>
+  <div class="notes"><ul><li>In der Übungsphase helfen beide KI-Varianten deutlich. Mit dem normalen Chatbot sind die Jugendlichen 48 Prozent besser als die Vergleichsgruppe, mit dem Tutor sogar 127 Prozent.</li><li>Klick 1: Dann kommt die Prüfung, ohne KI.</li><li>Klick 2: Die Chatbot-Gruppe schneidet jetzt 17 Prozent schlechter ab als die Gruppe, die nie KI hatte.</li><li>Klick 3: Beim Tutor dagegen ist dieser Nachteil weitgehend verschwunden. Es liegt also nicht an der KI an sich, sondern daran, wie sie gestaltet ist.</li></ul></div>
 </section>
 
 <section class="slide" data-part="4" data-title="Wachsende Evidenz" data-cam="off">
@@ -1004,7 +1005,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     <p class="kw step ev-say">In acht Monaten mehr als <em>verdoppelt</em> – und trotzdem noch ein junges Feld.</p>
   </div>
   <p class="src">Walker et al. (2026): The Evidence Base on AI in K-12. SCALE Initiative, Stanford · gezählt werden nur Studien mit kausalem Design</p>
-  <div class="notes"><ul><li>Stanford sammelt laufend Studien, die Ursache und Wirkung belastbar prüfen.</li><li>Klick 1: Im November sind es 52. Klick 2: Das ist viel Bewegung – aber noch wenig für sichere Aussagen.</li><li>Nicht mit den über 1.600 Studien aus Kapitel 7 verrechnen: anders gezählt.</li></ul></div>
+  <div class="notes"><ul><li>Wie viel wissen wir insgesamt? Ein Team aus Stanford sammelt laufend Studien, die Ursache und Wirkung belastbar prüfen. Im März 2026 waren es 20.</li><li>Klick 1: Im November 2026 sind es schon 52.</li><li>Klick 2: In acht Monaten hat sich die Zahl mehr als verdoppelt. Das zeigt, wie viel in Bewegung ist. Und zugleich, wie jung dieses Forschungsfeld noch ist.</li><li class="hinweis">Hinweis für die Aufnahme: Die 52 Studien nicht mit den über 1.600 Studien aus Kapitel 7 verrechnen: Sie sind anders gezählt.</li></ul></div>
 </section>
 
 <section class="slide seq" data-part="4" data-title="Was 52 Studien zeigen" data-cam="off">
@@ -1022,7 +1023,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
       <p class="src" style="margin-top:30px">Walker, Fesler, Martinez Claeys, Agnew &amp; Loeb (2026): The Evidence Base on AI in K-12. SCALE Initiative, Stanford</p>
     </div>
   </div>
-  <div class="notes"><ul><li>Stanford sammelt Studien mit kausalem Design: im März 20, im November 52.</li><li>Die Forschung ist jung und uneinheitlich.</li></ul></div>
+  <div class="notes"><ul><li>Was zeigen diese 52 Studien?</li><li>Klick 1: Erstens: KI hilft eher, wenn Kinder sie zum Verstehen nutzen, nicht zum Erledigen von Aufgaben.</li><li>Klick 2: Zweitens: Keine Nutzungsart verbessert Lernen zuverlässig. Die Ergebnisse sind uneinheitlich.</li><li>Klick 3: Drittens: Lernen kann sich mit KI besser anfühlen, ohne tatsächlich besser zu sein.</li><li>Klick 4: Und viertens: Ob positive Effekte langfristig anhalten, ist noch offen.</li></ul></div>
 </section>
 
 <section class="slide pause" data-part="4" data-title="Kurz anhalten" data-cam="big">
@@ -1032,7 +1033,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   </div>
   <p class="statement kin pz-q">Wann ist ein besseres Ergebnis <em>kein</em> Lernzuwachs?</p>
   <p class="pz-note"><b>Nachdenken oder notieren</b> – und dann weiter. <b>Oder später hier einsteigen:</b> Als Nächstes kommt Kapitel 4, „Schule als Lernzentrum“.</p>
-  <div class="notes"><ul><li>Halte das Video kurz an und denk über die Frage nach. Wenn du jetzt aufhörst, steigst du später mit Kapitel 4, „Schule als Lernzentrum“ wieder ein.</li></ul></div>
+  <div class="notes"><ul><li>Halte das Video kurz an. Überleg für dich: Wann ist ein besseres Ergebnis kein Lernzuwachs? Notier dir gern einen Gedanken.</li><li>Wenn du jetzt aufhörst, steigst du später mit Kapitel 4, „Schule als Lernzentrum“ wieder ein.</li></ul></div>
 </section>
 
 <!-- ================= Kapitel 4 ================= -->
@@ -1042,7 +1043,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <p class="label">Kapitel 4 von 7 · Stufe 4</p>
   <h2 class="h">Schule als<br><em>Lernzentrum.</em></h2>
   <div class="knav" data-on="4" aria-hidden="true"></div>
-  <div class="notes"><ul><li>Nicht nur der Unterricht ändert sich, sondern die Organisation. Ein ausdrückliches OECD-Szenario.</li></ul></div>
+  <div class="notes"><ul><li>Kapitel 4: Schule als Lernzentrum. Im Navigator sind wir jetzt bei Stufe 4. Hier ändert sich nicht nur der Unterricht, sondern die Organisation von Schule selbst. Auch das ist eines der vier OECD-Szenarien.</li></ul></div>
 </section>
 
 <section class="slide seq" data-part="5" data-title="Was sich verschiebt" data-cam="off">
@@ -1059,7 +1060,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     </div>
     <figure class="kibild quer"><img src="assets/bilder/ki-04-lernzentrum.webp" alt="Bleistiftzeichnung: offener Lernraum mit gemischten Altersgruppen an Werkbank, Gesprächskreis, Leseecke und Tisch; einzelne Geräte sind rot."><figcaption>Bild: KI-generiert</figcaption></figure>
   </div>
-  <div class="notes"><ul><li>Fachliches Lernen wird durch adaptive KI ergänzt. Das Menschliche bekommt mehr Gewicht.</li></ul></div>
+  <div class="notes"><ul><li>Was würde sich verschieben?</li><li>Klick 1: Gruppen würden nach Kompetenz gebildet, nicht mehr nach Alter.</li><li>Klick 2: Statt eines starren Stundenrasters gäbe es flexible Lernzeiten.</li><li>Klick 3: Fächergrenzen würden an Bedeutung verlieren.</li><li>Klick 4: Und es entstünde mehr Raum für Begegnung, für Projekte und für praktisches Arbeiten. Das fachliche Üben könnte zum Teil eine KI begleiten.</li></ul></div>
 </section>
 
 <section class="slide seq" data-part="5" data-title="Was Stanford erforschen will" data-cam="off">
@@ -1073,7 +1074,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   </ul>
   <p class="kw step punch">KI-zentrierte Schulen sind bisher kaum belastbar untersucht.</p>
   <p class="src" style="margin-top:22px">Robinson, Agnew &amp; Loeb (2026): A Forward-Looking Research Agenda for AI and Learning. SCALE Initiative, Stanford</p>
-  <div class="notes"><ul><li>Das Team-Modell ist US-amerikanisch: eine Lehrkraft mit Hilfskräften.</li><li>Letzter Klick: Die Autoren mahnen zur Vorsicht – vieles, was kursiert, ist eher Werbung als Evidenz.</li></ul></div>
+  <div class="notes"><ul><li>Auch die Stanford-Forschungsagenda nimmt solche Modelle in den Blick. Sie schlägt vor, Folgendes zu untersuchen:</li><li>Klick 1: Gruppen nach Bedarf statt nach Alter.</li><li>Klick 2: Fortschritt nach Kompetenz statt nach Zeit.</li><li>Klick 3: Flexible und erweiterte Lernzeit.</li><li>Klick 4: Und Teams statt Einzelkämpfer, mit KI-Unterstützung. Das Team-Modell ist dort allerdings sehr US-amerikanisch gedacht: eine Lehrkraft, die mehrere Hilfskräfte anleitet.</li><li>Klick 5: Zugleich mahnen die Autorinnen und Autoren zur Vorsicht: KI-zentrierte Schulen sind bisher kaum belastbar untersucht. Vieles, was darüber kursiert, ist eher Werbung als Evidenz.</li></ul></div>
 </section>
 
 <section class="slide pause" data-part="5" data-title="Kurz anhalten" data-cam="big">
@@ -1083,7 +1084,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   </div>
   <p class="statement kin pz-q">Was bliebe von Schule, wenn Zeit, Raum und Gruppen <em>flexibel</em> wären?</p>
   <p class="pz-note"><b>Nachdenken oder notieren</b> – und dann weiter. <b>Oder später hier einsteigen:</b> Als Nächstes kommt Kapitel 5, „Größter Wandel: Lernen ohne Schule“.</p>
-  <div class="notes"><ul><li>Halte das Video kurz an und denk über die Frage nach. Wenn du jetzt aufhörst, steigst du später mit Kapitel 5, „Größter Wandel: Lernen ohne Schule“ wieder ein.</li></ul></div>
+  <div class="notes"><ul><li>Halte das Video kurz an. Überleg für dich: Was bliebe von Schule, wenn Zeit, Raum und Gruppen flexibel wären? Notier dir gern einen Gedanken.</li><li>Wenn du jetzt aufhörst, steigst du später mit Kapitel 5, „Größter Wandel: Lernen ohne Schule“ wieder ein.</li></ul></div>
 </section>
 
 <!-- ================= Kapitel 5 ================= -->
@@ -1093,7 +1094,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <p class="label">Kapitel 5 von 7 · Stufe 5</p>
   <h2 class="h">Größter Wandel:<br>Lernen ohne <em>Schule.</em></h2>
   <div class="knav" data-on="5" aria-hidden="true"></div>
-  <div class="notes"><ul><li>Die weitreichendste Zukunft, die die Forschung ernsthaft durchdenkt.</li></ul></div>
+  <div class="notes"><ul><li>Kapitel 5: der größte Wandel. Im Navigator leuchtet jetzt Stufe 5, und das Rot reicht über alle Stufen. Das ist die weitreichendste Zukunft, die die Forschung ernsthaft durchdenkt: Lernen ohne Schule.</li></ul></div>
 </section>
 
 <section class="slide seq" data-part="6" data-title="Learn-as-you-go" data-cam="off">
@@ -1105,7 +1106,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     <li class="kw step"><span>Schule wäre Ort für Begegnung, Teilhabe und Praxis.</span></li>
   </ul>
   <p class="kw step punch">Eine mögliche Zukunft für 2040 – keine Vorhersage.</p>
-  <div class="notes"><ul><li>Entstanden vor ChatGPT. Generative KI macht das Szenario greifbarer, aber nicht zur Prognose.</li><li>Für 2035 wäre es sehr spekulativ.</li></ul></div>
+  <div class="notes"><ul><li>Die OECD nennt dieses Szenario „Learn-as-you-go“, also Lernen überall.</li><li>Klick 1: Ein KI-Begleiter würde Lernen über Jahre unterstützen. Das ist unsere heutige Lesart. 2020 sprach die OECD allgemein von digitaler Technik.</li><li>Klick 2: Feste Lehrpläne, Jahrgänge und Prüfungen würden teilweise ersetzt.</li><li>Klick 3: Schule wäre dann vor allem ein Ort für Begegnung, Teilhabe und Praxis.</li><li>Klick 4: Wichtig: Das ist eine mögliche Zukunft für 2040, keine Vorhersage. Für die nächsten zehn Jahre wäre sie sehr spekulativ.</li></ul></div>
 </section>
 
 <section class="slide" data-part="6" data-title="Wer übernimmt was?" data-cam="off">
@@ -1119,14 +1120,14 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     <div class="ax">KI vermittelt Wissen</div>
   </div>
   <p class="src">Eigene Darstellung nach Wieczorek (2025): Using ethical scenarios to explore the future of AI in primary and secondary education. Learning, Media and Technology</p>
-  <div class="notes"><ul><li>Ein Ethiker aus Dublin ordnet Szenarien nach zwei Fragen: Vermittelt KI? Steuert KI?</li><li>Unten links der kleinste Wandel, oben rechts der größte – mit der kritischen Frage nach der Rolle der Lehrkraft.</li><li>Vor der Aufnahme Volltext prüfen (Jahreszahl 2037, Aufsichts-Formulierung).</li></ul></div>
+  <div class="notes"><ul><li>Ein Forscher aus Dublin, Wieczorek, ordnet Szenarien nach zwei Fragen: Vermittelt KI Wissen? Und steuert KI das Lernen? Unten links steht der kleinste Wandel: Schule ohne pädagogische KI, so wie bisher.</li><li>Klick 1: Oben links: KI organisiert. Sie plant und überwacht das Lernen, die Lehrkräfte vermitteln weiterhin.</li><li>Klick 2: Oben rechts: KI macht beides. Das ist der größte Wandel. Und hier stellt sich die kritische Frage: Bleiben Lehrkräfte dann nur noch Aufsicht?</li><li>Klick 3: Unten rechts: KI vermittelt. Kinder lernen mit KI-Tutoren, und die Lehrkräfte steuern den Prozess. Die Grafik ist meine Darstellung nach Wieczorek.</li><li class="hinweis">Hinweis für die Aufnahme: Vor der Aufnahme im Volltext prüfen, wie Wieczorek die Rolle der Lehrkräfte im Feld oben rechts beschreibt.</li></ul></div>
 </section>
 
 <section class="slide" data-part="6" data-title="Was ist noch lernenswert?" data-cam="big">
   <p class="label">OECD 2025 · Fallbeispiel Schreiben</p>
   <p class="quote kin">Wie verändert sich ein Curriculum, wenn KI <em class="r">schreiben</em> kann – und bald noch mehr?</p>
   <p class="src" style="margin-top:40px;max-width:900px">Fuster Rabella (2025): Evolving AI capabilities and the school curriculum. A case study on writing. OECD Education Working Papers</p>
-  <div class="notes"><ul><li>Beim größten Wandel geht es nicht nur um Organisation, sondern um die Inhalte selbst.</li><li>Die OECD spielt auch Fälle durch, in denen KI weitere menschliche Fähigkeiten beherrscht.</li></ul></div>
+  <div class="notes"><ul><li>Beim größten Wandel geht es aber nicht nur um Organisation, sondern um die Inhalte selbst. Die OECD fragt am Beispiel des Schreibens: Wie verändert sich ein Lehrplan, wenn KI schreiben kann, und bald noch mehr? Sie spielt dafür auch Fälle durch, in denen KI weitere menschliche Fähigkeiten beherrscht.</li></ul></div>
 </section>
 
 <section class="slide pause" data-part="6" data-title="Kurz anhalten" data-cam="big">
@@ -1136,7 +1137,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   </div>
   <p class="statement kin pz-q">Was müsste ein Kind noch selbst können, wenn KI <em>fast alles</em> kann?</p>
   <p class="pz-note"><b>Nachdenken oder notieren</b> – und dann weiter. <b>Oder später hier einsteigen:</b> Als Nächstes kommt Kapitel 6, „Chancen und Risiken“.</p>
-  <div class="notes"><ul><li>Halte das Video kurz an und denk über die Frage nach. Wenn du jetzt aufhörst, steigst du später mit Kapitel 6, „Chancen und Risiken“ wieder ein.</li></ul></div>
+  <div class="notes"><ul><li>Halte das Video kurz an. Überleg für dich: Was müsste ein Kind noch selbst können, wenn KI fast alles kann? Notier dir gern einen Gedanken.</li><li>Wenn du jetzt aufhörst, steigst du später mit Kapitel 6, „Chancen und Risiken“ wieder ein.</li></ul></div>
 </section>
 
 <!-- ================= Kapitel 6 ================= -->
@@ -1146,7 +1147,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <p class="label">Kapitel 6 von 7</p>
   <h2 class="h">Chancen und<br><em>Risiken.</em></h2>
   <div class="knav" data-on="all" aria-hidden="true"></div>
-  <div class="notes"><ul><li>Der größte Wandel ist kein pädagogischer Best Case.</li></ul></div>
+  <div class="notes"><ul><li>Kapitel 6: Chancen und Risiken. Hier geht es wieder um den ganzen Möglichkeitsraum. Denn der größte Wandel ist nicht automatisch der beste.</li></ul></div>
 </section>
 
 <section class="slide" data-part="7" data-title="Jede Entwicklung kann kippen" data-cam="off">
@@ -1161,7 +1162,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     <div class="r step"><span class="d">Miteinander</span><span class="p">Raum für Begegnung</span><span class="n">Vereinzelung</span></div>
   </div>
   <p class="src" style="margin-top:30px">Eigene Zusammenstellung, angelehnt an OECD (2020, 2026), Wieczorek (2025) und EDUsummIT (2026)</p>
-  <div class="notes"><ul><li>Je Klick eine Dimension. Die Technik entscheidet nicht allein, wie es ausgeht.</li></ul></div>
+  <div class="notes"><ul><li>Jede dieser Entwicklungen kann gelingen oder kippen. Ich habe das in einer eigenen Gegenüberstellung zusammengefasst, angelehnt an mehrere der Studien. Beim Denken: Gut gestaltet führt KI zu tieferem Verständnis. Schlecht gestaltet wird das Denken ausgelagert.</li><li>Klick 1: Bei der Selbstständigkeit: mehr Autonomie, oder Abhängigkeit von KI.</li><li>Klick 2: Bei der Gerechtigkeit: Förderung für alle, oder größere Ungleichheit.</li><li>Klick 3: Bei der Rolle der Lehrkraft: mehr Zeit für Pädagogik, oder Deprofessionalisierung.</li><li>Klick 4: Bei der Bewertung: genauere Diagnostik, oder ständige Überwachung.</li><li>Klick 5: Und beim Miteinander: mehr Raum für Begegnung, oder Vereinzelung. Die Technik allein entscheidet nicht, wie es ausgeht.</li></ul></div>
 </section>
 
 <section class="slide" data-part="7" data-title="Ein Paradox" data-cam="off">
@@ -1173,7 +1174,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
       <p class="src" style="margin-top:40px">Navigating AI’s educational future: expert scenarios and implications for teaching and teacher preparation. Computers and Education Open (2026)</p>
     </div>
   </div>
-  <div class="notes"><ul><li>„More-human paradox“: Eine internationale Expertengruppe aus 13 Ländern und 18 Institutionen erwartet, dass KI pädagogische Arbeit nicht verdrängt, sondern verstärkt.</li><li>Weitere Erkenntnisse nach Lektüre des Volltexts ergänzen.</li></ul></div>
+  <div class="notes"><ul><li>Eine Erkenntnis finde ich besonders bemerkenswert. Eine internationale Expertengruppe aus 13 Ländern und 18 Institutionen spricht von einem Paradox, dem „More-Human-Paradox“: Mehr KI im Unterricht könnte mehr menschliche pädagogische Arbeit bedeuten, nicht weniger. KI würde die Arbeit von Lehrkräften dann nicht verdrängen, sondern wichtiger machen.</li><li class="hinweis">Hinweis für die Aufnahme: Weitere Erkenntnisse des Artikels nach Lektüre des Volltexts ergänzen.</li></ul></div>
 </section>
 
 <section class="slide pause" data-part="7" data-title="Kurz anhalten" data-cam="big">
@@ -1183,7 +1184,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   </div>
   <p class="statement kin pz-q">Welche Kipp-Richtung hältst du für die <em>größte Gefahr?</em></p>
   <p class="pz-note"><b>Nachdenken oder notieren</b> – und dann weiter. <b>Oder später hier einsteigen:</b> Als Nächstes kommt Kapitel 7, „Wie belastbar ist das alles?“.</p>
-  <div class="notes"><ul><li>Halte das Video kurz an und denk über die Frage nach. Wenn du jetzt aufhörst, steigst du später mit Kapitel 7, „Wie belastbar ist das alles?“ wieder ein.</li></ul></div>
+  <div class="notes"><ul><li>Halte das Video kurz an. Überleg für dich: Welche Kipp-Richtung hältst du für die größte Gefahr? Notier dir gern einen Gedanken.</li><li>Wenn du jetzt aufhörst, steigst du später mit Kapitel 7, „Wie belastbar ist das alles?“ wieder ein.</li></ul></div>
 </section>
 
 <!-- ================= Kapitel 7 ================= -->
@@ -1193,7 +1194,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <p class="label">Kapitel 7 von 7</p>
   <h2 class="h">Wie belastbar ist<br>das <em>alles?</em></h2>
   <div class="knav" data-on="all" aria-hidden="true"></div>
-  <div class="notes"><ul><li>Eine ehrliche Einordnung des Forschungsstands.</li></ul></div>
+  <div class="notes"><ul><li>Kapitel 7: Wie belastbar ist das alles? Zum Schluss eine ehrliche Einordnung, die wieder für den ganzen Möglichkeitsraum gilt.</li></ul></div>
 </section>
 
 <section class="slide seq" data-part="8" data-title="Der Forschungsstand" data-cam="off">
@@ -1209,7 +1210,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
       <p class="src" style="margin-top:30px">Robinson, Agnew &amp; Loeb (2026), SCALE Stanford · Walker et al. (2026), Evidence Review Nov. 2026</p>
     </div>
   </div>
-  <div class="notes"><ul><li>Die Stanford-Agenda fordert: Auch Null- und Negativbefunde sind wertvoll.</li></ul></div>
+  <div class="notes"><ul><li>Die Stanford-Forschungsagenda hat über 1.600 Studien zu KI in Schulen gesichtet. Nur ein kleiner Teil davon liefert belastbare Belege für Ursache und Wirkung.</li><li>Klick 1: Langzeitwirkungen sind bisher kaum untersucht.</li><li>Klick 2: Und die Autorinnen und Autoren fordern: Der Platz von KI in der Bildung soll verdient werden, nicht einfach vorausgesetzt. Auch Studien ohne Effekt oder mit negativen Ergebnissen sind dafür wertvoll.</li></ul></div>
 </section>
 
 <section class="slide" data-part="8" data-title="Zwei Geschwindigkeiten" data-cam="off">
@@ -1219,19 +1220,19 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     <path class="ax" d="M60 380H1320M60 380V20"/>
     <text class="axt" x="1320" y="410" text-anchor="end">Zeit</text>
     <text class="axt" x="44" y="24" text-anchor="end" transform="rotate(-90 44 24)">Veränderung</text>
-    <g class="step"><path class="luecke" d="M60 360C420 352 760 330 1300 280L1300 60C900 130 560 230 60 360Z"/><text class="lt" x="1110" y="215" text-anchor="middle">Lücke</text></g>
-    <g><path class="cyc-line tech" pathLength="1" d="M60 360C420 330 760 230 1300 60"/><text class="ct tech" x="1300" y="40" text-anchor="end">Technik: schnell</text></g>
     <g class="step"><path class="cyc-line inst" pathLength="1" d="M60 360C420 352 760 330 1300 280"/><text class="ct inst" x="1300" y="350" text-anchor="end">Institutionen: langsam</text></g>
+    <g><path class="cyc-line tech" pathLength="1" d="M60 360C420 330 760 230 1300 60"/><text class="ct tech" x="1300" y="40" text-anchor="end">Technik: schnell</text></g>
+    <g class="step"><path class="luecke" d="M60 360C420 352 760 330 1300 280L1300 60C900 130 560 230 60 360Z"/><text class="lt" x="1110" y="215" text-anchor="middle">Lücke</text></g>
   </svg>
   <p class="kw step punch" style="margin-top:26px!important">Machbar heißt nicht umgesetzt – und umgesetzt heißt nicht wirksam.</p>
-  <div class="notes"><ul><li>Schematisch, ohne Messwerte: Vieles aus den Stufen 2 und 3 ist technisch schon machbar.</li><li>Klick 1: Lehrpläne, Prüfungen und Schulstrukturen ändern sich über Jahre.</li><li>Klick 2: Dazwischen öffnet sich eine Lücke. Darum ist der Möglichkeitsraum eine Spannweite des Möglichen, keine Zeitleiste.</li></ul></div>
+  <div class="notes"><ul><li>Dazu kommt ein zweiter Punkt. Die Grafik ist schematisch, ohne Messwerte. Die Technik entwickelt sich schnell. Vieles aus den Stufen 2 und 3 ist heute schon machbar.</li><li>Klick 1: Schulen, Lehrpläne und Prüfungen ändern sich dagegen über Jahre.</li><li>Klick 2: Dazwischen öffnet sich eine Lücke.</li><li>Klick 3: Machbar heißt nicht umgesetzt. Und umgesetzt heißt noch nicht wirksam. Darum ist der Möglichkeitsraum keine Zeitleiste, sondern eine Spannweite des Möglichen.</li></ul></div>
 </section>
 
 <section class="slide" data-part="8" data-title="Zum Schluss" data-cam="big">
   <p class="label">Zum Schluss · die offene Frage</p>
   <p class="statement kin">Was müssen Kinder <em>selbst</em> können, wenn KI ihnen viel Denkarbeit abnehmen kann?</p>
   <p class="sm step" style="margin-top:40px;max-width:900px">Alle Studien, Links und Übersichten findest du im <b>Begleitmaterial</b>.</p>
-  <div class="notes"><ul><li>Zurück zur Frage vom Anfang. Die Forschung beantwortet sie nicht – sie macht sie dringlicher.</li></ul></div>
+  <div class="notes"><ul><li>Damit sind wir wieder bei der Frage vom Anfang: Was müssen Kinder selbst können, wenn KI ihnen viel Denkarbeit abnehmen kann? Die Forschung beantwortet diese Frage nicht. Aber sie macht sie dringlicher.</li><li>Klick 1: Alle Studien, Links und Übersichten aus diesem Video findest du im Begleitmaterial.</li></ul></div>
 </section>
 
 <section class="slide" data-part="8" data-title="Literatur" data-cam="off">
@@ -1249,7 +1250,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     <li>Walker, S. et al. (2026): The Evidence Base on AI in K-12. A November 2026 Review. <span>doi.org/10.26300/80wn-ca81</span></li>
     <li>Wieczorek, M. (2025): Using ethical scenarios to explore the future of AI in primary and secondary education. <span>Learning, Media and Technology · doi.org/10.1080/17439884.2025.2517335</span></li>
   </ol>
-  <div class="notes"><p>Quellenliste.</p></div>
+  <div class="notes"><ul><li>Hier siehst du noch einmal alle Quellen. Die Links dazu findest du im Begleitmaterial.</li></ul></div>
 </section>
 
 <section class="slide thanks" data-part="8" data-title="Danke" data-cam="big">
@@ -1260,6 +1261,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
     <p class="sm link"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><a href="mailto:christoph.wegemann@hbgdo-edu.de">christoph.wegemann@hbgdo-edu.de</a></p>
   </div>
   <p class="ai-note">Diese HTML-Präsentation wurde mithilfe von KI programmiert.</p>
+  <div class="notes"><ul><li>Danke fürs Zuschauen! Wenn du Fragen hast, dich austauschen möchtest oder weitere Studien kennst, schreib mir gern.</li></ul></div>
 </section>
 
 
