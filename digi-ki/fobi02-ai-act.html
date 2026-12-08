@@ -666,12 +666,13 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
 .lanes.icos>div{display:flex;flex-direction:column;gap:6px}
 /* EU-Symbole: offizielle SVGs aus assets/eu-icons/, sonst Platzhalter */
 .euico{display:inline-block;height:1.5em;width:auto;vertical-align:-.38em;margin-right:.4em}
-.euico.xl{height:120px;margin:0 0 18px;align-self:flex-start}
+.euico.xl{height:auto;width:auto;max-width:100%;max-height:96px;margin:0 0 20px;align-self:flex-start}
 .euico-ph{display:inline-grid;place-items:center;height:1.5em;min-width:2.6em;padding:0 .35em;margin-right:.4em;vertical-align:-.38em;border:2px dashed var(--slate-mid);border-radius:.3em;font:700 .55em/1 "Glacial Indifference",sans-serif;letter-spacing:.08em;color:var(--slate-base);text-transform:uppercase;white-space:nowrap}
 .euico-ph.xl{height:120px;min-width:120px;font-size:20px;margin:0 0 18px;align-self:flex-start;text-align:center;line-height:1.2}
 /* KI-Bilder: Platzhalter, solange die Datei fehlt */
 .kibild figcaption{display:flex;align-items:center;font-size:20px}
 .kibild.fehlt>img{display:none}
+.kibild figcaption img.euico,.kibild.hoch figcaption img.euico,.kibild.quer figcaption img.euico{display:inline-block;width:auto;height:24px;border-radius:0;box-shadow:none;margin-right:10px;vertical-align:middle}
 .kibild .ph{display:none}
 .kibild.fehlt .ph{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:34px;border:3px dashed var(--slate-mid);border-radius:14px;background:var(--slate-ghost);color:var(--navy)}
 .kibild.hoch.fehlt .ph{height:660px;width:495px}
@@ -726,7 +727,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <div class="lanes c4">
     <div class="step"><span class="en">Skript</span><b>Mit KI geplant</b><span class="t">Generative KI hat beim Strukturieren und Formulieren geholfen.</span></div>
     <div class="step"><span class="en">Prüfung</span><b>Von mir verantwortet</b><span class="t">Fachlich geprüft, überarbeitet, Stand Dezember 2026.</span></div>
-    <div class="step hot"><span class="en">Bilder</span><b>Vollständig KI</b><span class="t"><img class="euico" src="assets/eu-icons/ai-generated.svg" alt="EU-Symbol Fully AI-Generated"> Jede Illustration ist gekennzeichnet.</span></div>
+    <div class="step hot"><span class="en">Bilder</span><b>Vollständig KI</b><span class="t"><img class="euico" src="assets/eu-icons/ai-generated.png" alt="EU-Symbol Fully AI-Generated"> Jede Illustration ist gekennzeichnet.</span></div>
     <div class="step"><span class="en">Aufnahme</span><b>Echt</b><span class="t">Stimme und Videobild sind nicht künstlich.</span></div>
   </div>
   <div class="notes"><ul><li>Weil Transparenz in diesem Video ein Thema ist, fange ich gleich mit gutem Beispiel an.</li><li>Klick 1: Das Skript wurde mit Unterstützung einer generativen KI geplant und formuliert.</li><li>Klick 2: Ich habe den Inhalt fachlich geprüft, verändert und übernehme die Verantwortung für die fertige Fassung.</li><li>Klick 3: Alle Illustrationen, die du siehst, wurden mit KI erzeugt. Du erkennst sie am EU-Symbol und am Hinweis „Bild vollständig mit KI erzeugt“.</li><li>Klick 4: Die Aufnahme und meine Stimme sind dagegen echt.</li></ul></div>
@@ -855,7 +856,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
       </ul>
       <p class="kw step punch">Dann kann die Schule selbst Anbieter werden.</p>
     </div>
-    <figure class="kibild quer"><img src="assets/bilder/aiact-02-schulbot.webp" alt="Bleistiftzeichnung: Eine Lehrerin sitzt vor einem Laptop mit einer Schulwebsite; unten rechts öffnet sich ein rotes Chatfenster mit einem kleinen Schulgebäude-Symbol, daneben liegt ein großer Prüfstempel mit Fragezeichen."><figcaption><img class="euico" src="assets/eu-icons/ai-generated.svg" alt="">Bild vollständig mit KI erzeugt</figcaption></figure>
+    <figure class="kibild quer"><img src="assets/bilder/aiact-02-schulbot.webp" alt="Bleistiftzeichnung: Eine Lehrerin sitzt vor einem Laptop mit einer Schulwebsite; unten rechts öffnet sich ein rotes Chatfenster mit einem kleinen Schulgebäude-Symbol, daneben liegt ein großer Prüfstempel mit Fragezeichen."><figcaption><img class="euico" src="assets/eu-icons/ai-generated.png" alt="">Bild vollständig mit KI erzeugt</figcaption></figure>
   </div>
   <div class="notes"><ul><li>Besonders vorsichtig sollten Schulen bei eigenen KI-Angeboten sein. Stell dir vor, eine Schule nimmt ein frei verfügbares KI-System …</li><li>Klick 1: … passt es an …</li><li>Klick 2: … nennt es „Unser Schulbot“ …</li><li>Klick 3: … und stellt es öffentlich auf die Schulwebsite.</li><li>Klick 4: Je nach Gestaltung kann die Schule dadurch selbst zum Anbieter werden. Dann entstehen deutlich umfangreichere Pflichten.</li></ul></div>
 </section>
@@ -889,7 +890,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
 
 <section class="slide seq" data-part="3" data-title="Du sprichst mit einer KI" data-cam="off">
   <div class="bildsplit">
-    <figure class="kibild hoch"><img src="assets/bilder/aiact-03-lernchat.webp" alt="Bleistiftzeichnung: Ein Kind schreibt auf einem Tablet in einen Lernchat; ganz oben im Chatfenster leuchtet ein deutlicher roter Hinweisbalken mit einem Funken-Symbol, die Lehrerin zeigt erklärend darauf."><figcaption><img class="euico" src="assets/eu-icons/ai-generated.svg" alt="">Bild vollständig mit KI erzeugt</figcaption></figure>
+    <figure class="kibild hoch"><img src="assets/bilder/aiact-03-lernchat.webp" alt="Bleistiftzeichnung: Ein Kind schreibt auf einem Tablet in einen Lernchat; ganz oben im Chatfenster leuchtet ein deutlicher roter Hinweisbalken mit einem Funken-Symbol, die Lehrerin zeigt erklärend darauf."><figcaption><img class="euico" src="assets/eu-icons/ai-generated.png" alt="">Bild vollständig mit KI erzeugt</figcaption></figure>
     <div>
       <p class="label">Art. 50 Abs. 1 · seit 2. August 2026</p>
       <h2 class="h">Von Anfang an <em>erkennbar.</em></h2>
@@ -961,7 +962,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
         <div class="r hot step"><span>Eine echte Stimme sagt, was sie nie gesagt hat</span><i>kann ein Deepfake sein</i></div>
       </div>
     </div>
-    <figure class="kibild quer"><img src="assets/bilder/aiact-04-fantasie-faelschung.webp" alt="Bleistiftzeichnung in zwei Hälften: links ein verspielter Fantasiedrache über einer Burg, rechts eine täuschend echt wirkende historische Szene mit einem roten Rahmen und einem Fragezeichen."><figcaption><img class="euico" src="assets/eu-icons/ai-generated.svg" alt="">Bild vollständig mit KI erzeugt</figcaption></figure>
+    <figure class="kibild quer"><img src="assets/bilder/aiact-04-fantasie-faelschung.webp" alt="Bleistiftzeichnung in zwei Hälften: links ein verspielter Fantasiedrache über einer Burg, rechts eine täuschend echt wirkende historische Szene mit einem roten Rahmen und einem Fragezeichen."><figcaption><img class="euico" src="assets/eu-icons/ai-generated.png" alt="">Bild vollständig mit KI erzeugt</figcaption></figure>
   </div>
   <div class="notes"><ul><li>Ein klar erkennbarer Fantasiedrache ist normalerweise kein Deepfake.</li><li>Klick 1: Ein täuschend echtes Bild, das eine historische Person bei einem Ereignis zeigt, das nie stattgefunden hat, kann dagegen ein Deepfake sein.</li><li>Klick 2: Das Gleiche gilt für eine künstlich erzeugte Stimme oder ein Video, in dem eine reale Person scheinbar etwas sagt, was sie nie gesagt hat.</li></ul></div>
 </section>
@@ -982,9 +983,9 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <p class="label">Seit Juni 2026 · kostenlos, ohne Quellenangabe nutzbar</p>
   <h2 class="h m">Drei <em>EU-Symbole.</em></h2>
   <div class="lanes c3 icos">
-    <div><img class="euico xl" src="assets/eu-icons/ai.svg" alt="EU-Symbol für KI-Beteiligung"><b>Allgemeines KI-Symbol</b><span class="t">KI war beteiligt – am besten mit kurzem Text daneben, was genau.</span></div>
-    <div class="step hot"><img class="euico xl" src="assets/eu-icons/ai-generated.svg" alt="EU-Symbol Fully AI-Generated"><b>Fully AI-Generated</b><span class="t">Vollständig mit KI erzeugt, z. B. eine Illustration nur aus einer Eingabe.</span></div>
-    <div class="step"><img class="euico xl" src="assets/eu-icons/ai-modified.svg" alt="EU-Symbol Partially AI-Modified"><b>Partially AI-Modified</b><span class="t">Ein echtes Foto, nachträglich mit KI verändert, z. B. Gesicht ausgetauscht.</span></div>
+    <div><img class="euico xl" src="assets/eu-icons/ai.png" alt="EU-Symbol für KI-Beteiligung"><b>Allgemeines KI-Symbol</b><span class="t">KI war beteiligt – am besten mit kurzem Text daneben, was genau.</span></div>
+    <div class="step hot"><img class="euico xl" src="assets/eu-icons/ai-generated.png" alt="EU-Symbol Fully AI-Generated"><b>Fully AI-Generated</b><span class="t">Vollständig mit KI erzeugt, z. B. eine Illustration nur aus einer Eingabe.</span></div>
+    <div class="step"><img class="euico xl" src="assets/eu-icons/ai-modified.png" alt="EU-Symbol Partially AI-Modified"><b>Partially AI-Modified</b><span class="t">Ein echtes Foto, nachträglich mit KI verändert, z. B. Gesicht ausgetauscht.</span></div>
   </div>
   <p class="tag">Die Symbole sind freiwillig. Eine gesetzlich nötige Kennzeichnung ist es nicht.</p>
   <div class="notes"><ul><li>Seit Juni 2026 stellt die Europäische Kommission eigene Symbole kostenlos zur Verfügung. Jede Person und jede Organisation darf sie nutzen, eine Quellenangabe ist nicht nötig. Es gibt drei Arten. Das allgemeine KI-Symbol zeigt: KI war beteiligt. Daneben erklärst du am besten kurz, welche Teile betroffen sind.</li><li>Klick 1: Das Symbol „Fully AI-Generated“ steht für Inhalte, die vollständig durch KI erzeugt wurden, zum Beispiel eine Illustration, die nur aus einer Eingabe entstanden ist.</li><li>Klick 2: Das Symbol „Partially AI-Modified“ steht für ursprünglich menschliche Inhalte, die nachträglich mit KI verändert wurden. Ein Beispiel wäre ein echtes Foto, in dem ein Gesicht ausgetauscht wurde.</li><li>Wichtig: Die Symbole sind freiwillig. Wenn eine Kennzeichnung gesetzlich nötig ist, ist die Pflicht selbst aber nicht freiwillig. Und das Symbol allein erfüllt nicht in jedem Fall alle Anforderungen.</li></ul></div>
@@ -994,8 +995,8 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <p class="label">Getestet: mit Text besser verstanden</p>
   <h2 class="h m">Symbol plus <em>einfache Sprache.</em></h2>
   <div class="labelbsp">
-    <p><img class="euico" src="assets/eu-icons/ai-generated.svg" alt="">Bild vollständig mit KI erzeugt.</p>
-    <p class="step"><img class="euico" src="assets/eu-icons/ai-modified.svg" alt="">Originalfoto teilweise mit KI verändert.</p>
+    <p><img class="euico" src="assets/eu-icons/ai-generated.png" alt="">Bild vollständig mit KI erzeugt.</p>
+    <p class="step"><img class="euico" src="assets/eu-icons/ai-modified.png" alt="">Originalfoto teilweise mit KI verändert.</p>
   </div>
   <ul class="kw-list mid dotted step" style="margin-top:44px">
     <li class="kw"><span>beim ersten Hinsehen sichtbar, nicht verdeckt, groß genug</span></li>
@@ -1037,7 +1038,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
 
 <section class="slide" data-part="5" data-title="Was prüfen heißt" data-cam="off">
   <div class="bildsplit">
-    <figure class="kibild hoch"><img src="assets/bilder/aiact-05-textpruefung.webp" alt="Bleistiftzeichnung: Eine Lehrerin prüft mit einem Stift einen ausgedruckten Brief; einzelne Absätze sind rot unterlegt, daneben liegen ein aufgeschlagenes Buch und eine Lupe."><figcaption><img class="euico" src="assets/eu-icons/ai-generated.svg" alt="">Bild vollständig mit KI erzeugt</figcaption></figure>
+    <figure class="kibild hoch"><img src="assets/bilder/aiact-05-textpruefung.webp" alt="Bleistiftzeichnung: Eine Lehrerin prüft mit einem Stift einen ausgedruckten Brief; einzelne Absätze sind rot unterlegt, daneben liegen ein aufgeschlagenes Buch und eine Lupe."><figcaption><img class="euico" src="assets/eu-icons/ai-generated.png" alt="">Bild vollständig mit KI erzeugt</figcaption></figure>
     <div>
       <p class="label">Prüfen heißt: den Inhalt prüfen</p>
       <h2 class="h">Rechtschreibung reicht <em>nicht.</em></h2>
@@ -1091,7 +1092,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
         <li class="kw step"><span>Ausnahme nur aus medizinischen oder Sicherheits&shy;gründen</span></li>
       </ul>
     </div>
-    <figure class="kibild quer"><img src="assets/bilder/aiact-06-emotionserkennung.webp" alt="Bleistiftzeichnung: Klassenzimmer mit einer Kamera an der Wand; über den Köpfen der Kinder schweben rote Bewertungsrahmen mit kleinen Gesichtssymbolen, die mit einem kräftigen Strich durchgestrichen sind."><figcaption><img class="euico" src="assets/eu-icons/ai-generated.svg" alt="">Bild vollständig mit KI erzeugt</figcaption></figure>
+    <figure class="kibild quer"><img src="assets/bilder/aiact-06-emotionserkennung.webp" alt="Bleistiftzeichnung: Klassenzimmer mit einer Kamera an der Wand; über den Köpfen der Kinder schweben rote Bewertungsrahmen mit kleinen Gesichtssymbolen, die mit einem kräftigen Strich durchgestrichen sind."><figcaption><img class="euico" src="assets/eu-icons/ai-generated.png" alt="">Bild vollständig mit KI erzeugt</figcaption></figure>
   </div>
   <div class="notes"><ul><li>Jetzt kommt eine klare rote Linie: KI-gestützte Emotionserkennung ist in Bildungseinrichtungen grundsätzlich verboten, und zwar schon seit Februar 2025.</li><li>Klick 1: Gemeint sind Systeme, die aus biometrischen Daten Gefühle oder Absichten ableiten sollen, zum Beispiel aus Gesicht, Stimme oder Körperhaltung.</li><li>Klick 2: Ein denkbares Beispiel wäre eine Software, die über die Kameras der Tablets beobachtet, welche Kinder angeblich aufmerksam, gelangweilt oder gestresst sind. Oder eine automatische Auswertung von Gesichtern während einer Prüfung.</li><li>Klick 3: Eine enge Ausnahme gibt es nur aus medizinischen oder Sicherheitsgründen.</li></ul></div>
 </section>
@@ -1156,7 +1157,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
 
 <section class="slide seq" data-part="7" data-title="Kein objektives Urteil" data-cam="off">
   <div class="bildsplit">
-    <figure class="kibild hoch"><img src="assets/bilder/aiact-07-bewertung.webp" alt="Bleistiftzeichnung: Auf einem rot leuchtenden Bildschirm erscheint ein Notenvorschlag als Kästchen mit Häkchen; eine Lehrerin schiebt den Bildschirm beiseite und liest selbst konzentriert in einem Schülerheft."><figcaption><img class="euico" src="assets/eu-icons/ai-generated.svg" alt="">Bild vollständig mit KI erzeugt</figcaption></figure>
+    <figure class="kibild hoch"><img src="assets/bilder/aiact-07-bewertung.webp" alt="Bleistiftzeichnung: Auf einem rot leuchtenden Bildschirm erscheint ein Notenvorschlag als Kästchen mit Häkchen; eine Lehrerin schiebt den Bildschirm beiseite und liest selbst konzentriert in einem Schülerheft."><figcaption><img class="euico" src="assets/eu-icons/ai-generated.png" alt="">Bild vollständig mit KI erzeugt</figcaption></figure>
     <div>
       <p class="label">Die Verantwortung bleibt bei uns</p>
       <h2 class="h">Kein objektives <em>Urteil.</em></h2>
@@ -1251,7 +1252,7 @@ body:has(.slide.active .pic.cur) #cd-head,body:has(.slide.active .pic.cur) #cd-l
   <div class="lanes c4">
     <div><span class="en">Skript</span><b>Mit KI-Unterstützung</b><span class="t">geplant und formuliert</span></div>
     <div><span class="en">Verantwortung</span><b>C. Wegemann</b><span class="t">fachlich geprüft und redaktionell verantwortet</span></div>
-    <div class="hot"><span class="en">Bilder</span><b>Vollständig KI</b><span class="t"><img class="euico" src="assets/eu-icons/ai-generated.svg" alt="EU-Symbol Fully AI-Generated"> alle Illustrationen</span></div>
+    <div class="hot"><span class="en">Bilder</span><b>Vollständig KI</b><span class="t"><img class="euico" src="assets/eu-icons/ai-generated.png" alt="EU-Symbol Fully AI-Generated"> alle Illustrationen</span></div>
     <div><span class="en">Aufnahme</span><b>Echt</b><span class="t">Stimme und Videobild</span></div>
   </div>
   <p class="src" style="margin-top:40px">Stand: Dezember 2026 · Allgemeine Orientierung, keine Rechtsberatung. Ersetzt nicht die Prüfung des konkreten Systems, des Zwecks und verbindlicher Vorgaben.</p>

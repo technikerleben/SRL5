@@ -133,6 +133,10 @@ dd{margin:0 0 0}
 .lit li{margin-bottom:2.2mm;break-inside:avoid}
 .impressum{margin-top:7mm;font-size:7.6pt;line-height:1.45;color:var(--muted)}
 .impressum h3{margin-top:0}
+.lanes img.eu{display:block;height:6.5mm;width:auto;max-width:100%;margin:0 0 1.8mm}
+.beispiel .lbl{display:flex;align-items:center;gap:2.6mm;margin:0 0 1.6mm}
+.beispiel .lbl:last-child{margin:0}
+.beispiel .lbl img{height:5mm;width:auto}
 .linien{height:150mm;background:repeating-linear-gradient(to bottom,transparent 0,transparent 7.6mm,var(--pale) 7.6mm,var(--pale) 7.9mm)}
 .schluss{display:flex;flex-direction:column;justify-content:flex-end;height:178mm}
 .schluss .impressum{margin:0;padding-top:3mm;border-top:1.6pt solid var(--rust)}
@@ -331,16 +335,16 @@ dd{margin:0 0 0}
   <p>Seit Juni 2026 stellt die Europäische Kommission drei Symbole kostenlos zur Verfügung, nutzbar ohne Quellenangabe:</p>
   <div class="fig">
     <div class="lanes c2" style="grid-template-columns:1fr 1fr 1fr">
-      <div><span class="en">Basis</span><b>Allgemeines KI-Symbol</b>KI war beteiligt. Am besten mit kurzem Text, was genau.</div>
-      <div class="hot"><span class="en">Fully AI-Generated</span><b>Vollständig KI</b>z. B. eine Illustration, die nur aus einer Eingabe entstand</div>
-      <div><span class="en">Partially AI-Modified</span><b>Teilweise verändert</b>z. B. ein echtes Foto, in dem ein Gesicht ausgetauscht wurde</div>
+      <div><img class="eu" src="../assets/eu-icons/ai.png" alt="EU-Symbol KI"><span class="en">Basis</span><b>Allgemeines KI-Symbol</b>KI war beteiligt. Am besten mit kurzem Text, was genau.</div>
+      <div class="hot"><img class="eu" src="../assets/eu-icons/ai-generated.png" alt="EU-Symbol AI Generated"><span class="en">Fully AI-Generated</span><b>Vollständig KI</b>z. B. eine Illustration, die nur aus einer Eingabe entstand</div>
+      <div><img class="eu" src="../assets/eu-icons/ai-modified.png" alt="EU-Symbol AI Modified"><span class="en">Partially AI-Modified</span><b>Teilweise verändert</b>z. B. ein echtes Foto, in dem ein Gesicht ausgetauscht wurde</div>
     </div>
     <p class="cap"><b>Abbildung 6:</b> Die drei EU-Symbole (Download siehe Quellen). Die Symbole sind <b>freiwillig</b> – eine gesetzlich nötige Kennzeichnung ist es nicht, und das Symbol allein erfüllt nicht immer alle Anforderungen.</p>
   </div>
 
   <h3>Symbol plus einfache Sprache</h3>
   <p>Die EU hat die Symbole getestet: Mit einem kurzen Text daneben wurden sie besser verstanden. Für die Schule ist das besonders sinnvoll, zum Beispiel:</p>
-  <div class="beispiel"><b>Bild vollständig mit KI erzeugt.</b><br><b>Originalfoto teilweise mit KI verändert.</b></div>
+  <div class="beispiel"><p class="lbl"><img src="../assets/eu-icons/ai-generated.png" alt=""><b>Bild vollständig mit KI erzeugt.</b></p><p class="lbl"><img src="../assets/eu-icons/ai-modified.png" alt=""><b>Originalfoto teilweise mit KI verändert.</b></p></div>
   <p>Das Symbol sollte beim ersten Hinsehen sichtbar, nicht verdeckt und groß genug sein und beim Herunterladen und Weitergeben erhalten bleiben.</p>
   <div class="denk"><div class="t"><i></i>Zum Nachdenken</div><p>Woran hätten deine Lernenden das letzte KI-Bild in deinem Unterricht erkannt?</p></div>
   <p class="quellen">Quellen: Art. 3 Nr. 60, Art. 50 Abs. 4 Verordnung (EU) 2024/1689 · Europäische Kommission: Code of Practice on Transparency of AI-Generated Content (10.06.2026) · EU icons for labelling AI-generated content.</p>

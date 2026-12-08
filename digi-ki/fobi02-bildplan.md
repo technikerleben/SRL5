@@ -7,13 +7,13 @@ Sobald eine Datei mit dem richtigen Namen im Ordner liegt, erscheint sie automat
 
 Download als ZIP (SVG): https://ec.europa.eu/newsroom/dae/redirection/document/129546
 (Seite: https://digital-strategy.ec.europa.eu/en/policies/eu-icons-labelling-ai-generated-content)
-Kostenlos, keine Quellenangabe nötig. Die schwarze Variante so umbenennen:
+Kostenlos, keine Quellenangabe nötig. Eingebunden: schwarze Variante, freigestellt (transparenter Hintergrund):
 
 | Datei | Symbol |
 |---|---|
-| `assets/eu-icons/ai.svg` | allgemeines KI-Symbol |
-| `assets/eu-icons/ai-generated.svg` | Fully AI-Generated |
-| `assets/eu-icons/ai-modified.svg` | Partially AI-Modified |
+| `assets/eu-icons/ai.png` | allgemeines KI-Symbol |
+| `assets/eu-icons/ai-generated.png` | Fully AI-Generated |
+| `assets/eu-icons/ai-modified.png` | Partially AI-Modified |
 
 ## KI-Bilder (Ordner `assets/bilder/`)
 
