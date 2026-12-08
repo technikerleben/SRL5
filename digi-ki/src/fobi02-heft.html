@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Der EU AI Act im Schulalltag – Heft zum Selbststudium</title>
+<!-- Quelle für fobi02-heft.pdf · Druck: python3 build-heft.py (Chromium, A5) -->
+<style>
+@font-face{font-family:Gagalin;src:url(../assets/fonts/gagalin.woff2) format("woff2")}
+@font-face{font-family:"Glacial Indifference";src:url(../assets/fonts/glacial-400.woff2) format("woff2");font-weight:100 550}
+@font-face{font-family:"Glacial Indifference";src:url(../assets/fonts/glacial-700.woff2) format("woff2");font-weight:551 900}
+:root{--navy:#163A5C;--blue:#245688;--mid:#6C93B8;--pale:#CBDBE9;--ghost:#EFF4F9;--rust:#791D22;--rmid:#E8C9CB;--rpale:#F8EEEE;--sage:#3F6B4D;--ink:#1F2020;--muted:#5A5A5A;--line:rgba(36,86,136,.22)}
+@page{size:148mm 210mm;margin:15mm 14mm 17mm 14mm;@bottom-center{content:counter(page);font:400 7.5pt "Glacial Indifference",sans-serif;color:#8A8A8A}}
+@page :first{margin:0;@bottom-center{content:none}}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:400 9.4pt/1.58 "Glacial Indifference",sans-serif;color:var(--ink);hyphens:auto;-webkit-hyphens:auto}
+p{margin:0 0 2.6mm}
+b,strong{font-weight:700}
+em{font-style:normal;color:var(--rust)}
+a{color:var(--blue);text-decoration:none;word-break:break-all}
+.kicker{font:700 6.6pt/1.2 "Glacial Indifference",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--rust);margin:0 0 1.6mm}
+h1,h2,h3{font-family:Gagalin,sans-serif;font-weight:400;color:var(--navy);margin:0;letter-spacing:.005em;break-after:avoid}
+h2{font-size:17pt;line-height:1.08;margin:0 0 5mm}
+h2.bar{padding-bottom:3mm;border-bottom:1.6pt solid var(--rust)}
+h3{font-size:10.6pt;line-height:1.15;margin:5.5mm 0 2mm}
+.page{break-before:page}
+ul,ol{margin:0 0 2.8mm;padding-left:5mm}
+li{margin:0 0 1.4mm}
+ol.big>li{padding-left:1mm}
+ol.big>li::marker{font-weight:700;color:var(--navy)}
+.small{font-size:8pt;color:var(--muted)}
+
+/* Titel */
+.cover{position:relative;height:210mm;padding:15mm 14mm 0}
+.cover .top{font:700 6.4pt "Glacial Indifference",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.cover h1{font-size:26pt;line-height:1.02;margin:13mm 0 6mm}
+.cover .sub{font-size:11pt;line-height:1.45;color:var(--blue);margin:0 0 6mm}
+.cover .rule{width:16mm;height:2.2pt;background:var(--rust);border-radius:2pt;margin:0 0 4mm}
+.cover .name{font-weight:700;color:var(--navy)}
+.cover .visual{margin-top:16mm}
+.cover .band{position:absolute;left:0;right:0;bottom:0;height:23mm;background:var(--rust);color:#fff;font:700 6.6pt "Glacial Indifference",sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:9.5mm 14mm 0}
+
+/* Fünf Fragen als Leiste */
+.knav{display:grid;grid-template-columns:repeat(5,1fr);gap:1.4mm;margin:0 0 5mm}
+.knav i{font-style:normal;display:block;border:.7pt solid var(--line);border-radius:1.4mm;padding:1.3mm 1.6mm;font:700 6pt/1.2 "Glacial Indifference",sans-serif;color:var(--muted)}
+.knav i b{display:block;font:400 9pt/1 Gagalin,sans-serif;color:var(--mid);margin-bottom:.6mm}
+.knav i.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.knav i.on b{color:#fff}
+.knav.all i{color:var(--navy);border-color:var(--pale)}
+.knav.all i b{color:var(--navy)}
+
+/* Kapitelanfang */
+.chapno{font:400 36pt/0.9 Gagalin,sans-serif;color:var(--rust);margin:0 0 1.2mm}
+.chap h2{margin-bottom:4mm}
+
+/* Kästen */
+.merke{border-left:2.4pt solid var(--rust);padding:.6mm 0 .6mm 3.4mm;margin:4mm 0;font-weight:700;color:var(--navy);break-inside:avoid}
+.denk{background:var(--rpale);border-radius:2mm;padding:3mm 4mm 3.2mm;margin:5mm 0 4mm;break-inside:avoid}
+.denk .t{display:flex;align-items:center;gap:1.6mm;font:700 6.8pt "Glacial Indifference",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--rust);margin-bottom:1mm}
+.denk .t i{display:inline-grid;place-items:center;width:3.6mm;height:3.6mm;border-radius:50%;background:var(--rust)}
+.denk .t i::before{content:"";width:1.2mm;height:1.5mm;border-left:.5mm solid #fff;border-right:.5mm solid #fff}
+.denk p{margin:0;font-weight:700;color:var(--navy);font-size:9.6pt;line-height:1.4}
+.quellen{margin-top:4mm;padding-top:1.6mm;border-top:.6pt solid var(--line);font-size:7pt;line-height:1.4;color:var(--muted)}
+.fig{border:.7pt solid var(--line);border-radius:2mm;padding:3.2mm 3.6mm;margin:3mm 0 4mm;break-inside:avoid}
+.cap{font-size:6.9pt;line-height:1.35;color:var(--muted);margin:2mm 0 0}
+.cap b{color:var(--blue)}
+.beispiel{background:var(--ghost);border-radius:2mm;padding:3mm 4mm;margin:3mm 0 4mm;font-size:10pt;line-height:1.5;color:var(--navy);break-inside:avoid}
+.neu{display:inline-block;font:700 6pt "Glacial Indifference",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--rust);border-radius:1mm;padding:.5mm 1.4mm;margin-right:1.4mm;vertical-align:.3mm}
+
+/* Inhalt */
+.toc{list-style:none;padding:0;margin:0}
+.toc li{display:grid;grid-template-columns:7mm 1fr auto;gap:2mm;border-bottom:.6pt solid var(--line);padding:2.1mm 0;margin:0}
+.toc .n{font:400 10pt Gagalin,sans-serif;color:var(--rust)}
+.toc .p{color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* Raster: Spalten mit Linie oben */
+.lanes{display:grid;gap:3mm}
+.lanes.c2{grid-template-columns:1fr 1fr}
+.lanes.c4{grid-template-columns:1fr 1fr}
+.lanes>div{border-top:1.6pt solid var(--mid);padding-top:1.6mm;font-size:8pt;line-height:1.38}
+.lanes>div.hot{border-top-color:var(--rust)}
+.lanes .en{display:block;font:700 5.8pt "Glacial Indifference",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-bottom:.6mm}
+.lanes b{display:block;color:var(--navy);font-size:9pt;margin-bottom:.4mm}
+
+/* Zeitleiste */
+.zeit{list-style:none;padding:0;margin:0}
+.zeit li{display:grid;grid-template-columns:4mm 18mm 1fr;gap:2mm;align-items:start;margin:0;padding:1.3mm 0;position:relative}
+.zeit li::before{content:"";width:2.4mm;height:2.4mm;border-radius:50%;border:.7mm solid var(--navy);background:#fff;margin-top:.8mm}
+.zeit li.ja::before{background:var(--rust);border-color:var(--rust)}
+.zeit li::after{content:"";position:absolute;left:1.55mm;top:5mm;bottom:-1.6mm;width:.5mm;background:var(--pale)}
+.zeit li:last-child::after{display:none}
+.zeit .d{font:400 9pt Gagalin,sans-serif;color:var(--navy)}
+.zeit li.ja .d{color:var(--rust)}
+
+/* Gegenüberstellung */
+.gg{display:grid;grid-template-columns:auto 1fr 1fr;gap:1.4mm 3mm;font-size:8.2pt;line-height:1.3;align-items:center}
+.gg .h{font:700 5.8pt "Glacial Indifference",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.gg .h.p{color:var(--sage)}.gg .h.n{color:var(--rust)}
+.gg .d{font-weight:700;color:var(--navy);text-align:right}
+.gg .p:not(.h){border-left:1.6pt solid var(--sage);padding-left:2mm}
+.gg .n:not(.h){border-left:1.6pt solid var(--rust);padding-left:2mm}
+
+/* Risikostufen */
+.risk{display:grid;gap:1.4mm}
+.risk div{display:grid;grid-template-columns:27mm 1fr;gap:3mm;align-items:center;border-radius:1.6mm;padding:1.8mm 3mm;font-size:8.2pt;line-height:1.3}
+.risk b{font:700 6.2pt "Glacial Indifference",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.risk .r1{background:var(--rust);color:#fff}
+.risk .r2{background:var(--rmid);color:var(--ink)}.risk .r2 b{color:var(--rust)}
+.risk .r3{background:var(--pale);color:var(--ink)}.risk .r3 b{color:var(--navy)}
+.risk .r4{background:var(--ghost);color:var(--ink)}.risk .r4 b{color:var(--blue)}
+
+/* Fünf Fragen groß */
+.fragen{list-style:none;padding:0;margin:0;counter-reset:f}
+.fragen li{counter-increment:f;display:grid;grid-template-columns:8mm 1fr;gap:2.6mm;margin:0 0 2.6mm;break-inside:avoid}
+.fragen li::before{content:counter(f);display:grid;place-items:center;width:7mm;height:7mm;border-radius:1.6mm;background:var(--navy);color:#fff;font:400 10pt Gagalin,sans-serif}
+.fragen li.hot::before{background:var(--rust)}
+.fragen b{display:block;color:var(--navy);font-size:9.6pt}
+.fragen span{display:block;font-size:8.4pt;line-height:1.42}
+
+/* Checkliste */
+.check{border:1pt dashed var(--mid);border-radius:2.4mm;padding:3.4mm 4mm 2mm}
+.check li{list-style:none;display:grid;grid-template-columns:5mm 1fr;gap:2mm;margin:0 0 1.9mm;font-size:8.8pt;line-height:1.45}
+.check li::before{content:"";width:3.6mm;height:3.6mm;border:.8pt solid var(--navy);border-radius:.8mm;margin-top:.5mm}
+.check ul{padding:0;margin:0}
+.check b{color:var(--navy)}
+
+/* Begriffe */
+dl{margin:0}
+dt{font-weight:700;color:var(--blue);margin-top:1.5mm;break-after:avoid}
+dl{font-size:8.5pt;line-height:1.42}
+dd{margin:0 0 0}
+.lit{padding-left:5mm;font-size:8pt;line-height:1.42}
+.lit li{margin-bottom:2.2mm;break-inside:avoid}
+.impressum{margin-top:7mm;font-size:7.6pt;line-height:1.45;color:var(--muted)}
+.impressum h3{margin-top:0}
+.linien{height:150mm;background:repeating-linear-gradient(to bottom,transparent 0,transparent 7.6mm,var(--pale) 7.6mm,var(--pale) 7.9mm)}
+.schluss{display:flex;flex-direction:column;justify-content:flex-end;height:178mm}
+.schluss .impressum{margin:0;padding-top:3mm;border-top:1.6pt solid var(--rust)}
+</style>
+</head>
+<body>
+
+<!-- ============ Titel ============ -->
+<section class="cover">
+  <div class="top">Heinrich-Böll-Gesamtschule Dortmund · Heft zum Selbststudium</div>
+  <h1>Der EU AI Act<br>im <em>Schulalltag</em></h1>
+  <p class="sub">Was du als Lehrkraft über die europäische KI-Verordnung wissen solltest – mit fünf Prüffragen für jeden KI-Einsatz.</p>
+  <div class="rule"></div>
+  <p class="name">Christoph Wegemann</p>
+  <div class="visual">
+    <ol class="fragen">
+      <li><span><b>Freigabe</b>Ist das Werkzeug für die Schule freigegeben?</span></li>
+      <li><span><b>Daten</b>Welche Daten gebe ich ein?</span></li>
+      <li><span><b>Gegenüber</b>Wissen Lernende, dass sie mit einer KI sprechen?</span></li>
+      <li class="hot"><span><b>Kennzeichnen</b>Könnte der Inhalt echt wirken, obwohl er künstlich ist?</span></li>
+      <li class="hot"><span><b>Prüfen</b>Habe ich das Ergebnis wirklich geprüft?</span></li>
+    </ol>
+  </div>
+  <div class="band">Begleitheft zur Online-Fortbildung · Stand Dezember 2026</div>
+</section>
+
+<!-- ============ Vorwort ============ -->
+<section class="page">
+  <p class="kicker">Vorweg</p>
+  <h2>Über dieses <em>Heft</em></h2>
+  <p>Dieses Heft ist die Lesefassung der Online-Fortbildung „Der EU AI Act im Schulalltag“. Es enthält dieselben Inhalte wie das Video. Du kannst es von vorn nach hinten lesen oder einzelne Kapitel aufschlagen.</p>
+  <p>Am Anfang steht <b>das Wichtigste in Kürze</b>. Danach folgen sieben Kapitel. Jedes endet mit einer Frage zum Nachdenken und mit den Quellen, auf die es sich stützt. Hinten findest du ein kleines Begriffsverzeichnis, eine Checkliste zum Kopieren und alle Quellen mit Links.</p>
+
+  <h3>Zwei Hinweise vorweg</h3>
+  <p><b>Erstens:</b> Das Heft bietet eine allgemeine Orientierung für den Schulalltag. Es ist <b>keine Rechtsberatung</b> und ersetzt nicht die Prüfung des konkreten KI-Systems, des Einsatzzwecks oder verbindlicher Vorgaben von Schule, Schulträger und Land.</p>
+  <p><b>Zweitens:</b> Das Heft gibt den Stand vom Dezember 2026 wieder. Die KI-Verordnung wird schrittweise wirksam und wurde im Juli 2026 bereits einmal geändert. Termine können sich also weiter verschieben.</p>
+
+  <h3>Wie dieses Heft entstanden ist</h3>
+  <p>Gliederung und Texte sind mit Unterstützung generativer KI entstanden. Ich habe alle Aussagen anhand der Originalquellen geprüft, überarbeitet und übernehme die Verantwortung für den Inhalt. Damit ist dieses Heft selbst ein Beispiel für das, worum es in Kapitel 4 geht.</p>
+
+  <h3>Der rote Faden: fünf Fragen</h3>
+  <p>Durch alle Kapitel ziehen sich fünf Prüffragen. Am Anfang jedes Kapitels zeigt eine Leiste, um welche Fragen es dort vor allem geht:</p>
+  <div class="knav"><i class="on"><b>1</b>Freigabe</i><i><b>2</b>Daten</i><i><b>3</b>Gegenüber</i><i><b>4</b>Kennzeichnen</i><i><b>5</b>Prüfen</i></div>
+</section>
+
+<!-- ============ Inhalt ============ -->
+<section class="page">
+  <p class="kicker">Überblick</p>
+  <h2 class="bar">Inhalt</h2>
+  <ol class="toc">
+    <li><span class="n">·</span><span>Das Wichtigste in Kürze</span><span class="p" data-to="kurz"></span></li>
+    <li><span class="n">·</span><span>Was wann gilt und worauf es ankommt</span><span class="p" data-to="grund"></span></li>
+    <li><span class="n">1</span><span>Anbieter und Betreiber</span><span class="p" data-to="k1"></span></li>
+    <li><span class="n">2</span><span>Gespräche mit einer KI</span><span class="p" data-to="k2"></span></li>
+    <li><span class="n">3</span><span>Bilder, Stimmen, Deepfakes</span><span class="p" data-to="k3"></span></li>
+    <li><span class="n">4</span><span>Texte, Elternbriefe, Website</span><span class="p" data-to="k4"></span></li>
+    <li><span class="n">5</span><span>Rote Linien</span><span class="p" data-to="k5"></span></li>
+    <li><span class="n">6</span><span>Bewertung und Entscheidungen</span><span class="p" data-to="k6"></span></li>
+    <li><span class="n">7</span><span>Prüfroutine und Fazit</span><span class="p" data-to="k7"></span></li>
+    <li><span class="n">·</span><span>Begriffe · Checkliste · Quellen</span><span class="p" data-to="anhang"></span></li>
+  </ol>
+</section>
+
+<!-- ============ Kurz ============ -->
+<section class="page" id="kurz">
+  <p class="kicker">Überblick</p>
+  <h2 class="bar">Das Wichtigste <em>in Kürze</em></h2>
+  <ol class="big">
+    <li><b>Es kommt aufs Risiko an.</b> Die KI-Verordnung regelt KI nach ihrem Risiko für Gesundheit, Sicherheit und Grundrechte. Schule ist nicht automatisch ein Hochrisikobereich. Eine Ideensammlung oder eine Illustration ist nicht hochriskant, nur weil sie in einer Schule entsteht.</li>
+    <li><b>Einiges gilt schon.</b> Seit Februar 2025 gelten Verbote und die Pflicht zur KI-Kompetenz, seit August 2026 die Transparenzpflichten, seit Dezember 2026 zwei neue Verbote. Die strengen Hochrisiko-Regeln für Bildung folgen erst im Dezember 2027.</li>
+    <li><b>Ein Werkzeug nutzen ist etwas anderes als ein KI-Angebot veröffentlichen.</b> Wer ein System verändert und unter eigenem Namen öffentlich anbietet, kann selbst zum Anbieter werden.</li>
+    <li><b>Kinder müssen wissen, dass sie mit einer KI sprechen.</b> Wir sagen es deutlich und altersgerecht, bevor sie einen Chatbot nutzen. Und Transparenz ersetzt keinen Datenschutz.</li>
+    <li><b>Was echt wirken kann, wird gekennzeichnet.</b> Deepfakes müssen sichtbar oder hörbar gekennzeichnet werden. KI-Bilder im Unterricht kennzeichnen wir freiwillig immer, am besten mit EU-Symbol und kurzem Text.</li>
+    <li><b>Prüfen heißt: den Inhalt prüfen.</b> Öffentliche Texte zu Themen von öffentlichem Interesse brauchen eine Kennzeichnung oder echte menschliche Verantwortung.</li>
+    <li><b>Es gibt rote Linien.</b> KI-Emotionserkennung ist in Schulen verboten, ebenso KI, die Nacktbilder realer Personen ohne Einwilligung erzeugt.</li>
+    <li><b>Die pädagogische Entscheidung bleibt menschlich.</b> Noten, Förderentscheidungen und Laufbahnempfehlungen übernehmen wir nicht ungeprüft aus einer KI.</li>
+  </ol>
+</section>
+
+<!-- ============ Grundlagen ============ -->
+<section class="page" id="grund">
+  <p class="kicker">Auf einen Blick</p>
+  <h2>Was ist der <em>EU AI Act?</em></h2>
+  <p>Der AI Act ist eine Verordnung der Europäischen Union, auf Deutsch <b>KI-Verordnung</b>. Er ist am 1. August 2024 in Kraft getreten. Seine Regeln werden schrittweise wirksam. Als EU-Verordnung gilt er in allen Mitgliedstaaten unmittelbar, ohne dass ein deutsches Gesetz ihn umsetzen muss.</p>
+  <p>Die Grundidee ist einfach: Nicht jede KI ist gleich gefährlich. Je größer der mögliche Einfluss auf Gesundheit, Sicherheit und Grundrechte, desto strenger die Regeln.</p>
+  <div class="fig">
+    <div class="risk">
+      <div class="r1"><b>Verboten</b><span>z. B. KI-Emotionserkennung in Schulen</span></div>
+      <div class="r2"><b>Hochriskant</b><span>z. B. KI, die Leistungen bewertet, über Bildungswege entscheidet oder Prüfungen überwacht</span></div>
+      <div class="r3"><b>Transparenz</b><span>z. B. Chatbots, täuschend echte Bilder und Videos</span></div>
+      <div class="r4"><b>Geringes Risiko</b><span>z. B. Ideen für eine Überschrift, eine Formulierungshilfe</span></div>
+    </div>
+    <p class="cap"><b>Abbildung 1:</b> Die Risikostufen der KI-Verordnung, vereinfacht und mit Beispielen aus der Schule.</p>
+  </div>
+  <p>Wichtig ist eine Klarstellung: <b>Schule ist nicht automatisch ein Hochrisikobereich</b>, und nicht jede Nutzung von KI im Unterricht ist eine Hochrisikoanwendung. Hochriskant können im Bildungsbereich Systeme sein, die über den Zugang zu Bildung entscheiden, Lernende Bildungswegen zuordnen, Lernergebnisse bewerten oder Prüfungen überwachen.</p>
+
+  <h3>Was wann gilt</h3>
+  <div class="fig">
+    <ol class="zeit">
+      <li class="ja"><span class="d">08/2024</span><span>Die Verordnung tritt in Kraft.</span></li>
+      <li class="ja"><span class="d">02/2025</span><span><b>Verbote</b> (u. a. Emotionserkennung in Schulen) und Pflicht zur <b>KI-Kompetenz</b></span></li>
+      <li class="ja"><span class="d">07/2026</span><span>„Digital Omnibus“: Die EU ändert die Verordnung und verschiebt Termine.</span></li>
+      <li class="ja"><span class="d">08/2026</span><span><b>Transparenzpflichten</b> für Chatbots, Deepfakes und bestimmte Texte</span></li>
+      <li class="ja"><span class="d">12/2026</span><span><b>Neue Verbote:</b> KI-Nacktbilder ohne Einwilligung und KI-Missbrauchsdarstellungen</span></li>
+      <li><span class="d">12/2027</span><span><b>Hochrisiko-Regeln</b>, auch für Bildung (ursprünglich für 08/2026 geplant)</span></li>
+    </ol>
+    <p class="cap"><b>Abbildung 2:</b> Zeitplan nach Verordnung (EU) 2024/1689 und den Änderungen durch Verordnung (EU) 2026/1744. Rot: gilt bereits.</p>
+  </div>
+
+  <h3>Warum uns das betrifft: KI-Kompetenz</h3>
+  <p>Die Verordnung verlangt von Organisationen, die KI einsetzen, dass sie <b>Maßnahmen ergreifen, um die KI-Kompetenz</b> ihrer Beschäftigten zu fördern. Dazu gehört Wissen über Möglichkeiten, Grenzen und Risiken der Systeme. Die Pflicht gilt seit Februar 2025. Im Juli 2026 wurde sie etwas weicher formuliert, abgeschafft wurde sie nicht. Die Fortbildung und dieses Heft sind ein Baustein dafür. Je nachdem, welche Systeme wir später konkret einsetzen, können weitere Einweisungen nötig sein.</p>
+  <p class="quellen">Quellen: Verordnung (EU) 2024/1689 · Verordnung (EU) 2026/1744 · Europäische Kommission: AI Literacy – Questions &amp; Answers.</p>
+</section>
+
+<!-- ============ Kapitel 1 ============ -->
+<section class="page chap" id="k1">
+  <p class="chapno">1</p>
+  <p class="kicker">Kapitel 1 von 7</p>
+  <h2>Anbieter und <em>Betreiber</em></h2>
+  <div class="knav"><i class="on"><b>1</b>Freigabe</i><i><b>2</b>Daten</i><i><b>3</b>Gegenüber</i><i><b>4</b>Kennzeichnen</i><i><b>5</b>Prüfen</i></div>
+  <p>Damit wir die Regeln richtig einordnen können, brauchen wir zwei Begriffe aus der Verordnung.</p>
+  <div class="fig">
+    <div class="lanes c2">
+      <div><span class="en">Anbieter</span><b>stellt das Werkzeug bereit.</b>Entwickelt ein KI-System oder lässt es entwickeln und bringt es unter eigenem Namen auf den Markt: ein Konzern, ein kleines Start-up, ein Schulbuchverlag.</div>
+      <div class="hot"><span class="en">Betreiber</span><b>entscheidet über den Einsatz.</b>Nutzt ein KI-System in eigener Verantwortung beruflich und legt fest, wofür und in welchem Rahmen.</div>
+    </div>
+    <p class="cap"><b>Abbildung 3:</b> Die zwei Rollen nach Art. 3 KI-Verordnung, vereinfacht.</p>
+  </div>
+
+  <h3>Und wir als Lehrkräfte?</h3>
+  <p>Im Schulbereich ist die Zuordnung nicht immer so einfach, wie sie klingt. Häufig ist die <b>verantwortliche Organisation</b> der Betreiber. Eine einzelne Lehrkraft, die unter den Vorgaben und der Verantwortung dieser Organisation handelt, ist nach den Hinweisen der Europäischen Kommission normalerweise nicht noch einmal ein eigener Betreiber.</p>
+  <p>Für den Alltag ist trotzdem entscheidend: Wir bedienen die Systeme. Wir wählen Inhalte aus. Wir geben möglicherweise Daten ein. Wir entscheiden, was Lernende sehen. <b>Deshalb müssen wir die schulischen Regeln kennen und einhalten.</b></p>
+
+  <h3>Vorsicht bei eigenen Angeboten</h3>
+  <p>Besonders vorsichtig sollten Schulen werden, wenn sie ein vorhandenes System selbst verändern, unter eigenem Namen anbieten oder öffentlich auf der Schulwebsite bereitstellen. Stell dir vor, eine Schule nimmt ein frei verfügbares KI-System, passt es an, nennt es „Unser Schulbot“ und stellt es öffentlich bereit. Je nach Gestaltung kann die Schule dadurch <b>selbst zum Anbieter</b> werden. Dann entstehen deutlich umfangreichere Pflichten.</p>
+  <p>Das heißt nicht, dass jede selbst erstellte Eingabevorlage oder jeder eingerichtete Chatbot verboten wäre. Es heißt aber: Ein öffentliches KI-Angebot unter eigenem Namen sollte nicht ohne vorherige rechtliche, technische und datenschutzrechtliche Prüfung online gehen.</p>
+  <p class="merke">Ein Werkzeug nutzen ist etwas anderes, als ein eigenes KI-Angebot veröffentlichen.</p>
+  <div class="denk"><div class="t"><i></i>Zum Nachdenken</div><p>Welche KI-Werkzeuge nutzt du – und wer hat sie für die Schule freigegeben?</p></div>
+  <p class="quellen">Quellen: Art. 3 Nr. 3 und 4, Art. 25 Verordnung (EU) 2024/1689 · Europäische Kommission: AI Literacy – Questions &amp; Answers.</p>
+</section>
+
+<!-- ============ Kapitel 2 ============ -->
+<section class="page chap" id="k2">
+  <p class="chapno">2</p>
+  <p class="kicker">Kapitel 2 von 7</p>
+  <h2>Gespräche mit einer <em>KI</em></h2>
+  <div class="knav"><i><b>1</b>Freigabe</i><i class="on"><b>2</b>Daten</i><i class="on"><b>3</b>Gegenüber</i><i><b>4</b>Kennzeichnen</i><i><b>5</b>Prüfen</i></div>
+  <p>Der erste typische Fall ist die direkte Interaktion mit einer KI. Dazu gehören Chatbots, KI-Tutoren, digitale Lernbegleiter oder sprechende Avatare.</p>
+
+  <h3>Von Anfang an erkennbar</h3>
+  <p>Seit dem <b>2. August 2026</b> müssen Anbieter solche Systeme grundsätzlich so gestalten, dass Menschen von Beginn an erkennen, dass sie mit einer KI sprechen. Eine Ausnahme gibt es nur, wenn das offensichtlich ist.</p>
+  <p>Gerade bei jüngeren Schülerinnen und Schülern sollten wir uns auf diese Ausnahme nicht verlassen. Ein System kann freundlich schreiben, sich einen Namen geben und sehr menschlich reagieren. Für ein Kind ist dann nicht immer klar, was hinter dem Gespräch steckt. Deshalb gilt als praktische Regel:</p>
+  <p class="merke">Bevor Lernende einen KI-Tutor oder Chatbot nutzen, sagen wir deutlich, dass die Antworten von einer KI kommen.</p>
+  <p>Ein altersgerechter Hinweis könnte so lauten:</p>
+  <div class="beispiel">„Du schreibst hier mit einer <b>künstlichen Intelligenz</b>. Sie kann dir helfen und Ideen geben. Sie ist aber kein Mensch und kann Fehler machen. Prüfe wichtige Antworten und frag bei Unsicherheit eine Lehrkraft.“</div>
+  <p>Dieser Hinweis gehört nicht in lange Nutzungsbedingungen. Er sollte klar erkennbar sein, bevor oder spätestens wenn das Gespräch beginnt.</p>
+
+  <h3>Transparenz ersetzt keinen Datenschutz</h3>
+  <p>Daneben bleibt eine zweite Frage: Ist das konkrete System für unsere Schule und für die Altersgruppe freigegeben? Der AI Act ersetzt nämlich nicht den Datenschutz.</p>
+  <div class="fig">
+    <div class="lanes c2">
+      <div><span class="en">Transparenz</span><b>Weiß das Kind, dass es mit einer KI spricht?</b>Regelt der AI Act.</div>
+      <div class="hot"><span class="en">Datenschutz</span><b>Darf dieses System mit diesen Daten genutzt werden?</b>Regeln Datenschutzrecht und schulische Freigabe.</div>
+    </div>
+    <p class="cap"><b>Abbildung 4:</b> Zwei getrennte Prüffragen.</p>
+  </div>
+  <p>Wir geben keine Namen, Noten, Diagnosen, Förderbedarfe, familiären Informationen oder andere personenbezogene Daten in ein beliebiges KI-Werkzeug ein. Auch Arbeitsproben von Lernenden können personenbezogene Daten enthalten.</p>
+  <p class="merke">Ein transparenter Hinweis macht ein ungeeignetes System nicht geeignet.</p>
+  <div class="denk"><div class="t"><i></i>Zum Nachdenken</div><p>Wie würdest du einer fünften Klasse erklären, was ein Chatbot ist?</p></div>
+  <p class="quellen">Quellen: Art. 50 Abs. 1 Verordnung (EU) 2024/1689 · Europäische Kommission: Leitlinien zu den Transparenzpflichten nach Art. 50 (20.07.2026).</p>
+</section>
+
+<!-- ============ Kapitel 3 ============ -->
+<section class="page chap" id="k3">
+  <p class="chapno">3</p>
+  <p class="kicker">Kapitel 3 von 7</p>
+  <h2>Bilder, Stimmen, <em>Deepfakes</em></h2>
+  <div class="knav"><i><b>1</b>Freigabe</i><i><b>2</b>Daten</i><i><b>3</b>Gegenüber</i><i class="on"><b>4</b>Kennzeichnen</i><i><b>5</b>Prüfen</i></div>
+  <p>Bei Bildern, Tonaufnahmen und Videos lohnt sich eine genaue Unterscheidung, denn <b>nicht jedes KI-Bild ist automatisch ein Deepfake</b>.</p>
+  <p>Ein <b>Deepfake</b> ist ein mit KI erzeugter oder veränderter Bild-, Ton- oder Videoinhalt, der realen Personen, Orten, Gegenständen oder Ereignissen stark ähnelt und fälschlich echt wirken kann.</p>
+  <div class="fig">
+    <div class="gg">
+      <span></span><span class="h p">meist kein Deepfake</span><span class="h n">kann ein Deepfake sein</span>
+      <span class="d">Bild</span><span class="p">ein klar erkennbarer Fantasiedrache</span><span class="n">eine historische Person bei einem Ereignis, das nie stattfand</span>
+      <span class="d">Ton</span><span class="p">eine offensichtliche Comicstimme</span><span class="n">eine echte Stimme sagt, was sie nie gesagt hat</span>
+      <span class="d">Video</span><span class="p">ein erkennbar animierter Erklärfilm</span><span class="n">eine reale Person in einer erfundenen Videoansprache</span>
+    </div>
+    <p class="cap"><b>Abbildung 5:</b> Fantasie oder Fälschung – Beispiele. Eigene Zusammenstellung.</p>
+  </div>
+
+  <h3>Sichtbar oder hörbar kennzeichnen</h3>
+  <p>Deepfakes müssen seit dem 2. August 2026 klar als künstlich gekennzeichnet sein. Unsichtbare Dateidaten reichen nicht, der Hinweis muss <b>wahrnehmbar</b> sein: im Bild, vor dem Video oder bei Ton angesagt. Bei Kunst, Satire oder Fiktion darf er zurückhaltender sein, muss aber verständlich bleiben.</p>
+  <p class="merke">Unsere Schulpraxis: KI-Bilder kennzeichnen wir immer – auch wenn es rechtlich vielleicht kein Deepfake ist. Das ist einfach und stärkt die Medienkompetenz.</p>
+
+  <h3>Die drei EU-Symbole</h3>
+  <p>Seit Juni 2026 stellt die Europäische Kommission drei Symbole kostenlos zur Verfügung, nutzbar ohne Quellenangabe:</p>
+  <div class="fig">
+    <div class="lanes c2" style="grid-template-columns:1fr 1fr 1fr">
+      <div><span class="en">Basis</span><b>Allgemeines KI-Symbol</b>KI war beteiligt. Am besten mit kurzem Text, was genau.</div>
+      <div class="hot"><span class="en">Fully AI-Generated</span><b>Vollständig KI</b>z. B. eine Illustration, die nur aus einer Eingabe entstand</div>
+      <div><span class="en">Partially AI-Modified</span><b>Teilweise verändert</b>z. B. ein echtes Foto, in dem ein Gesicht ausgetauscht wurde</div>
+    </div>
+    <p class="cap"><b>Abbildung 6:</b> Die drei EU-Symbole (Download siehe Quellen). Die Symbole sind <b>freiwillig</b> – eine gesetzlich nötige Kennzeichnung ist es nicht, und das Symbol allein erfüllt nicht immer alle Anforderungen.</p>
+  </div>
+
+  <h3>Symbol plus einfache Sprache</h3>
+  <p>Die EU hat die Symbole getestet: Mit einem kurzen Text daneben wurden sie besser verstanden. Für die Schule ist das besonders sinnvoll, zum Beispiel:</p>
+  <div class="beispiel"><b>Bild vollständig mit KI erzeugt.</b><br><b>Originalfoto teilweise mit KI verändert.</b></div>
+  <p>Das Symbol sollte beim ersten Hinsehen sichtbar, nicht verdeckt und groß genug sein und beim Herunterladen und Weitergeben erhalten bleiben.</p>
+  <div class="denk"><div class="t"><i></i>Zum Nachdenken</div><p>Woran hätten deine Lernenden das letzte KI-Bild in deinem Unterricht erkannt?</p></div>
+  <p class="quellen">Quellen: Art. 3 Nr. 60, Art. 50 Abs. 4 Verordnung (EU) 2024/1689 · Europäische Kommission: Code of Practice on Transparency of AI-Generated Content (10.06.2026) · EU icons for labelling AI-generated content.</p>
+</section>
+
+<!-- ============ Kapitel 4 ============ -->
+<section class="page chap" id="k4">
+  <p class="chapno">4</p>
+  <p class="kicker">Kapitel 4 von 7</p>
+  <h2>Texte, Elternbriefe, <em>Website</em></h2>
+  <div class="knav"><i><b>1</b>Freigabe</i><i><b>2</b>Daten</i><i><b>3</b>Gegenüber</i><i class="on"><b>4</b>Kennzeichnen</i><i class="on"><b>5</b>Prüfen</i></div>
+  <p>Der dritte Fall betrifft KI-erzeugte Texte. Auch hier gilt nicht: Jeder Satz, bei dem eine KI geholfen hat, braucht einen Warnhinweis.</p>
+
+  <h3>Wann Texte gekennzeichnet werden</h3>
+  <p>Die besondere Transparenzpflicht betrifft <b>veröffentlichte Texte</b>, die die Öffentlichkeit über <b>Angelegenheiten von öffentlichem Interesse</b> informieren sollen. Das kann bei einem Beitrag auf der Schulwebsite relevant werden, etwa zu einer neuen schulischen Regelung oder einem öffentlich diskutierten Konzept.</p>
+  <p>Dafür gibt es eine wichtige Ausnahme: Eine Kennzeichnung ist nicht nötig, wenn <b>ein Mensch den Inhalt fachlich geprüft hat, redaktionelle Kontrolle ausübt und die Verantwortung</b> für die Veröffentlichung übernimmt.</p>
+
+  <h3>Prüfen heißt: den Inhalt prüfen</h3>
+  <p>Eine reine Rechtschreibprüfung reicht für diese Ausnahme nicht. Es geht um den Inhalt:</p>
+  <div class="fig">
+    <ol class="fragen">
+      <li><span><b>Stimmen die Tatsachen?</b></span></li>
+      <li><span><b>Sind die Quellen verlässlich?</b></span></li>
+      <li><span><b>Ist die Darstellung ausgewogen?</b></span></li>
+      <li><span><b>Passt der Text zur tatsächlichen Entscheidung der Schule?</b></span></li>
+      <li class="hot"><span><b>Kann ich die Aussage vertreten?</b></span></li>
+    </ol>
+    <p class="cap"><b>Abbildung 7:</b> Fünf Fragen für die inhaltliche Prüfung eines KI-gestützten Textes.</p>
+  </div>
+  <p>Wenn ich einen Elternbrief mit KI-Unterstützung entwerfe, prüfe ich ihn genauso sorgfältig wie einen selbst geschriebenen Text. Ich darf nicht davon ausgehen, dass ein flüssig formulierter Text automatisch richtig ist.</p>
+  <p class="merke">Flüssig formuliert heißt nicht richtig.</p>
+  <p>Für diese Fortbildung heißt das: Die KI hat beim Strukturieren und Formulieren geholfen. Ich habe die Aussagen anhand aktueller Quellen geprüft und übernehme die Verantwortung. Trotzdem lege ich die KI-Unterstützung offen – als bewusste Entscheidung für zusätzliche Transparenz.</p>
+  <div class="denk"><div class="t"><i></i>Zum Nachdenken</div><p>Denk an den letzten Text, den du mit KI-Hilfe geschrieben hast: Was genau hast du daran geprüft?</p></div>
+  <p class="quellen">Quellen: Art. 50 Abs. 4 Verordnung (EU) 2024/1689 · Europäische Kommission: Leitlinien zu den Transparenzpflichten nach Art. 50 (20.07.2026).</p>
+</section>
+
+<!-- ============ Kapitel 5 ============ -->
+<section class="page chap" id="k5">
+  <p class="chapno">5</p>
+  <p class="kicker">Kapitel 5 von 7</p>
+  <h2>Rote <em>Linien</em></h2>
+  <div class="knav all"><i><b>1</b>Freigabe</i><i><b>2</b>Daten</i><i><b>3</b>Gegenüber</i><i><b>4</b>Kennzeichnen</i><i><b>5</b>Prüfen</i></div>
+  <p>Manche Anwendungen sind in der Schule schlicht nicht erlaubt, egal, welche der fünf Fragen man stellt.</p>
+
+  <h3>Keine KI-Emotionserkennung</h3>
+  <p>KI-gestützte Emotionserkennung ist in Bildungseinrichtungen grundsätzlich <b>verboten</b>, und zwar schon seit dem 2. Februar 2025. Eine enge Ausnahme gibt es nur aus medizinischen oder Sicherheitsgründen.</p>
+  <p>Gemeint sind Systeme, die aus biometrischen Daten Gefühle oder Absichten ableiten sollen, etwa aus Gesicht, Stimme oder Körperhaltung. Ein denkbares Beispiel wäre eine Software, die über die Kameras der Tablets beobachtet, welche Kinder angeblich aufmerksam, gelangweilt oder gestresst sind. Oder eine automatische Auswertung von Gesichtern während einer Prüfung.</p>
+  <div class="fig">
+    <div class="lanes c2" style="grid-template-columns:1fr 1fr 1fr">
+      <div style="border-top-color:var(--sage)"><span class="en" style="color:var(--sage)">Machbar?</span><b>Ja.</b>Eine Kamera und frei verfügbare Software reichen.</div>
+      <div class="hot"><span class="en">Zuverlässig?</span><b>Nein.</b>Mimik bedeutet nicht bei jedem Menschen dasselbe.</div>
+      <div class="hot"><span class="en">Erlaubt?</span><b>Nein.</b>In der Schule verboten.</div>
+    </div>
+    <p class="cap"><b>Abbildung 8:</b> Drei verschiedene Fragen.</p>
+  </div>
+  <p>Technisch machbar heißt nicht wissenschaftlich zuverlässig. Neurodivergente Menschen zeigen Mimik, Blickkontakt oder Körpersprache oft anders. Auch kulturelle Unterschiede, eine Behinderung, Müdigkeit oder einfach die Situation können zu falschen Schlüssen führen. Und vor allem heißt technisch machbar nicht rechtlich erlaubt – weder bei Lernenden noch bei Beschäftigten.</p>
+  <p class="merke">Erlaubt bleibt: beobachten, nachfragen, pädagogisch reagieren. Verboten ist die automatisierte KI-Auswertung von Emotionen.</p>
+
+  <h3><span class="neu">Neu</span>Keine KI-Nacktbilder</h3>
+  <p>Seit dem <b>2. Dezember 2026</b> gibt es zwei neue Verbote, die Schulen leider ganz direkt betreffen. Verboten sind KI-Systeme, die ohne Einwilligung intime oder Nacktbilder realer Personen erzeugen, etwa sogenannte „Nudify-Apps“, die aus einem normalen Foto ein Nacktbild machen. Ebenso verboten sind KI-Systeme, die Darstellungen sexuellen Kindesmissbrauchs erzeugen.</p>
+  <p class="merke">Taucht so etwas an der Schule auf, ist das kein reines Medienthema. Sofort die Schulleitung einbeziehen.</p>
+  <div class="denk"><div class="t"><i></i>Zum Nachdenken</div><p>Woran würdest du ein Angebot erkennen, das Aufmerksamkeit oder Gefühle automatisch messen will?</p></div>
+  <p class="quellen">Quellen: Art. 5 Abs. 1 Buchst. f Verordnung (EU) 2024/1689 · Europäische Kommission: Leitlinien zu verbotenen KI-Praktiken (2025) · Art. 5, ergänzt durch Verordnung (EU) 2026/1744.</p>
+</section>
+
+<!-- ============ Kapitel 6 ============ -->
+<section class="page chap" id="k6">
+  <p class="chapno">6</p>
+  <p class="kicker">Kapitel 6 von 7</p>
+  <h2>Bewertung und <em>Entscheidungen</em></h2>
+  <div class="knav"><i><b>1</b>Freigabe</i><i class="on"><b>2</b>Daten</i><i><b>3</b>Gegenüber</i><i><b>4</b>Kennzeichnen</i><i class="on"><b>5</b>Prüfen</i></div>
+  <p>Ein weiterer sensibler Bereich ist die Bewertung. KI kann beim Erstellen eines Erwartungshorizonts helfen, Formulierungen vorschlagen oder auf Aspekte in einem Text hinweisen. Doch sobald ein System Lernergebnisse bewertet, über Bildungswege entscheidet oder eine ähnlich bedeutsame Entscheidung vorbereitet, gelten deutlich strengere Regeln.</p>
+  <div class="fig">
+    <div class="gg">
+      <span></span><span class="h p">KI kann unterstützen</span><span class="h n">besonders sensibel</span>
+      <span class="d">Bewerten</span><span class="p">Erwartungshorizont entwerfen</span><span class="n">Lernergebnisse bewerten</span>
+      <span class="d">Rückmelden</span><span class="p">Formulierungen vorschlagen</span><span class="n">Noten vergeben</span>
+      <span class="d">Laufbahn</span><span class="p">auf Aspekte hinweisen</span><span class="n">Bildungswege zuordnen</span>
+      <span class="d">Prüfung</span><span class="p">Aufgaben entwickeln</span><span class="n">Prüfungen überwachen</span>
+    </div>
+    <p class="cap"><b>Abbildung 9:</b> Unterstützen ist nicht entscheiden. Für Systeme rechts gelten die Hochrisiko-Regeln ab 2. Dezember 2027.</p>
+  </div>
+
+  <h3>Kein objektives Urteil</h3>
+  <p>Unabhängig von der genauen rechtlichen Einstufung bleibt die pädagogische Verantwortung bei uns. Deshalb übernehmen wir Noten, Förderentscheidungen oder Laufbahnempfehlungen nicht ungeprüft aus einem allgemeinen KI-System. Eine KI-Antwort ist kein objektives Urteil:</p>
+  <ul>
+    <li>Sie kann <b>Fehler</b> enthalten.</li>
+    <li>Sie kann <b>Vorurteile</b> aus Trainingsdaten wiederholen.</li>
+    <li>Sie kann bei derselben Aufgabe zu <b>unterschiedlichen Ergebnissen</b> kommen.</li>
+  </ul>
+  <p>Für Schülerarbeiten gilt außerdem wieder der Datenschutz. Eine anonymisierte oder pseudonymisierte Fassung ist nicht automatisch in jedem System zulässig. Entscheidend sind die schulische Freigabe, der konkrete Vertrag und der vorgesehene Zweck.</p>
+  <p class="merke">KI kann unterstützen. Die pädagogische Entscheidung bleibt menschlich.</p>
+  <div class="denk"><div class="t"><i></i>Zum Nachdenken</div><p>Wofür würdest du KI höchstens als zweite Meinung nutzen – aber nie als erste?</p></div>
+  <p class="quellen">Quellen: Anhang III Nr. 3 Verordnung (EU) 2024/1689 · Art. 113 in der Fassung der Verordnung (EU) 2026/1744.</p>
+</section>
+
+<!-- ============ Kapitel 7 ============ -->
+<section class="page chap" id="k7">
+  <p class="chapno">7</p>
+  <p class="kicker">Kapitel 7 von 7</p>
+  <h2>Prüfroutine und <em>Fazit</em></h2>
+  <div class="knav all"><i><b>1</b>Freigabe</i><i><b>2</b>Daten</i><i><b>3</b>Gegenüber</i><i><b>4</b>Kennzeichnen</i><i><b>5</b>Prüfen</i></div>
+  <p>Zum Schluss die fünf Fragen noch einmal ausführlich. Stell sie dir vor jedem KI-Einsatz.</p>
+  <ol class="fragen">
+    <li><span><b>Ist das Werkzeug für den schulischen Einsatz freigegeben?</b>Nutze nicht einfach irgendein Angebot, nur weil es kostenlos und leicht erreichbar ist. Prüfe die Vorgaben der Schule, des Schulträgers und des Landes.</span></li>
+    <li><span><b>Welche Daten gebe ich ein?</b>Verwende in nicht ausdrücklich freigegebenen Systemen keine personenbezogenen oder vertraulichen Daten: keine Namen, Noten, Diagnosen, Förderinformationen und keine erkennbaren Arbeiten von Lernenden.</span></li>
+    <li><span><b>Mit wem oder was sprechen die Lernenden?</b>Wenn sie direkt mit einer KI sprechen, muss das klar und altersgerecht erklärt werden.</span></li>
+    <li class="hot"><span><b>Könnte der Inhalt echt wirken, obwohl er künstlich ist?</b>Dann braucht er eine sichtbare oder hörbare Kennzeichnung. Bei KI-Bildern im Unterricht ist eine freiwillige, einheitliche Kennzeichnung gute Praxis.</span></li>
+    <li class="hot"><span><b>Habe ich das Ergebnis wirklich geprüft?</b>Prüfe Fakten, Quellen, Sprache, mögliche Verzerrungen und die Eignung für deine Lerngruppe. Du entscheidest, ob und wie ein Ergebnis verwendet wird.</span></li>
+  </ol>
+
+  <h3>Fünf Leitplanken</h3>
+  <p>Wir müssen keine Angst vor KI haben. Wir sollten sie aber auch nicht behandeln wie ein neutrales Werkzeug, das immer zuverlässig arbeitet. Der AI Act setzt dafür Leitplanken:</p>
+  <ul>
+    <li>Menschen sollen wissen, wann sie mit einer KI sprechen.</li>
+    <li>Täuschend echte künstliche Bilder, Stimmen und Videos müssen erkennbar sein.</li>
+    <li>Veröffentlichte KI-Texte zu Themen von öffentlichem Interesse brauchen eine Kennzeichnung oder echte menschliche Prüfung und Verantwortung.</li>
+    <li>KI-Emotionserkennung ist in Bildungseinrichtungen verboten, ebenso KI-Nacktbilder realer Personen ohne Einwilligung.</li>
+    <li>Bei Bewertung und Bildungswegen gelten deutlich höhere Anforderungen.</li>
+  </ul>
+  <p class="merke">Wir nutzen freigegebene Werkzeuge. Wir schützen personenbezogene Daten. Wir kennzeichnen transparent. Wir prüfen Ergebnisse. Und wir behalten die pädagogische Verantwortung.</p>
+
+  <h3>Wenn du unsicher bist</h3>
+  <p>Diese Fortbildung ist eine erste gemeinsame Grundlage. Wenn wir an der Schule konkrete KI-Systeme einsetzen, müssen die Hinweise immer zu diesem System, zum Zweck und zur Lerngruppe passen. Wenn du bei einem Einsatz unsicher bist, kläre die Frage bitte <b>vorher</b>. Ansprechpersonen sind je nach Thema die Schulleitung, die zuständige Person für Datenschutz, der Schulträger oder die Medienberatung.</p>
+  <p>Fragen, Unsicherheiten oder Beispiele aus deinem Unterricht? Schreib mir gern: <b>christoph.wegemann@hbgdo-edu.de</b></p>
+</section>
+
+<!-- ============ Anhang ============ -->
+<section class="page" id="anhang">
+  <p class="kicker">Zum Nachschlagen</p>
+  <h2 class="bar">Begriffe</h2>
+  <dl>
+    <dt>Anbieter</dt><dd>Wer ein KI-System entwickelt oder entwickeln lässt und unter eigenem Namen auf den Markt bringt oder in Betrieb nimmt.</dd>
+    <dt>Betreiber</dt><dd>Wer ein KI-System in eigener Verantwortung beruflich nutzt. An Schulen meist die verantwortliche Organisation.</dd>
+    <dt>Biometrische Daten</dt><dd>Daten über körperliche oder verhaltensbezogene Merkmale eines Menschen, etwa Gesicht, Stimme oder Bewegungen.</dd>
+    <dt>Code of Practice</dt><dd>Freiwilliger Verhaltenskodex der EU (Juni 2026), der zeigt, wie KI-Inhalte markiert und gekennzeichnet werden können. Enthält die EU-Symbole.</dd>
+    <dt>Deepfake</dt><dd>Mit KI erzeugter oder veränderter Bild-, Ton- oder Videoinhalt, der realen Personen, Orten, Gegenständen oder Ereignissen ähnelt und fälschlich echt wirken kann.</dd>
+    <dt>Digital Omnibus</dt><dd>Verordnung (EU) 2026/1744, in Kraft seit 27. Juli 2026. Sie ändert die KI-Verordnung, verschiebt die Hochrisiko-Regeln und ergänzt neue Verbote.</dd>
+    <dt>Emotionserkennung</dt><dd>KI-System, das aus biometrischen Daten Gefühle oder Absichten ableiten soll. In Bildungseinrichtungen verboten.</dd>
+    <dt>Hochrisiko-System</dt><dd>KI-System mit erheblichem Einfluss auf Gesundheit, Sicherheit oder Grundrechte, etwa bei Zugang zu Bildung, Bewertung oder Prüfungsaufsicht. Strenge Pflichten ab Dezember 2027.</dd>
+    <dt>KI-Kompetenz</dt><dd>Wissen und Fähigkeiten, um KI-Systeme sachkundig einzusetzen und ihre Chancen, Grenzen und Risiken zu kennen (Art. 4).</dd>
+    <dt>Pseudonymisierung</dt><dd>Personenbezogene Daten werden so verändert, dass sie ohne Zusatzinformationen keiner Person mehr zugeordnet werden können. Sie bleiben trotzdem personenbezogene Daten.</dd>
+  </dl>
+</section>
+
+<section class="page">
+  <p class="kicker">Zum Kopieren und Weitergeben</p>
+  <h2 class="bar">Checkliste vor dem <em>KI-Einsatz</em></h2>
+  <div class="check">
+    <ul>
+      <li><span><b>Freigabe:</b> Das Werkzeug ist von Schule, Schulträger oder Land für diesen Zweck und diese Altersgruppe freigegeben.</span></li>
+      <li><span><b>Daten:</b> Ich gebe keine Namen, Noten, Diagnosen, Förderinformationen oder erkennbaren Schülerarbeiten in nicht freigegebene Systeme ein.</span></li>
+      <li><span><b>Gegenüber:</b> Wenn Lernende mit einer KI sprechen, habe ich das vorher klar und altersgerecht gesagt.</span></li>
+      <li><span><b>Kennzeichnen:</b> Inhalte, die echt wirken könnten, sind sichtbar oder hörbar gekennzeichnet. KI-Bilder tragen Symbol und Text („Bild vollständig mit KI erzeugt“).</span></li>
+      <li><span><b>Öffentliche Texte:</b> Ich habe Tatsachen, Quellen und Ausgewogenheit geprüft und übernehme die Verantwortung – oder ich kennzeichne den Text.</span></li>
+      <li><span><b>Rote Linien:</b> Das System leitet keine Gefühle oder Absichten aus Gesicht, Stimme oder Haltung ab.</span></li>
+      <li><span><b>Bewertung:</b> Noten, Förder- und Laufbahnentscheidungen treffe ich selbst. KI liefert höchstens Vorschläge.</span></li>
+      <li><span><b>Prüfen:</b> Ich habe das Ergebnis auf Fakten, Quellen, Sprache, Verzerrungen und Eignung für die Lerngruppe geprüft.</span></li>
+      <li><span><b>Unsicher?</b> Dann kläre ich die Frage vorher mit Schulleitung, Datenschutz, Schulträger oder Medienberatung.</span></li>
+    </ul>
+  </div>
+  <h3>Vorlage: Hinweis für Lernende</h3>
+  <div class="beispiel">Du schreibst hier mit einer <b>künstlichen Intelligenz</b>. Sie kann dir helfen und Ideen geben. Sie ist aber kein Mensch und kann Fehler machen. Prüfe wichtige Antworten und frag bei Unsicherheit eine Lehrkraft.</div>
+</section>
+
+<section class="page">
+  <p class="kicker">Zum Weiterlesen</p>
+  <h2 class="bar">Quellen</h2>
+  <p class="small">Alle Internetquellen aufgerufen am 8. Dezember 2026.</p>
+  <ol class="lit">
+    <li>Verordnung (EU) 2024/1689 des Europäischen Parlaments und des Rates vom 13. Juni 2024 zur Festlegung harmonisierter Vorschriften für künstliche Intelligenz (KI-Verordnung).<br><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/deu">eur-lex.europa.eu/eli/reg/2024/1689/oj/deu</a></li>
+    <li>Verordnung (EU) 2026/1744 vom 8. Juli 2026 („Digital Omnibus on AI“), ABl. L vom 24.07.2026.<br><a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj">eur-lex.europa.eu/eli/reg/2026/1744/oj</a></li>
+    <li>Europäische Kommission (2026): Guidelines on the transparency obligations under Article 50 of the AI Act, 20.07.2026.<br><a href="https://digital-strategy.ec.europa.eu/policies/guidelines-transparency-ai-generated-content">digital-strategy.ec.europa.eu/policies/guidelines-transparency-ai-generated-content</a></li>
+    <li>Europäische Kommission (2026): Code of Practice on Transparency of AI-Generated Content, 10.06.2026.<br><a href="https://digital-strategy.ec.europa.eu/en/faqs/code-practice-transparency-ai-generated-content">digital-strategy.ec.europa.eu/en/faqs/code-practice-transparency-ai-generated-content</a></li>
+    <li>Europäische Kommission: EU icons for labelling AI-generated content.<br><a href="https://digital-strategy.ec.europa.eu/en/policies/eu-icons-labelling-ai-generated-content">digital-strategy.ec.europa.eu/en/policies/eu-icons-labelling-ai-generated-content</a></li>
+    <li>Europäische Kommission (2025): Guidelines on prohibited artificial intelligence practices defined by the AI Act.<br><a href="https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-prohibited-artificial-intelligence-ai-practices-defined-ai-act">digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-prohibited-artificial-intelligence-ai-practices-defined-ai-act</a></li>
+    <li>Europäische Kommission: AI Literacy – Questions &amp; Answers.<br><a href="https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers">digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers</a></li>
+    <li>Europäisches Parlament (2026): AI Act: EP approves simplification measures and „nudifier“ app ban. Pressemitteilung.<br><a href="https://www.europarl.europa.eu/news/en/press-room/20260611IPR45207/ai-act-ep-approves-simplification-measures-and-nudifier-app-ban">europarl.europa.eu/news/en/press-room/20260611IPR45207</a></li>
+    <li>Ministerium für Schule und Bildung NRW: KI in Schule und Bildung.<br><a href="https://www.schulministerium.nrw/ki-schule-und-bildung">schulministerium.nrw/ki-schule-und-bildung</a></li>
+  </ol>
+</section>
+
+
+<section class="page schluss">
+  <div class="impressum">
+    <h3>Impressum</h3>
+    <p>Christoph Wegemann · Heinrich-Böll-Gesamtschule Dortmund · Volksgartenstr. 19 · 44388 Dortmund · christoph.wegemann@hbgdo-edu.de<br>
+    Begleitheft zur Online-Fortbildung „Der EU AI Act im Schulalltag“ · Stand Dezember 2026<br>
+    Texte und Gestaltung mit Unterstützung von KI erstellt, fachlich geprüft und verantwortet vom Autor.<br>
+    Allgemeine Orientierung, keine Rechtsberatung.<br>
+    Schriften: Gagalin (Iordanis Passas, Fontfabric) · Glacial Indifference (Alfredo Marco Pradil, SIL Open Font License 1.1).</p>
+  </div>
+</section>
+
+</body>
+</html>
