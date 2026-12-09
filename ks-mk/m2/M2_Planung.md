@@ -47,6 +47,7 @@ Ziel: *Ich kann ein starkes Passwort bauen.*
 | Zeit | Phase | Ablauf |
 |---|---|---|
 | 0–5 | Einstieg | Frage: Was passiert, wenn jemand dein IServ-Passwort kennt? Hinweis: keine echten Passwörter aufs Blatt. |
+| (5–12) | Input | Präsentation `passwort-input/` (ca. 7 Min.): Leas Passwort · drei Fragen · Satz-Methode laut gedacht · Merksatz · Auftrag. A1 beginnt danach. |
 | 5–12 | A1 allein | Passwörter schwach/stark. |
 | 12–20 | A2 allein | Satz-Methode am Beispiel, eigener Übungssatz. |
 | 20–32 | A3 zu zweit | Laptop: Passwort-Labor, drei Übungspasswörter testen. |
