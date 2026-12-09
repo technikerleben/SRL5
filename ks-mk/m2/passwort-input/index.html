@@ -281,6 +281,20 @@ mark.war{background:var(--ghost);text-decoration:underline;text-decoration-color
 .fertig{margin-top:22px;text-align:center;background:var(--good-ghost);border:3px solid var(--good-dark);border-radius:14px;padding:14px;font-size:48px;color:var(--good-text)}
 .fertig:not(.da){display:none}
 .fertig.akt{animation:rein .45s ease}
+.merkpw{text-align:center;padding:30px}
+.merkpw .pw{font-size:84px;color:var(--dark)}
+.knack{background:var(--card);border-radius:16px;box-shadow:0 4px 14px var(--shadow);padding:14px 24px}
+.kz{display:grid;grid-template-columns:330px 1fr 1fr;gap:16px;align-items:center;padding:10px 0;border-bottom:2px solid var(--border);font-size:30px}
+.kz:last-child{border-bottom:none}
+.kz.kopf{font:700 20px var(--f-text);text-transform:uppercase;letter-spacing:.06em;color:var(--main);padding-top:4px}
+.kz .ganz{grid-column:2/4}
+.kz .schlecht,.kz .mittel,.kz .gut{border-radius:10px;padding:6px 16px;font-weight:700}
+.kz .schlecht{background:var(--err-pale);color:var(--err-text)}
+.kz .mittel{background:var(--warn-pale);color:var(--warn-text)}
+.kz .gut{background:var(--good-pale);color:var(--good-text)}
+.quelle a{color:inherit}
+.kz .nt{text-transform:none;letter-spacing:0;font-family:"Courier New",ui-monospace,monospace}
+.kz.unser{border-top:3px dashed var(--good-dark)}
 </style>
 </head>
 <body>
@@ -308,7 +322,15 @@ mark.war{background:var(--ghost);text-decoration:underline;text-decoration-color
   <div class="notes"><ul><li>Einstieg: Was passiert, wenn jemand dein IServ-Passwort kennt? 2–3 Meldungen.</li><li>Ziel auf dem Blatt zeigen: „Ich kann ein starkes Passwort bauen.“</li></ul></div>
 </section>
 
-<section class="slide" data-title="Leas Passwort" data-section="Starke Passwörter">
+<section class="slide" data-title="Heute" data-section="Starke Passwörter">
+  <div class="ftitel"><span class="zahl"></span>Heute</div>
+  <div class="situation">Heute zeige ich euch, wie man sich <b>sichere Passwörter</b> gut <b>merken</b> kann.</div>
+  <div class="karte merkpw step"><p class="etikett">Dieses Passwort ist sicher</p><span class="pw">MHBfjM2Ä!</span></div>
+  <div class="blase step" data-label="Eure Aufgabe:">Merkt euch dieses Passwort – <b>nur im Kopf</b>, nicht aufschreiben. Später in der Stunde frage ich euch danach.</div>
+  <div class="notes"><ul><li>Satz vorlesen.</li><li>Klick 1: Passwort zeigen, ca. 10 Sekunden stehen lassen, nicht erklären.</li><li>Klick 2: mündlicher Merkauftrag. Danach weiter – das Passwort verschwindet.</li><li>Auflösung am Ende der Stunde: letzte Folie (Taste Ende).</li></ul></div>
+</section>
+
+<section class="slide" data-title="Leas Passwort">
   <div class="ftitel"><span class="zahl"></span>Leas Passwort</div>
   <div class="situation">Lea benutzt für <b>alles</b> dasselbe Passwort: <span class="pw">lea2015</span></div>
   <div class="stapel">
@@ -335,6 +357,21 @@ mark.war{background:var(--ghost);text-decoration:underline;text-decoration-color
     </div>
   </div>
   <div class="notes"><ul><li>Je Klick eine Frage, kurz an Leas Passwort prüfen: zu kurz, nicht gemischt, nicht geheim.</li><li>Letzter Klick: Diese Passwörter probieren Angreifer zuerst aus.</li></ul></div>
+</section>
+
+<section class="slide" data-title="Wie lange dauert das Knacken?">
+  <div class="ftitel"><span class="zahl"></span>Wie lange braucht ein Computer?</div>
+  <div class="knack">
+    <div class="kz kopf"><span>Länge</span><span>nur kleine Buchstaben</span><span>gemischt <span class="nt">Aa1!</span></span></div>
+    <div class="kz"><span>Name, Wort, <span class="pw">lea2015</span></span><span class="schlecht ganz">sofort – solche Passwörter stehen in Listen</span></div>
+    <div class="kz step"><span><b>6</b> Zeichen</span><span class="schlecht">37 Minuten</span><span class="schlecht">10 Tage</span></div>
+    <div class="kz step"><span><b>8</b> Zeichen</span><span class="schlecht">17 Tage</span><span class="mittel">132 Jahre</span></div>
+    <div class="kz step"><span><b>10</b> Zeichen</span><span class="mittel">32 Jahre</span><span class="gut">645.000 Jahre</span></div>
+    <div class="kz step"><span><b>12</b> Zeichen</span><span class="gut">22.000 Jahre</span><span class="gut">3 Milliarden Jahre</span></div>
+    <div class="kz step unser"><span>Unser <span class="pw">MHBfjM2Ä!</span></span><span class="gut ganz">9 Zeichen, gemischt: rund 9.000 Jahre</span></div>
+  </div>
+  <p class="quelle">Zeit, bis ein Rechner mit 16 starken Grafikkarten alle Möglichkeiten durchprobiert hat (zufällige Zeichen). Berechnet nach den Annahmen der <a href="https://www.hivesystems.com/password">Hive Systems Password Table 2026</a>.</p>
+  <div class="notes"><ul><li>Annahme: Angreifer hat das verschlüsselte Passwort gestohlen und lässt den Computer alles durchprobieren.</li><li>Zuerst Zeile „Name/Wort“: Wörter, Namen, Jahreszahlen werden nicht durchprobiert, sondern aus Listen geraten – sofort.</li><li>Je Klick eine Länge. Beobachtung: Jedes Zeichen mehr macht es viel länger. Mischen hilft – Länge hilft am meisten.</li><li>Unser Merk-Passwort MHBfjM2Ä! (9 Zeichen, gemischt): rund 9.000 Jahre.</li><li>Rechnung: 138.675 Versuche pro Sekunde (2 × 8 RTX 5090, bcrypt Faktor 10), gemischt ≈ 70 Zeichen – entspricht Hives 132 Jahren für 8 Zeichen.</li></ul></div>
 </section>
 
 <section class="slide" data-title="Ich denke laut: Satz-Methode">
@@ -384,6 +421,14 @@ mark.war{background:var(--ghost);text-decoration:underline;text-decoration-color
   </div>
   <div class="partner step"><span class="uhr">🔒</span><span>Im Labor tippst du <b>nie</b> dein echtes Passwort ein. Nur Übungspasswörter!</span></div>
   <div class="notes"><ul><li>Laptops nach Plan: erst A1/A2 am Platz, dann Laptop zu zweit.</li><li>Profi-Aufgabe auf der Rückseite: Phishing-Mail.</li></ul></div>
+</section>
+
+<section class="slide" data-title="Wer weiß es noch?">
+  <div class="ftitel"><span class="zahl"></span>Wer weiß das Passwort noch?</div>
+  <div class="situation">Am Anfang der Stunde habt ihr euch ein Passwort gemerkt. Wer kann es sagen?</div>
+  <div class="karte merkpw step"><span class="pw">MHBfjM2Ä!</span><p class="klein" style="margin-top:10px">Mein Hund Bello frisst jeden Morgen 2 Äpfel!</p></div>
+  <div class="punkt step"><span>Mit einem <b>Satz</b> im Kopf ist ein sicheres Passwort leicht zu merken.</span></div>
+  <div class="notes"><ul><li>In der Besprechung am Stundenende: Taste Ende springt hierher.</li><li>Erst raten lassen, dann Klick 1: Passwort und Satz.</li><li>Frage: Wem hat der Satz geholfen? Wer hat es sich ohne Satz gemerkt?</li></ul></div>
 </section>
 
 </div>
