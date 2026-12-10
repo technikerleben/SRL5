@@ -35,6 +35,11 @@
       "source": "/digi-ki",
       "destination": "/digi-ki/",
       "permanent": false
+    },
+    {
+      "source": "/lern-detektive",
+      "destination": "/lern-detektive/",
+      "permanent": false
     }
   ]
 }

@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lern-Detektive · Laptop</title>
+<link rel="stylesheet" href="stil.css">
+<style>
+body{min-height:100vh}
+.leiste{display:flex;align-items:center;gap:1rem;padding:.6rem 1.2rem;background:var(--ocean);color:#fff;flex-wrap:wrap}
+.leiste b{font-size:1.2rem}
+.leiste .wer{margin-left:auto;display:flex;align-items:center;gap:.6rem}
+.leiste .knopf{border-color:rgba(255,255,255,.6);background:transparent;color:#fff;min-height:38px;padding:.3em .9em}
+main{max-width:1100px;margin:0 auto;padding:1.4rem 1.2rem 3rem}
+h1{color:var(--blue-700);margin:.2rem 0 .6rem;font-size:2rem}
+.gross{font-size:1.25rem}
+.stationen{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem;margin-top:1rem}
+.station{padding:1.2rem;text-align:left;border:2px solid transparent;display:flex;flex-direction:column;gap:.3rem}
+.station:hover{border-color:var(--blue-300)}
+.station .e{font-size:2.6rem}
+.station b{font-size:1.2rem;color:var(--blue-700)}
+.station span{color:var(--muted)}
+.station.pass{background:var(--calm)}
+.namen{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.namen input,.feld{font:inherit;font-size:1.3rem;padding:.7rem .9rem;border:2px solid var(--line);border-radius:.8rem;width:100%}
+.bekannt{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0 1rem}
+.panel{padding:1.4rem 1.6rem;margin-top:1rem}
+.wahl{display:flex;gap:.6rem;flex-wrap:wrap;margin:.6rem 0}
+.wahl button{border:3px solid var(--line);background:#fff;border-radius:var(--r-m);padding:.7rem 1.1rem;font-weight:800;font-size:1.1rem;color:var(--blue-700)}
+.wahl button.an{border-color:var(--orange-600);background:var(--orange-100)}
+.uhrzeit{font-size:3rem;font-weight:800;color:var(--blue-700);font-variant-numeric:tabular-nums}
+/* Buchstabenjagd */
+.gitter{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;margin-top:.8rem;user-select:none;max-width:min(100%,calc((100vh - 190px) * 14 / 6))}
+.gitter button{aspect-ratio:1;border:2px solid var(--line);background:#fff;border-radius:.6rem;font-size:clamp(1.2rem,2.6vw,2rem);font-weight:700;font-family:"Comic Sans MS","Segoe Print",Arial,sans-serif;padding:0}
+.gitter button.treffer{background:var(--mint-400);border-color:var(--mint-700)}
+.gitter button.fehler{background:#fde4e1;border-color:var(--red-500)}
+.anzeige{display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap}
+.anzeige .wert{font-size:1.4rem;font-weight:800}
+.tabelle{width:100%;border-collapse:collapse;margin-top:.8rem;font-size:1.1rem}
+.tabelle th,.tabelle td{padding:.5rem .6rem;border-bottom:1px solid var(--line);text-align:center}
+.tabelle th:first-child,.tabelle td:first-child{text-align:left}
+.tabelle thead th{background:var(--blue-50);color:var(--blue-700)}
+/* großer Knopf */
+.riesig{width:100%;min-height:200px;font-size:2.2rem;font-weight:900;border:0;border-radius:var(--r-xl);background:var(--orange-400);color:var(--ink);box-shadow:0 8px 0 var(--orange-600)}
+.riesig:active{transform:translateY(6px);box-shadow:0 2px 0 var(--orange-600)}
+.riesig .z{display:block;font-size:3.6rem}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.zwei .riesig:nth-child(2){background:var(--mint-400);box-shadow:0 8px 0 var(--mint-700)}
+/* Akku */
+.akku{display:flex;align-items:center;gap:1rem;margin:.6rem 0 1.2rem}
+.akku .zelle{display:flex;gap:4px;border:4px solid var(--ink);border-radius:10px;padding:4px;position:relative}
+.akku .zelle::after{content:"";position:absolute;right:-12px;top:30%;width:8px;height:40%;background:var(--ink);border-radius:0 3px 3px 0}
+.akku .zelle button{width:46px;height:60px;border:0;border-radius:4px;background:var(--line)}
+.akku .zelle button.voll{background:var(--mint-400)}
+.akku .zelle.leer2 button.voll{background:var(--orange-400)}
+.akku .zelle.leer1 button.voll{background:var(--red-500)}
+/* Trick */
+.tierraster{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.7rem;margin-top:.8rem}
+.tier{padding:.8rem 1rem;border-radius:var(--r-m);background:#fff;border:2px solid var(--blue-200);font-size:1.15rem}
+.tier b{color:var(--blue-700);font-size:1.25rem}
+.karteikarte{background:#fff;border:3px solid var(--blue-600);border-radius:var(--r-xl);padding:2.2rem;text-align:center;font-size:2rem;font-weight:800;color:var(--blue-700);min-height:220px;display:flex;flex-direction:column;justify-content:center;gap:1rem;margin:1rem 0}
+.karteikarte .fakt{color:var(--orange-700)}
+.antworten{display:grid;gap:.6rem;margin-top:1rem}
+.antworten button{text-align:left;font-size:1.25rem;padding:.9rem 1.1rem;border:3px solid var(--line);background:#fff;border-radius:var(--r-m);font-weight:700}
+.antworten button.richtig{border-color:#2f8a4c;background:#e3f6e8}
+.antworten button.falsch{border-color:var(--red-500);background:#fde4e1}
+/* Rechnen */
+.aufgabe{font-size:3.4rem;font-weight:800;color:var(--blue-700);text-align:center;margin:1rem 0}
+.rechenfeld{font-size:2.4rem;width:220px;text-align:center;display:block;margin:0 auto;padding:.4rem;border:3px solid var(--blue-300);border-radius:var(--r-m);font-family:inherit}
+/* Pass */
+.passfrage{padding:1rem 1.2rem;margin-top:.8rem}
+.passfrage h3{margin:0 0 .4rem;color:var(--blue-700);font-size:1.15rem}
+.passfrage .vorschl{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}
+.passfrage .vorschl button{border:2px dashed var(--blue-300);background:#fff;border-radius:999px;padding:.3rem .8rem;font-weight:700;color:var(--blue-700)}
+.passfrage textarea{width:100%;font:inherit;font-size:1.1rem;border:2px solid var(--line);border-radius:.7rem;padding:.5rem .7rem;min-height:2.8rem;resize:vertical}
+.ergebnisse{background:var(--calm);border-radius:var(--r-l);padding:1rem 1.2rem;margin-top:1rem}
+.ergebnisse li{margin:.2rem 0}
+.druck{display:none}
+@media print{
+  body{background:#fff}
+  .leiste,main{display:none!important}
+  .druck{display:block;font-family:Arial,sans-serif;color:#000;padding:0}
+  .druck h1{color:#245688;font-size:22pt;margin:0 0 4pt}
+  .druck .zeile{border-bottom:1.5pt solid #245688;padding:7pt 0}
+  .druck .zeile b{display:block;font-size:11pt;color:#245688}
+  .druck .zeile div{font-size:13pt;min-height:16pt}
+  @page{size:A4;margin:16mm}
+}
+</style>
+</head>
+<body>
+<div class="leiste">
+  <b>🔍 Lern-Detektive</b><span>Laptop</span>
+  <div class="wer"><span id="werText"></span><button class="knopf" id="wechsel">👥 Wer sitzt hier?</button><button class="knopf" id="home">🏠 Stationen</button></div>
+</div>
+<main id="main"></main>
+<div class="druck" id="druck"></div>
+
+<script src="inhalt.js"></script>
+<script>
+(function(){
+'use strict';
+const LD = window.LD;
+const SPEICHER = 'lern-detektive-laptop-v1';
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const main = $('#main');
+
+let D = { kinder: {}, teams: [], aktiv: [] };
+try { Object.assign(D, JSON.parse(localStorage.getItem(SPEICHER) || '{}')); } catch (e) {}
+const sichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(D)); } catch (e) {} };
+const kind = n => (D.kinder[n] = D.kinder[n] || { jagd: [], blick: [], gedanken: [], akku: null, merken: {}, rechnen: {}, pass: {} });
+const heute = () => new Date().toLocaleDateString('de-DE');
+
+let laufend = [];
+const stopAlles = () => { laufend.forEach(clearInterval); laufend = []; document.onkeydown = null; main.oninput = null; main.onsubmit = null; };
+
+function countdown(sek, anzeige, onEnde, onTick) {
+  let rest = sek;
+  const z = () => anzeige.textContent = Math.floor(rest / 60) + ':' + String(rest % 60).padStart(2, '0');
+  z();
+  const id = setInterval(() => { rest--; z(); onTick && onTick(rest); if (rest <= 0) { clearInterval(id); onEnde(); } }, 1000);
+  laufend.push(id);
+  return id;
+}
+function namenWahl(aktuell, cb, label = 'Wer ist dran?') {
+  return `<div class="gross">${label}</div><div class="wahl">${D.aktiv.map(n => `<button data-name="${esc(n)}" class="${n === aktuell ? 'an' : ''}">${esc(n)}</button>`).join('')}</div>`;
+}
+function kopfzeile() {
+  $('#werText').textContent = D.aktiv.length ? 'Am Laptop: ' + D.aktiv.join(' & ') : '';
+}
+
+/* ---------- Wer sitzt am Laptop? ---------- */
+function werSitzt() {
+  stopAlles();
+  const bekannt = Object.keys(D.kinder);
+  main.innerHTML = `<h1>Wer sitzt an diesem Laptop?</h1>
+    <p class="gross">Schreibt eure Vornamen. Allein? Dann nur ein Feld.</p>
+    <form id="namenForm"><div class="namen">
+      <input id="n1" placeholder="Kind 1" value="${esc(D.aktiv[0] || '')}" autocomplete="off" aria-label="Kind 1">
+      <input id="n2" placeholder="Kind 2" value="${esc(D.aktiv[1] || '')}" autocomplete="off" aria-label="Kind 2"></div>
+      ${bekannt.length ? `<div>Schon da gewesen? Antippen:</div><div class="bekannt">${bekannt.map(n => `<button type="button" class="chip" data-bek="${esc(n)}">${esc(n)}</button>`).join('')}</div>` : ''}
+      <button class="knopf voll" style="font-size:1.2rem">Los geht’s ▶</button></form>`;
+  main.onclick = e => {
+    const b = e.target.closest('[data-bek]'); if (!b) return;
+    const n1 = $('#n1'), n2 = $('#n2');
+    if (!n1.value.trim()) n1.value = b.dataset.bek; else if (!n2.value.trim() && n1.value.trim() !== b.dataset.bek) n2.value = b.dataset.bek;
+  };
+  $('#namenForm').onsubmit = e => {
+    e.preventDefault();
+    const n = [$('#n1').value.trim(), $('#n2').value.trim()].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i);
+    if (!n.length) { $('#n1').focus(); return; }
+    D.aktiv = n; n.forEach(kind); sichern(); kopfzeile(); stationen();
+  };
+}
+
+/* ---------- Stationen ---------- */
+const STATIONEN = [
+  { id: 'jagd', e: '🔤', name: 'Buchstabenjagd', modul: 1, text: 'Finde so viele b wie möglich!' },
+  { id: 'blick', e: '👀', name: 'Blick-Zähler', modul: 2, text: 'Wie oft wandert der Blick?' },
+  { id: 'gedanken', e: '💭', name: 'Gedanken-Knopf', modul: 6, text: 'Drück, wenn die Gedanken wandern.' },
+  { id: 'akku', e: '🔋', name: 'Akku-Check', modul: 7, text: 'Wie voll ist dein Lern-Akku?' },
+  { id: 'merken', e: '🧠', name: 'Merk-Probe', modul: 7, text: 'Welche Wörter weißt du noch?' },
+  { id: 'trick', e: '🃏', name: 'Lerntrick-Test', modul: 8, text: 'Lesen oder Abfragen?' },
+  { id: 'rechnen', e: '➗', name: 'Kopfrechen-Sprint', modul: 9, text: 'Allein oder zu zweit schneller?' }
+];
+function stationen() {
+  stopAlles(); main.onclick = null;
+  if (!D.aktiv.length) return werSitzt();
+  main.innerHTML = `<h1>Welche Station?</h1><p class="gross">Eure Lehrkraft sagt euch, welche Station dran ist.</p>
+    <div class="stationen">${STATIONEN.map(s => `<button class="karte station" data-st="${s.id}"><span class="e">${s.e}</span><b>${s.name}</b><span>${s.text}</span><span class="chip" style="align-self:flex-start">Modul ${s.modul}</span></button>`).join('')}
+    <button class="karte station pass" data-st="pass"><span class="e">🪪</span><b>Mein Lernplatz-Pass</b><span>Was hast du über dein Lernen herausgefunden?</span></button></div>`;
+  main.onclick = e => { const b = e.target.closest('[data-st]'); if (b) { main.onclick = null; STATION[b.dataset.st](); } };
+}
+
+const STATION = {};
+
+/* ---------- 1 Buchstabenjagd ---------- */
+STATION.jagd = function () {
+  stopAlles();
+  const BED = [['stille', '🤫 Stille'], ['rauschen', '🌧️ Rauschen'], ['gerede', '🗣️ Gerede']];
+  let wer = D.aktiv[0], bed = null;
+  const tabelle = () => `<table class="tabelle"><thead><tr><th>Kind</th>${BED.map(b => `<th>${b[1]}</th>`).join('')}</tr></thead><tbody>
+    ${D.aktiv.map(n => `<tr><td>${esc(n)}</td>${BED.map(b => { const r = kind(n).jagd.filter(x => x.bed === b[0]).pop(); return `<td>${r ? `<b>${r.treffer}</b> Treffer${r.fehler ? ` · ${r.fehler} Fehler` : ''} ${r.gefuehl || ''}` : '–'}</td>`; }).join('')}</tr>`).join('')}</tbody></table>`;
+  const vorbereiten = () => {
+    main.innerHTML = `<h1>🔤 Buchstabenjagd</h1>
+      <div class="karte panel">${namenWahl(wer)}
+        <div class="gross" style="margin-top:.6rem">Welches Geräusch läuft gerade?</div>
+        <div class="wahl" id="bedWahl">${BED.map(b => `<button data-bed="${b[0]}" class="${bed === b[0] ? 'an' : ''}">${b[1]}</button>`).join('')}</div>
+        <p class="gross">Tippe in einer Minute alle <b style="font-size:1.6rem">b</b> an. Vorsicht vor d, p und q!</p>
+        <button class="knopf orange" id="los" style="font-size:1.3rem" ${bed ? '' : 'disabled'}>▶ Start (wenn die Lehrkraft es sagt)</button></div>
+      <div class="karte panel"><b>Eure Ergebnisse</b>${tabelle()}</div>`;
+    main.onclick = e => {
+      const n = e.target.closest('[data-name]'); if (n) { wer = n.dataset.name; vorbereiten(); return; }
+      const b = e.target.closest('[data-bed]'); if (b) { bed = b.dataset.bed; vorbereiten(); return; }
+      if (e.target.id === 'los') spielen();
+    };
+  };
+  const spielen = () => {
+    main.onclick = null;
+    let treffer = 0, fehler = 0;
+    main.innerHTML = `<div class="anzeige"><span class="uhrzeit" id="uhr">1:00</span><span class="wert">✅ <span id="tr">0</span></span><span class="wert">❌ <span id="fe">0</span></span><span class="gross">${esc(wer)} sucht: <b>b</b></span></div>
+      <div class="gitter" id="gitter"></div>`;
+    const neuesGitter = () => {
+      const zeichen = [];
+      for (let i = 0; i < 84; i++) zeichen.push(Math.random() < 0.28 ? 'b' : 'dpqhdpq'[Math.floor(Math.random() * 7)]);
+      $('#gitter').innerHTML = zeichen.map(z => `<button data-z="${z}">${z}</button>`).join('');
+    };
+    neuesGitter();
+    $('#gitter').onclick = e => {
+      const b = e.target.closest('button'); if (!b || b.disabled) return;
+      b.disabled = true;
+      if (b.dataset.z === 'b') { treffer++; b.classList.add('treffer'); } else { fehler++; b.classList.add('fehler'); }
+      $('#tr').textContent = treffer; $('#fe').textContent = fehler;
+      if (![...document.querySelectorAll('#gitter button[data-z=b]')].some(x => !x.disabled)) neuesGitter();
+    };
+    countdown(60, $('#uhr'), () => fertig(treffer, fehler));
+  };
+  const fertig = (treffer, fehler) => {
+    stopAlles();
+    const eintrag = { bed, treffer, fehler, gefuehl: '', datum: heute() };
+    kind(wer).jagd.push(eintrag); sichern();
+    main.innerHTML = `<h1>Geschafft, ${esc(wer)}!</h1><div class="karte panel"><div class="uhrzeit">✅ ${treffer} Treffer</div><p class="gross">${fehler} Fehler</p>
+      <div class="gross">Wie hat sich das angefühlt?</div>
+      <div class="wahl" id="gef">${['😊 leicht', '😐 geht so', '😣 anstrengend'].map(g => `<button data-g="${g.split(' ')[0]}">${g}</button>`).join('')}</div></div>`;
+    $('#gef').onclick = e => { const b = e.target.closest('[data-g]'); if (!b) return; eintrag.gefuehl = b.dataset.g; sichern(); bed = null; const i = D.aktiv.indexOf(wer); if (D.aktiv[i + 1]) wer = D.aktiv[i + 1]; vorbereiten(); };
+  };
+  vorbereiten();
+};
+
+/* ---------- 2 Blick-Zähler ---------- */
+STATION.blick = function () {
+  stopAlles();
+  const WAND = [['voll', '🖼️ volle Wand'], ['leer', '⬜ leere Wand']];
+  let wer = D.aktiv[0], wand = null;
+  const vorbereiten = () => {
+    main.innerHTML = `<h1>👀 Blick-Zähler</h1><div class="karte panel">
+      ${namenWahl(wer, null, 'Wer hört zu? (Das andere Kind zählt.)')}
+      <div class="gross">Wohin schaut das Kind?</div>
+      <div class="wahl">${WAND.map(w => `<button data-wand="${w[0]}" class="${wand === w[0] ? 'an' : ''}">${w[1]}</button>`).join('')}</div>
+      <button class="knopf orange" id="los" style="font-size:1.2rem" ${wand ? '' : 'disabled'}>▶ Zählen beginnen</button></div>
+      <div class="karte panel"><b>Ergebnisse</b><table class="tabelle"><thead><tr><th>Kind</th>${WAND.map(w => `<th>${w[1]}</th>`).join('')}</tr></thead><tbody>
+      ${D.aktiv.map(n => `<tr><td>${esc(n)}</td>${WAND.map(w => { const r = kind(n).blick.filter(x => x.wand === w[0]).pop(); return `<td>${r ? r.n + '-mal weggeschaut' : '–'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
+    main.onclick = e => {
+      const n = e.target.closest('[data-name]'); if (n) { wer = n.dataset.name; vorbereiten(); return; }
+      const w = e.target.closest('[data-wand]'); if (w) { wand = w.dataset.wand; vorbereiten(); return; }
+      if (e.target.id === 'los') zaehlen();
+    };
+  };
+  const zaehlen = () => {
+    main.onclick = null;
+    let n = 0;
+    main.innerHTML = `<h1>${esc(wer)} hört zu …</h1><p class="gross">Jedes Mal, wenn der Blick weggeht: Knopf drücken (oder Leertaste).</p>
+      <button class="riesig" id="plus"><span class="z" id="zahl">0</span>Blick weg!</button>
+      <div style="margin-top:1.2rem;display:flex;gap:.6rem"><button class="knopf" id="minus">− 1</button><button class="knopf voll" id="fertig">✓ Geschichte ist zu Ende</button></div>`;
+    const plus = () => { n++; $('#zahl').textContent = n; };
+    $('#plus').onclick = plus;
+    document.onkeydown = e => { if (e.code === 'Space') { e.preventDefault(); plus(); } };
+    $('#minus').onclick = () => { n = Math.max(0, n - 1); $('#zahl').textContent = n; };
+    $('#fertig').onclick = () => { document.onkeydown = null; kind(wer).blick.push({ wand, n, datum: heute() }); sichern(); wand = null; vorbereiten(); };
+  };
+  vorbereiten();
+};
+
+/* ---------- 6 Gedanken-Knopf ---------- */
+STATION.gedanken = function () {
+  stopAlles();
+  const namen = D.aktiv.slice(0, 2);
+  const z = namen.map(() => 0);
+  const tasten = ['A', 'L'];
+  const start = () => {
+    main.innerHTML = `<h1>💭 Gedanken-Knopf</h1><p class="gross">Lest still den Text an der Tafel. Merkst du, dass du an etwas anderes denkst? Drück <b>deinen</b> Knopf und lies weiter.</p>
+      <div class="${namen.length > 1 ? 'zwei' : ''}">${namen.map((n, i) => `<button class="riesig" data-k="${i}"><span class="z" id="gz${i}">0</span>${esc(n)}${namen.length > 1 ? ` <small style="font-size:1rem">(Taste ${tasten[i]})</small>` : ''}</button>`).join('')}</div>
+      <div style="margin-top:1.4rem"><button class="knopf voll" id="fertig">✓ Fertig gelesen</button></div>`;
+    main.onclick = e => {
+      const b = e.target.closest('[data-k]'); if (b) { const i = +b.dataset.k; z[i]++; $('#gz' + i).textContent = z[i]; }
+      if (e.target.id === 'fertig') fertig();
+    };
+    document.onkeydown = e => { const i = tasten.indexOf(e.key.toUpperCase()); if (i >= 0 && i < namen.length) { z[i]++; $('#gz' + i).textContent = z[i]; } };
+  };
+  const fertig = () => {
+    document.onkeydown = null; main.onclick = null;
+    namen.forEach((n, i) => kind(n).gedanken.push({ n: z[i], datum: heute() })); sichern();
+    main.innerHTML = `<h1>Eure Gedanken sind ${z.reduce((a, b) => a + b, 0)}-mal gewandert</h1>
+      <div class="karte panel">${namen.map((n, i) => `<p class="gross"><b>${esc(n)}:</b> ${z[i]}-mal</p>`).join('')}
+      <p class="gross">Das ist ganz normal! Wichtig ist: Du hast es <b>gemerkt</b>. Erzählt euch: Woran habt ihr gedacht?</p>
+      <button class="knopf voll" id="zur">Zu den Stationen</button></div>`;
+    $('#zur').onclick = stationen;
+  };
+  start();
+};
+
+/* ---------- 7 Akku-Check ---------- */
+STATION.akku = function () {
+  stopAlles();
+  const render = () => {
+    main.innerHTML = `<h1>🔋 Akku-Check</h1><p class="gross">Wie voll ist dein Lern-Akku gerade? Tippe auf die Kästchen.</p>
+      ${D.aktiv.map(n => { const k = kind(n), w = k.akku ? k.akku.wert : 0; return `<div class="karte panel"><b style="font-size:1.3rem">${esc(n)}</b>
+        <div class="akku"><div class="zelle ${w <= 1 ? 'leer1' : w <= 2 ? 'leer2' : ''}">${[1, 2, 3, 4, 5].map(i => `<button data-akku="${esc(n)}:${i}" class="${i <= w ? 'voll' : ''}" aria-label="${i} von 5"></button>`).join('')}</div>
+        <span class="gross">${w ? w + ' von 5' : 'noch nicht eingestellt'}</span></div>
+        <div>Was hat deinen Akku heute geleert oder geladen?</div>
+        <input class="feld" data-grund="${esc(n)}" value="${esc(k.akku && k.akku.grund || '')}" placeholder="z. B. wenig geschlafen, Sport gemacht …"></div>`; }).join('')}
+      <button class="knopf voll" id="fertig" style="margin-top:1rem">✓ Fertig</button>`;
+  };
+  main.onclick = e => {
+    const b = e.target.closest('[data-akku]');
+    if (b) { const [n, i] = b.dataset.akku.split(':'); const k = kind(n); k.akku = { wert: +i, grund: k.akku ? k.akku.grund : '', datum: heute() }; sichern(); render(); }
+    if (e.target.id === 'fertig') { main.onclick = null; stationen(); }
+  };
+  main.oninput = e => { const n = e.target.dataset.grund; if (n == null) return; const k = kind(n); k.akku = Object.assign(k.akku || { wert: 0, datum: heute() }, { grund: e.target.value }); sichern(); };
+  render();
+};
+
+/* ---------- 7 Merk-Probe ---------- */
+STATION.merken = function () {
+  stopAlles();
+  let wer = D.aktiv[0], liste = 'A';
+  const norm = s => s.toLowerCase().trim().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
+  const render = (gefunden) => {
+    main.innerHTML = `<h1>🧠 Merk-Probe</h1><div class="karte panel">${namenWahl(wer)}
+      <div class="gross">Welche Liste?</div><div class="wahl">${['A', 'B'].map(l => `<button data-liste="${l}" class="${liste === l ? 'an' : ''}">Liste ${l}${l === 'B' ? ' (nach der Bewegung)' : ''}</button>`).join('')}</div>
+      <div class="gross">Tippe alle Wörter, an die du dich erinnerst. Nach jedem Wort: Enter.</div>
+      <form id="wortForm" style="display:flex;gap:.5rem;margin-top:.5rem"><input class="feld" id="wort" autocomplete="off" placeholder="Wort …" aria-label="Wort"><button class="knopf voll">+</button></form>
+      <div class="wahl" id="gefunden">${(gefunden || []).map(w => `<span class="chip" style="font-size:1.1rem">${esc(w)}</span>`).join('')}</div>
+      <button class="knopf orange" id="fertig">✓ Fertig</button></div>
+      <div class="karte panel"><b>Ergebnisse</b><table class="tabelle"><thead><tr><th>Kind</th><th>Liste A</th><th>Liste B</th></tr></thead><tbody>
+      ${D.aktiv.map(n => `<tr><td>${esc(n)}</td><td>${kind(n).merken.A != null ? kind(n).merken.A + ' von 10' : '–'}</td><td>${kind(n).merken.B != null ? kind(n).merken.B + ' von 10' : '–'}</td></tr>`).join('')}</tbody></table></div>`;
+  };
+  let gefunden = [];
+  main.onclick = e => {
+    const n = e.target.closest('[data-name]'); if (n) { wer = n.dataset.name; gefunden = []; render(gefunden); return; }
+    const l = e.target.closest('[data-liste]'); if (l) { liste = l.dataset.liste; gefunden = []; render(gefunden); return; }
+    if (e.target.id === 'fertig') {
+      kind(wer).merken[liste] = gefunden.length; sichern();
+      const fehlt = LD.merklisten[liste].filter(w => !gefunden.includes(w));
+      main.innerHTML = `<h1>${esc(wer)}: ${gefunden.length} von 10 Wörtern!</h1><div class="karte panel">
+        ${fehlt.length ? `<p class="gross">Diese fehlten: ${fehlt.map(esc).join(', ')}</p>` : '<p class="gross">Alle gewusst – stark!</p>'}
+        <button class="knopf voll" id="weiter">Weiter</button></div>`;
+      $('#weiter').onclick = () => { const i = D.aktiv.indexOf(wer); wer = D.aktiv[(i + 1) % D.aktiv.length]; gefunden = []; render(gefunden); };
+    }
+  };
+  main.onsubmit = e => {
+    e.preventDefault();
+    const inp = $('#wort'), t = norm(inp.value);
+    const treffer = LD.merklisten[liste].find(w => norm(w) === t);
+    if (treffer && !gefunden.includes(treffer)) gefunden.push(treffer);
+    render(gefunden); $('#wort').focus();
+    if (t && !treffer) { $('#wort').placeholder = '„' + inp.value + '“ war nicht auf der Liste'; }
+  };
+  render(gefunden);
+};
+
+/* ---------- 8 Lerntrick-Test ---------- */
+STATION.trick = function () {
+  stopAlles();
+  const T = LD.tiere;
+  const mischen = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
+  let team = null;
+  const wahl = () => {
+    const alt = D.teams.filter(t => t.namen === D.aktiv.join(' & '));
+    main.innerHTML = `<h1>🃏 Lerntrick-Test</h1><div class="karte panel"><div class="gross">In welchem Team seid ihr? (Sagt eure Lehrkraft.)</div>
+      <div class="wahl"><button data-team="lesen">📖 Team Lesen</button><button data-team="abfragen">🃏 Team Abfragen</button></div>
+      ${alt.length ? `<p class="gross">Ihr habt schon gespielt (${alt.map(t => t.test + ' von 12').join(', ')}).</p><button class="knopf mint" id="nachtest">🔁 Nachtest: Was wisst ihr heute noch?</button>` : ''}</div>`;
+    main.onclick = e => {
+      const b = e.target.closest('[data-team]'); if (b) { team = b.dataset.team; main.onclick = null; lesen(1); }
+      if (e.target.id === 'nachtest') { main.onclick = null; test(true); }
+    };
+  };
+  const lesen = runde => {
+    const gesamt = team === 'lesen' ? 3 : 1;
+    main.innerHTML = `<div class="anzeige"><span class="uhrzeit" id="uhr">0:40</span><span class="gross">Lest die Liste – Runde ${runde} von ${gesamt}</span></div>
+      <div class="tierraster">${T.map(t => `<div class="tier"><b>${t.name}</b> ${t.fakt}</div>`).join('')}</div>`;
+    countdown(40, $('#uhr'), () => { if (runde < gesamt) lesen(runde + 1); else if (team === 'abfragen') abfragen(1); else pause(); });
+  };
+  const abfragen = runde => {
+    const karten = mischen(T); let i = 0;
+    const zeige = () => {
+      const t = karten[i];
+      main.innerHTML = `<div class="gross">Abfrage-Runde ${runde} von 2 · Karte ${i + 1} von ${karten.length}</div>
+        <div class="karteikarte"><div>Was weißt du über den <span style="color:var(--orange-700)">${t.name}</span>?</div><div class="gross" style="font-weight:600">Erst laut sagen – dann aufdecken!</div></div>
+        <button class="knopf orange" id="auf" style="font-size:1.3rem">👁 Aufdecken</button>`;
+      $('#auf').onclick = () => {
+        main.innerHTML = `<div class="gross">Abfrage-Runde ${runde} von 2 · Karte ${i + 1} von ${karten.length}</div>
+          <div class="karteikarte"><div>Der ${t.name} …</div><div class="fakt">${t.fakt}</div></div>
+          <div class="wahl"><button data-w="ja">✅ Gewusst</button><button data-w="nein">❌ Nicht gewusst</button></div>`;
+        main.onclick = e => { if (!e.target.closest('[data-w]')) return; main.onclick = null; i++; if (i < karten.length) zeige(); else if (runde < 2) abfragen(2); else pause(); };
+      };
+    };
+    zeige();
+  };
+  const pause = () => {
+    main.innerHTML = `<h1>Kurze Pause</h1><div class="karte panel"><p class="gross">Zählt zusammen laut rückwärts von 50 bis 0. Nicht an die Tiere denken!</p><div class="uhrzeit" id="uhr">0:30</div></div>`;
+    countdown(30, $('#uhr'), () => test(false));
+  };
+  const test = nachtest => {
+    const fragen = mischen(T).map(t => ({ t, opt: mischen([t.fakt].concat(t.falsch)) }));
+    let i = 0, richtig = 0;
+    const zeige = () => {
+      const f = fragen[i];
+      main.innerHTML = `<div class="gross">${nachtest ? 'Nachtest' : 'Test'} · Frage ${i + 1} von 12 · Richtig: ${richtig}</div>
+        <div class="karteikarte" style="min-height:140px">Was stimmt über den ${f.t.name}?</div>
+        <div class="antworten">${f.opt.map(o => `<button data-o="${esc(o)}">Er ${esc(o)}.</button>`).join('')}</div>`;
+      main.onclick = e => {
+        const b = e.target.closest('[data-o]'); if (!b) return;
+        main.onclick = null;
+        const ok = b.dataset.o === f.t.fakt; if (ok) richtig++;
+        b.classList.add(ok ? 'richtig' : 'falsch');
+        if (!ok) [...document.querySelectorAll('[data-o]')].find(x => x.dataset.o === f.t.fakt).classList.add('richtig');
+        setTimeout(() => { i++; if (i < fragen.length) zeige(); else ende(); }, 900);
+      };
+    };
+    const ende = () => {
+      const namen = D.aktiv.join(' & ');
+      if (nachtest) { const alt = D.teams.filter(t => t.namen === namen).pop(); if (alt) alt.nachtest = richtig; }
+      else D.teams.push({ team, namen, test: richtig, datum: heute() });
+      sichern();
+      const t = nachtest ? (D.teams.filter(x => x.namen === namen).pop() || {}).team : team;
+      main.innerHTML = `<h1>${richtig} von 12 richtig!</h1><div class="karte panel">
+        <p class="gross">${t === 'lesen' ? '📖 Team Lesen' : '🃏 Team Abfragen'}${nachtest ? ' · Nachtest' : ''}</p>
+        <p class="gross">Sagt eure Zahl an der Tafel an. Dann sehen wir, welcher Trick besser war.</p>
+        <button class="knopf voll" id="zur">Zu den Stationen</button></div>`;
+      $('#zur').onclick = stationen;
+    };
+    zeige();
+  };
+  wahl();
+};
+
+/* ---------- 9 Kopfrechen-Sprint ---------- */
+STATION.rechnen = function () {
+  stopAlles();
+  let modus = 'allein', wer = D.aktiv[0];
+  const aufgabe = () => {
+    const art = Math.floor(Math.random() * 3);
+    if (art === 0) { const a = 10 + Math.floor(Math.random() * 60), b = 5 + Math.floor(Math.random() * 30); return [a + ' + ' + b, a + b]; }
+    if (art === 1) { const a = 30 + Math.floor(Math.random() * 60), b = 5 + Math.floor(Math.random() * 25); return [a + ' − ' + b, a - b]; }
+    const a = 2 + Math.floor(Math.random() * 8), b = 2 + Math.floor(Math.random() * 8); return [a + ' · ' + b, a * b];
+  };
+  const vorbereiten = () => {
+    const zeile = n => { const r = kind(n).rechnen; return `<tr><td>${esc(n)}</td><td>${r.allein != null ? r.allein : '–'}</td><td>${r.zusammen != null ? r.zusammen : '–'}</td></tr>`; };
+    main.innerHTML = `<h1>➗ Kopfrechen-Sprint</h1><div class="karte panel">
+      <div class="gross">Wie rechnet ihr?</div><div class="wahl"><button data-m="allein" class="${modus === 'allein' ? 'an' : ''}">🙋 allein</button><button data-m="zusammen" class="${modus === 'zusammen' ? 'an' : ''}">🤝 zu zweit</button></div>
+      ${modus === 'allein' ? namenWahl(wer) : '<p class="gross">Ihr rechnet zusammen und dürft euch absprechen. Einer tippt.</p>'}
+      <button class="knopf orange" id="los" style="font-size:1.2rem">▶ 1 Minute starten</button></div>
+      <div class="karte panel"><b>Richtige Aufgaben in 1 Minute</b><table class="tabelle"><thead><tr><th>Kind</th><th>🙋 allein</th><th>🤝 zu zweit</th></tr></thead><tbody>${D.aktiv.map(zeile).join('')}</tbody></table></div>`;
+    main.onclick = e => {
+      const m = e.target.closest('[data-m]'); if (m) { modus = m.dataset.m; vorbereiten(); return; }
+      const n = e.target.closest('[data-name]'); if (n) { wer = n.dataset.name; vorbereiten(); return; }
+      if (e.target.id === 'los') { main.onclick = null; sprint(); }
+    };
+  };
+  const sprint = () => {
+    let richtig = 0, akt = aufgabe();
+    main.innerHTML = `<div class="anzeige"><span class="uhrzeit" id="uhr">1:00</span><span class="wert">✅ <span id="ri">0</span></span><span class="gross">${modus === 'allein' ? esc(wer) + ' rechnet allein' : 'Ihr rechnet zu zweit'}</span></div>
+      <div class="aufgabe" id="auf">${akt[0]} = ?</div>
+      <form id="rf"><input class="rechenfeld" id="erg" inputmode="numeric" autocomplete="off" aria-label="Ergebnis"></form>
+      <p class="gross" style="text-align:center">Ergebnis eintippen, dann Enter.</p>`;
+    $('#erg').focus();
+    $('#rf').onsubmit = e => {
+      e.preventDefault();
+      const v = parseInt($('#erg').value, 10);
+      if (v === akt[1]) { richtig++; $('#ri').textContent = richtig; akt = aufgabe(); $('#auf').textContent = akt[0] + ' = ?'; $('#erg').value = ''; $('#erg').style.borderColor = ''; }
+      else { $('#erg').style.borderColor = 'var(--red-500)'; $('#erg').select(); }
+    };
+    countdown(60, $('#uhr'), () => {
+      if (modus === 'allein') kind(wer).rechnen.allein = richtig;
+      else D.aktiv.forEach(n => kind(n).rechnen.zusammen = richtig);
+      sichern();
+      if (modus === 'allein') { const i = D.aktiv.indexOf(wer); if (D.aktiv[i + 1]) wer = D.aktiv[i + 1]; }
+      vorbereiten();
+    });
+  };
+  vorbereiten();
+};
+
+/* ---------- Lernplatz-Pass ---------- */
+STATION.pass = function () {
+  stopAlles();
+  let wer = D.aktiv[0];
+  const ergebnisse = n => {
+    const k = kind(n), li = [];
+    const BEN = { stille: 'Stille', rauschen: 'Rauschen', gerede: 'Gerede' };
+    if (k.jagd.length) li.push('Buchstabenjagd: ' + ['stille', 'rauschen', 'gerede'].map(b => { const r = k.jagd.filter(x => x.bed === b).pop(); return r ? BEN[b] + ' ' + r.treffer : null; }).filter(Boolean).join(' · '));
+    const bv = k.blick.filter(x => x.wand === 'voll').pop(), bl = k.blick.filter(x => x.wand === 'leer').pop();
+    if (bv || bl) li.push('Blick weg: ' + [bv ? 'volle Wand ' + bv.n + '-mal' : null, bl ? 'leere Wand ' + bl.n + '-mal' : null].filter(Boolean).join(' · '));
+    if (k.gedanken.length) li.push('Gedanken gewandert: ' + k.gedanken[k.gedanken.length - 1].n + '-mal');
+    if (k.akku) li.push('Lern-Akku: ' + k.akku.wert + ' von 5' + (k.akku.grund ? ' (' + k.akku.grund + ')' : ''));
+    if (k.merken.A != null || k.merken.B != null) li.push('Merk-Probe: vorher ' + (k.merken.A ?? '–') + ', nach Bewegung ' + (k.merken.B ?? '–') + ' Wörter');
+    if (k.rechnen.allein != null || k.rechnen.zusammen != null) li.push('Kopfrechnen: allein ' + (k.rechnen.allein ?? '–') + ', zu zweit ' + (k.rechnen.zusammen ?? '–'));
+    const tm = D.teams.filter(t => t.namen.split(' & ').includes(n)).pop();
+    if (tm) li.push('Lerntrick-Test (' + (tm.team === 'lesen' ? 'Lesen' : 'Abfragen') + '): ' + tm.test + ' von 12' + (tm.nachtest != null ? ', Nachtest ' + tm.nachtest : ''));
+    return li;
+  };
+  const render = () => {
+    const k = kind(wer), li = ergebnisse(wer);
+    main.innerHTML = `<h1>🪪 Lernplatz-Pass</h1><div class="karte panel">${namenWahl(wer, null, 'Wessen Pass?')}</div>
+      ${li.length ? `<div class="ergebnisse"><b>Deine Forschungsergebnisse</b><ul>${li.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+      ${LD.module.map(m => `<div class="karte passfrage"><h3>${m.icon} ${esc(m.pass.frage)}</h3>
+        <div class="vorschl">${m.pass.vorschlaege.map(v => `<button data-v="${m.id}" data-t="${esc(v)}">${esc(v)}</button>`).join('')}</div>
+        <textarea data-feld="${m.id}" aria-label="${esc(m.pass.frage)}">${esc(k.pass[m.id] || '')}</textarea></div>`).join('')}
+      <div style="display:flex;gap:.6rem;margin-top:1rem"><button class="knopf voll" id="drucken">🖨️ Pass drucken</button><button class="knopf" id="zur">Zu den Stationen</button></div>`;
+  };
+  main.onclick = e => {
+    const n = e.target.closest('[data-name]'); if (n) { wer = n.dataset.name; render(); return; }
+    const v = e.target.closest('[data-v]');
+    if (v) { const k = kind(wer), id = v.dataset.v; k.pass[id] = (k.pass[id] ? k.pass[id] + ', ' : '') + v.dataset.t; sichern(); $(`[data-feld="${id}"]`).value = k.pass[id]; return; }
+    if (e.target.id === 'drucken') {
+      const k = kind(wer), li = ergebnisse(wer);
+      $('#druck').innerHTML = `<h1>🪪 Lernplatz-Pass von ${esc(wer)}</h1><div style="font-size:11pt;margin-bottom:8pt">Lern-Detektive · Klassen-AG 5.3 · ${heute()}</div>
+        ${LD.module.map(m => `<div class="zeile"><b>${esc(m.pass.frage)}</b><div>${esc(k.pass[m.id] || '')}</div></div>`).join('')}
+        ${li.length ? `<div class="zeile"><b>Meine Forschungsergebnisse</b><div style="font-size:11pt">${li.map(esc).join('<br>')}</div></div>` : ''}`;
+      window.print();
+    }
+    if (e.target.id === 'zur') { main.onclick = null; main.oninput = null; stationen(); }
+  };
+  main.oninput = e => { const id = e.target.dataset.feld; if (!id) return; kind(wer).pass[id] = e.target.value; sichern(); };
+  render();
+};
+
+/* ---------- Start ---------- */
+$('#wechsel').onclick = () => { main.oninput = null; main.onsubmit = null; werSitzt(); };
+$('#home').onclick = () => { main.oninput = null; main.onsubmit = null; stationen(); };
+kopfzeile();
+const st = new URLSearchParams(location.search).get('station');
+if (D.aktiv.length && st && STATION[st]) STATION[st](); else if (D.aktiv.length) stationen(); else werSitzt();
+})();
+</script>
+</body>
+</html>

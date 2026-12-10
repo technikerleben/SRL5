@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lern-Detektive · Karten drucken</title>
+<link rel="stylesheet" href="stil.css">
+<style>
+.steuerung{max-width:1000px;margin:0 auto;padding:1.4rem 1.2rem}
+.steuerung h1{color:var(--blue-700);margin:.2rem 0}
+.auswahl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.6rem;margin:1rem 0}
+.auswahl label{display:flex;gap:.6rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:.8rem;padding:.6rem .8rem;font-weight:600;cursor:pointer}
+.auswahl input{width:22px;height:22px}
+.vorschau{display:flex;flex-direction:column;align-items:center;gap:1.2rem;padding:1rem 0 3rem}
+.seite{width:210mm;height:297mm;background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.a5{height:148.5mm;padding:12mm 14mm;display:flex;flex-direction:column;position:relative;font-family:Arial,Helvetica,sans-serif;color:#1c2a36}
+.a5+.a5{border-top:1px dashed #9aa8b4}
+.a5 .rahmen{flex:1;border:2.5pt solid #245688;border-radius:7mm;padding:9mm 11mm;display:flex;flex-direction:column;justify-content:center}
+.a5.orange .rahmen{border-color:#cf6320}
+.a5.mint .rahmen{border-color:#1b958a}
+.a5 .icon{font-size:30pt;line-height:1}
+.a5 .gesp{font-size:27pt;font-weight:700;line-height:1.25;margin-top:5mm}
+.a5 .fuss{position:absolute;left:25mm;right:25mm;bottom:15mm;display:flex;justify-content:space-between;font-size:9pt;color:#5b6b78}
+.a5 .kick{font-size:11pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#a94a1a}
+.a5 .gross{font-size:22pt;font-weight:800;color:#245688;margin:3mm 0}
+.a5 .rueck{font-size:14pt;margin-top:4mm}
+.lupenliste{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 6mm;margin-top:3mm;margin-bottom:6mm}
+.lupenliste div{font-size:10.5pt;line-height:1.25}
+.lupenliste b{font-size:13pt;color:#245688}
+.leiter div{line-height:1.25;margin:1.2mm 0;display:flex;gap:4mm;align-items:baseline}
+.leiter span.nr{font-size:10pt;font-weight:800;color:#cf6320;min-width:8mm}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  .steuerung{display:none}
+  .vorschau{padding:0;gap:0}
+  .seite{box-shadow:none;page-break-after:always;break-after:page}
+}
+</style>
+</head>
+<body>
+<div class="steuerung">
+  <a href="tafel.html">← zur Tafel</a>
+  <h1>🖨️ Karten drucken</h1>
+  <p>Je zwei A5-Karten pro A4-Seite, randlos gedacht zum Halbieren. Farbe nur in Rahmen und Linien – tonersparend. Zum Laminieren geeignet und wiederverwendbar.</p>
+  <div class="auswahl" id="auswahl"></div>
+  <button class="knopf voll" onclick="window.print()">🖨️ Drucken</button>
+  <span class="hinweis" id="zahl" style="margin-left:.8rem;color:var(--muted)"></span>
+</div>
+<div class="vorschau" id="vorschau"></div>
+
+<script src="inhalt.js"></script>
+<script>
+(function(){
+'use strict';
+const LD = window.LD;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nurModul = +new URLSearchParams(location.search).get('modul') || 0;
+
+const SETS = [
+  { id: 'lupen', name: '🔍 Lupen-Karte (Modul 5, eine pro Gruppe)', an: nurModul === 5 || !nurModul },
+  { id: 'leiter', name: '🪜 Lese-Leiter (Modul 3, eine pro Gruppe)', an: nurModul === 3 },
+  { id: 'angebot', name: '🗳️ Angebotskarten (optional, Markt läuft an der Tafel)', an: false }
+].concat(LD.module.map(m => ({ id: 'm' + m.nr, name: `${m.icon} Gesprächskarten Modul ${m.nr}: ${m.titel}`, an: nurModul ? m.nr === nurModul : true })));
+
+const fuss = t => `<div class="fuss"><span>Lern-Detektive</span><span>${esc(t)}</span></div>`;
+
+function karten(id) {
+  if (id === 'lupen') return [`<div class="a5"><div class="rahmen" style="justify-content:flex-start">
+      <div class="kick">Lernort-Expedition</div><div class="gross">🔍 Unsere Lupen</div>
+      <div style="font-size:12pt">Untersucht jeden Ort mit allen Lupen: 😊 gut · 😐 geht so · ☹️ schlecht</div>
+      <div class="lupenliste">${LD.lupen.map(l => `<div><b>${l.icon} ${l.name}</b><br>${esc(l.frage)}</div>`).join('')}
+      <div><b>❓ Und?</b><br>Würdet ihr hier gern lernen? Warum (nicht)?</div></div></div>${fuss('Modul 5')}</div>`];
+  if (id === 'leiter') {
+    const saetze = ['Der Otter schwimmt im Fluss.', 'Biber bauen Dämme aus Holz.', 'Im Winter ist es früh dunkel.', 'Gutes Licht hilft beim Lesen.', 'Schatten auf dem Heft stören.', 'Die Sonne blendet am Fenster.', 'Hinten im Raum ist es dunkler.', 'Kannst du diese Zeile noch lesen?', 'Diese Zeile ist schon sehr klein.', 'Wer das lesen kann, hat Adleraugen!'];
+    const groessen = [24, 20, 17, 14, 12, 10, 8.5, 7.5, 6.5, 5.5];
+    return [`<div class="a5 orange"><div class="rahmen" style="justify-content:flex-start">
+      <div class="kick">Licht-Forscher</div><div class="gross" style="margin-bottom:2mm">🪜 Lese-Leiter</div>
+      <div class="leiter">${saetze.map((s, i) => `<div><span class="nr">${i + 1}</span><span style="font-size:${groessen[i]}pt">${s}</span></div>`).join('')}</div>
+      <div style="font-size:10pt;margin-top:2mm">Bis zu welcher Zeile könnt ihr an diesem Platz lesen?</div></div>${fuss('Modul 3')}</div>`];
+  }
+  if (id === 'angebot') return LD.module.map(m => `<div class="a5"><div class="rahmen">
+      <div class="icon">${m.icon}</div><div class="gesp">${esc(m.frage)}</div>
+      <div class="rueck">Das machen wir: ${esc(m.rueck)}</div></div>${fuss('Modul ' + m.nr + ' · ' + m.titel)}</div>`);
+  const m = LD.module.find(x => 'm' + x.nr === id);
+  const farben = ['', 'orange', 'mint'];
+  return m.impulse.map((t, i) => `<div class="a5 ${farben[(m.nr + i) % 3]}"><div class="rahmen">
+      <div class="icon">${m.icon}</div><div class="gesp">${esc(t)}</div></div>${fuss('Modul ' + m.nr + ' · ' + m.titel)}</div>`);
+}
+
+function render() {
+  const gewaehlt = SETS.filter(s => s.an);
+  const alle = gewaehlt.flatMap(s => karten(s.id));
+  const seiten = [];
+  for (let i = 0; i < alle.length; i += 2) seiten.push(`<div class="seite">${alle[i]}${alle[i + 1] || ''}</div>`);
+  document.getElementById('vorschau').innerHTML = seiten.join('') || '<p>Nichts ausgewählt.</p>';
+  document.getElementById('zahl').textContent = alle.length + ' Karten · ' + seiten.length + ' Seiten A4';
+}
+const aus = document.getElementById('auswahl');
+aus.innerHTML = SETS.map((s, i) => `<label><input type="checkbox" data-i="${i}" ${s.an ? 'checked' : ''}>${esc(s.name)}</label>`).join('');
+aus.onchange = e => { const i = e.target.dataset.i; if (i != null) { SETS[i].an = e.target.checked; render(); } };
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+/* Lern-Detektive · Design der 5.3 (Klassenblau, Minzgrün, Orange) */
+:root{
+  --blue-50:#eff5fa;--blue-100:#ddeaf4;--blue-200:#bdd4e7;--blue-300:#91b6d4;--blue-500:#356d9c;
+  --blue-600:#245688;--blue-700:#1f4770;--blue-800:#1c3d5e;--blue-900:#19334e;
+  --mint-50:#effcfa;--mint-100:#d6f8f3;--mint-200:#adefe7;--mint-400:#48dccb;--mint-600:#1b958a;--mint-700:#19766f;
+  --orange-50:#fff8f2;--orange-100:#feeedd;--orange-200:#fbd8b9;--orange-400:#f0a66f;--orange-600:#cf6320;--orange-700:#a94a1a;
+  --red-500:#d0453a;--ink:#1c2a36;--muted:#5b6b78;--line:#dde5ec;--paper:#f6f9fb;--white:#fff;
+  --font:Inter,Aptos,"Segoe UI",Arial,sans-serif;
+  --r-s:.6rem;--r-m:1rem;--r-l:1.5rem;--r-xl:2rem;
+  --ocean:linear-gradient(135deg,#1c3d5e 0%,#245688 52%,#356d9c 100%);
+  --calm:linear-gradient(135deg,#eff5fa 0%,#d6f8f3 100%);
+  --energy:linear-gradient(135deg,#feeedd 0%,#f0a66f 100%);
+  --class:linear-gradient(120deg,#1f4770 0%,#245688 38%,#48dccb 70%,#f0a66f 100%);
+  --shadow:0 6px 22px rgba(28,61,94,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);color:var(--ink);background:var(--paper);line-height:1.45;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--orange-600);outline-offset:3px}
+a{color:var(--blue-600)}
+.knopf{display:inline-flex;align-items:center;gap:.5em;border:2px solid var(--blue-600);background:var(--white);color:var(--blue-700);
+  border-radius:999px;padding:.55em 1.1em;font-weight:700;min-height:44px;text-decoration:none}
+.knopf:hover{background:var(--blue-50)}
+.knopf.voll{background:var(--blue-600);color:#fff}
+.knopf.voll:hover{background:var(--blue-700)}
+.knopf.orange{border-color:var(--orange-600);background:var(--orange-400);color:var(--ink)}
+.knopf.orange:hover{background:var(--orange-200)}
+.knopf.mint{border-color:var(--mint-700);background:var(--mint-100);color:var(--mint-700)}
+.knopf.klein{padding:.3em .8em;min-height:36px;font-size:.9rem}
+.knopf[disabled]{opacity:.45;cursor:default}
+.chip{display:inline-flex;align-items:center;gap:.35em;border-radius:999px;padding:.25em .75em;font-weight:700;font-size:.85rem;
+  background:var(--blue-50);color:var(--blue-700);border:1px solid var(--blue-200)}
+.karte{background:var(--white);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--shadow)}
+.kicker{font-size:.8rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--orange-700)}
+.leer{color:var(--muted);font-style:italic}
+[hidden]{display:none!important}

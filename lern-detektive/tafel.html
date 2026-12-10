@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lern-Detektive · Tafel</title>
+<link rel="stylesheet" href="stil.css">
+<style>
+body{overflow:hidden;background:var(--paper)}
+#app{height:100vh;display:flex;flex-direction:column}
+.leiste{display:flex;align-items:center;gap:.8rem;padding:.6rem 1.2rem;background:var(--ocean);color:#fff;min-height:64px}
+.leiste .titel{font-weight:800;font-size:1.25rem;display:flex;align-items:center;gap:.5rem}
+.leiste .titel small{font-weight:600;opacity:.8;font-size:.95rem}
+.leiste .rechts{margin-left:auto;display:flex;gap:.5rem;align-items:center}
+.leiste .knopf{border-color:rgba(255,255,255,.6);background:transparent;color:#fff;min-height:40px;padding:.35em .9em}
+.leiste .knopf:hover{background:rgba(255,255,255,.14)}
+.buehne{flex:1;overflow:auto;padding:2.2rem 3rem;display:flex;flex-direction:column}
+.fuss{display:flex;align-items:center;gap:1rem;padding:.7rem 1.2rem;background:#fff;border-top:1px solid var(--line)}
+.punkte{display:flex;gap:.4rem;flex-wrap:wrap;flex:1;justify-content:center}
+.punkte button{width:14px;height:14px;border-radius:50%;border:2px solid var(--blue-300);background:#fff;padding:0}
+.punkte button.an{background:var(--blue-600);border-color:var(--blue-600)}
+.pfeil{font-size:1.6rem;min-width:64px;justify-content:center}
+
+/* Start */
+.hero{background:var(--class);color:#fff;border-radius:var(--r-xl);padding:2.2rem 2.6rem;display:flex;align-items:center;gap:2rem;box-shadow:var(--shadow)}
+.hero h1{font-size:3.2rem;margin:0;line-height:1}
+.hero p{margin:.5rem 0 0;font-size:1.25rem;opacity:.95}
+.hero .gross{font-size:5rem}
+.zeile{display:flex;gap:1rem;flex-wrap:wrap;margin:1.4rem 0}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.mkarte{text-align:left;padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.4rem;position:relative;border:2px solid transparent}
+.mkarte:hover{border-color:var(--blue-300)}
+.mkarte .kopf{display:flex;align-items:center;gap:.6rem}
+.mkarte .ic{font-size:2rem}
+.mkarte h3{margin:0;color:var(--blue-700);font-size:1.15rem}
+.mkarte .frage{color:var(--ink);font-size:1.02rem}
+.mkarte .meta{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:auto;padding-top:.3rem;padding-right:2.6rem}
+.mkarte .stimmen{position:absolute;top:.8rem;right:.9rem;background:var(--orange-400);color:var(--ink);font-weight:800;border-radius:999px;min-width:2.2rem;text-align:center;padding:.15rem .5rem}
+.mkarte.erledigt{opacity:.6}
+.mkarte .hak{position:absolute;bottom:.7rem;right:.8rem;border:2px solid var(--mint-700);background:#fff;border-radius:.5rem;width:34px;height:34px;color:var(--mint-700);font-weight:900}
+.mkarte.erledigt .hak{background:var(--mint-400)}
+.raster.markt{grid-template-columns:repeat(3,1fr)}
+.markt .mkarte{min-height:0;padding:.9rem 1.1rem}
+.markt .minus{position:absolute;right:.8rem;bottom:.7rem;min-height:30px;padding:.1em .6em}
+.markt .frage{padding-right:3.4rem}
+h2.abschnitt{color:var(--blue-700);margin:1.6rem 0 .8rem;font-size:1.35rem}
+
+/* Folien */
+.folie{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:1300px;width:100%;margin:0 auto}
+.folie h1{font-size:clamp(2rem,4vw,3.4rem);color:var(--blue-700);margin:0 0 1rem;line-height:1.1}
+.folie .text{font-size:clamp(1.3rem,2.2vw,2rem);max-width:1100px}
+.folie .icon{font-size:clamp(3.5rem,7vw,6rem);line-height:1;margin-bottom:.6rem}
+.aufdecken{margin-top:1.6rem}
+.antwort{margin-top:1.4rem;background:var(--calm);border-left:8px solid var(--mint-600);border-radius:var(--r-m);padding:1.2rem 1.6rem;font-size:clamp(1.3rem,2.2vw,2rem)}
+.titelfolie{align-items:center;text-align:center}
+.titelfolie .icon{font-size:8rem}
+.titelfolie h1{font-size:5rem}
+.linie{display:flex;align-items:center;gap:1.5rem;margin-top:2rem}
+.linie .pol{flex:0 0 28%;background:var(--white);border:3px solid var(--blue-600);border-radius:var(--r-l);padding:1.6rem;font-size:2rem;font-weight:800;text-align:center;color:var(--blue-700)}
+.linie .pol.r{border-color:var(--orange-600);color:var(--orange-700)}
+.linie .strich{flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--blue-600),var(--mint-400),var(--orange-400))}
+.lupen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.lupe{padding:1.1rem 1.2rem;display:flex;gap:.9rem;align-items:flex-start}
+.lupe .ic{font-size:2.6rem;line-height:1}
+.lupe b{display:block;font-size:1.3rem;color:var(--blue-700)}
+.lupe span{font-size:1.05rem;color:var(--muted)}
+.laptopfolie{background:var(--energy);border-radius:var(--r-xl);padding:2.4rem 3rem;display:flex;gap:2.4rem;align-items:center}
+.laptopfolie .icon{font-size:7rem;margin:0}
+.laptopfolie h1{color:var(--ink)}
+.laptopfolie .pfad{margin-top:1rem;font-weight:700;font-size:1.2rem;color:var(--orange-700)}
+
+/* Timer */
+.uhr{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;margin-top:1.2rem}
+.uhr .ziffern{font-size:clamp(4rem,10vw,8rem);font-weight:800;font-variant-numeric:tabular-nums;color:var(--blue-700);line-height:1;min-width:4.2ch}
+.uhr.aus .ziffern{color:var(--orange-600)}
+.uhr .balken{flex-basis:100%;height:14px;background:var(--blue-100);border-radius:7px;overflow:hidden}
+.uhr .balken i{display:block;height:100%;background:var(--mint-400);width:100%;transition:width .3s linear}
+.uhr.klein .ziffern{font-size:2.6rem}
+.zeitwahl{display:flex;gap:.4rem;align-items:center}
+
+/* Geräusche */
+.geraeusche{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.8rem;margin-top:1.2rem}
+.geraeusche button{border:3px solid var(--line);background:#fff;border-radius:var(--r-l);padding:1rem;font-size:1.25rem;font-weight:800;color:var(--blue-700);display:flex;flex-direction:column;align-items:center;gap:.3rem}
+.geraeusche button .e{font-size:2.6rem}
+.geraeusche button.an{border-color:var(--orange-600);background:var(--orange-100)}
+.lautst{display:flex;align-items:center;gap:.8rem;margin-top:1rem;font-weight:700}
+.lautst input{width:260px}
+
+/* Sammeln */
+.sammeln{display:grid;gap:1rem;margin-top:.6rem;flex:1;min-height:0}
+.spalte{background:#fff;border:1px solid var(--line);border-radius:var(--r-l);padding:1rem;display:flex;flex-direction:column;gap:.6rem;min-height:260px}
+.spalte h3{margin:0;font-size:1.35rem;color:var(--blue-700)}
+.spalte.ziel{outline:4px dashed var(--orange-400);outline-offset:-4px;cursor:pointer}
+.notizen{display:flex;flex-wrap:wrap;gap:.6rem;align-content:flex-start;flex:1}
+.notiz{background:var(--mint-100);border:1px solid var(--mint-400);border-radius:.8rem;padding:.55rem .7rem;font-size:1.25rem;font-weight:600;display:flex;align-items:center;gap:.4rem}
+.spalte:nth-child(2) .notiz{background:var(--orange-100);border-color:var(--orange-400)}
+.spalte:nth-child(3) .notiz{background:var(--blue-50);border-color:var(--blue-300)}
+.notiz button{border:0;background:transparent;font-size:1rem;opacity:.55;padding:0 .15rem}
+.notiz button:hover{opacity:1}
+.eingabe{display:flex;gap:.4rem}
+.eingabe input{flex:1;min-width:0;font:inherit;font-size:1.1rem;padding:.5rem .7rem;border:2px solid var(--line);border-radius:.7rem}
+.vorschlaege{display:flex;flex-wrap:wrap;gap:.45rem;margin:.4rem 0 .2rem}
+.vorschlaege button{border:2px dashed var(--blue-300);background:#fff;border-radius:999px;padding:.35rem .85rem;font-weight:700;color:var(--blue-700);font-size:1rem}
+.vorschlaege button.gewaehlt{background:var(--orange-400);border:2px solid var(--orange-600);color:var(--ink)}
+.vorschlaege button.benutzt{opacity:.4}
+.hinweis{color:var(--muted);font-size:.95rem}
+
+/* Ampel */
+.ampel{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1rem}
+.ampel div{border-radius:var(--r-l);padding:1.6rem;text-align:center;font-size:1.5rem;font-weight:800}
+.ampel .e{font-size:5rem;display:block}
+.ampel .g{background:#e3f6e8;border:4px solid #2f8a4c;color:#1e6136}
+.ampel .y{background:#fff4d6;border:4px solid #d39b00;color:#7a5900}
+.ampel .r{background:#fde4e1;border:4px solid var(--red-500);color:#8f2a22}
+.ampel small{display:block;font-weight:600;font-size:1.1rem;margin-top:.4rem}
+
+/* Lesen */
+.lesetext{background:#fff;border:1px solid var(--line);border-radius:var(--r-l);padding:1.6rem 2rem;line-height:1.6;max-width:1150px}
+.groesse{display:flex;gap:.5rem;align-items:center;margin-top:.8rem;color:var(--muted)}
+
+/* Zähler */
+.zaehler{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1rem}
+.zfeld{padding:1.2rem;text-align:center;border:3px solid var(--line)}
+.zfeld.aktiv{border-color:var(--orange-600)}
+.zfeld h3{margin:0 0 .4rem;font-size:1.4rem;color:var(--blue-700)}
+.zfeld .zahl{font-size:6rem;font-weight:800;color:var(--blue-700);line-height:1}
+.zfeld .plus{width:100%;font-size:2.2rem;padding:.6rem;margin-top:.6rem;border-radius:var(--r-m);border:0;background:var(--mint-400);font-weight:900}
+
+/* Merken */
+.woerter{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:1rem}
+.woerter div{background:#fff;border:2px solid var(--blue-200);border-radius:var(--r-m);padding:1.2rem .5rem;text-align:center;font-size:2rem;font-weight:800;color:var(--blue-700)}
+.abgedeckt{background:var(--calm);border-radius:var(--r-xl);padding:3rem;text-align:center;font-size:2rem;font-weight:800;color:var(--blue-700);margin-top:1rem}
+
+/* Bewegung */
+.uebung{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:800;color:var(--orange-700);margin:1rem 0;min-height:1.3em}
+
+/* Lernort-Karte */
+.orte{display:grid;grid-template-columns:300px 1fr;gap:1.2rem;flex:1;min-height:0;margin-top:.4rem}
+.ortliste{padding:1rem;display:flex;flex-direction:column;gap:.5rem;overflow:auto}
+.ortliste button.ort{text-align:left;border:2px solid var(--line);background:#fff;border-radius:.8rem;padding:.6rem .8rem;font-weight:700;font-size:1.1rem;display:flex;justify-content:space-between;align-items:center}
+.ortliste button.ort.an{border-color:var(--blue-600);background:var(--blue-50)}
+.ampelpunkt{width:18px;height:18px;border-radius:50%;background:var(--line);flex:0 0 18px}
+.ampelpunkt.ja{background:#2f8a4c}.ampelpunkt.nein{background:var(--red-500)}
+.bewertung{padding:1.2rem 1.4rem;overflow:auto}
+.bewertung h2{margin:0 0 .8rem;color:var(--blue-700);font-size:1.8rem}
+.lzeile{display:grid;grid-template-columns:240px 1fr;align-items:center;gap:1rem;padding:.2rem 0;border-bottom:1px solid var(--line)}
+.lzeile .name{font-size:1.2rem;font-weight:700}
+.smileys{display:flex;gap:.5rem}
+.smileys button{font-size:1.8rem;border:3px solid transparent;background:var(--paper);border-radius:.8rem;width:60px;height:48px;line-height:1}
+.smileys button.an{border-color:var(--orange-600);background:var(--orange-100)}
+.gern{display:flex;gap:.8rem;align-items:center;margin-top:1rem;font-size:1.3rem;font-weight:800;flex-wrap:wrap}
+.gern button.an.ja{background:#2f8a4c;color:#fff;border-color:#2f8a4c}
+.gern button.an.nein{background:var(--red-500);color:#fff;border-color:var(--red-500)}
+.uebersicht{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r-l);overflow:hidden;font-size:1.2rem}
+.uebersicht th,.uebersicht td{padding:.55rem .6rem;border-bottom:1px solid var(--line);text-align:center}
+.uebersicht th:first-child,.uebersicht td:first-child{text-align:left;font-weight:700}
+.uebersicht thead th{background:var(--blue-50);color:var(--blue-700);font-size:1rem}
+
+/* Info-Ebene */
+.info{position:fixed;inset:64px 0 0 auto;width:min(520px,95vw);background:#fff;box-shadow:-8px 0 30px rgba(0,0,0,.15);padding:1.4rem 1.6rem;overflow:auto;z-index:5}
+.info h3{color:var(--blue-700);margin:.8rem 0 .4rem}
+.info ol{padding-left:1.3rem}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="leiste">
+    <div class="titel" id="titel">🔍 Lern-Detektive</div>
+    <div class="rechts">
+      <button class="knopf" id="infoKnopf" hidden title="Hintergrund und Gesprächskarten">ⓘ Info</button>
+      <a class="knopf" id="druckKnopf" href="karten.html" target="_blank">🖨️ Karten</a>
+      <button class="knopf" id="vollKnopf" title="Vollbild (F)">⛶</button>
+      <button class="knopf" id="startKnopf" title="Zur Übersicht (Esc)">🏠</button>
+    </div>
+  </div>
+  <div class="buehne" id="buehne"></div>
+  <div class="fuss" id="fuss" hidden>
+    <button class="knopf pfeil" id="zurueck" aria-label="Zurück">◀</button>
+    <div class="punkte" id="punkte"></div>
+    <button class="knopf voll pfeil" id="weiter" aria-label="Weiter">▶</button>
+  </div>
+</div>
+<aside class="info" id="info" hidden></aside>
+
+<script src="inhalt.js"></script>
+<script>
+(function(){
+'use strict';
+const LD = window.LD;
+const SPEICHER = 'lern-detektive-tafel-v1';
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- Zustand ---------- */
+let zustand = { stimmen: {}, erledigt: {}, sammeln: {}, zaehler: {}, orte: [] };
+try { Object.assign(zustand, JSON.parse(localStorage.getItem(SPEICHER) || '{}')); } catch (e) {}
+const sichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(zustand)); } catch (e) {} };
+
+/* ---------- Aufräumen beim Folienwechsel ---------- */
+let aufraeumer = [];
+const aufraeumen = () => { aufraeumer.forEach(f => { try { f(); } catch (e) {} }); aufraeumer = []; Klang.stopp(); };
+
+/* ---------- Klang (WebAudio + Sprachausgabe) ---------- */
+const Klang = (() => {
+  let ctx = null, haupt = null, quellen = [], timerIds = [], sprichtAktiv = false, lautstaerke = 0.5, dateiUrl = null, dateiAudio = null;
+  const start = () => {
+    if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); haupt = ctx.createGain(); haupt.connect(ctx.destination); }
+    if (ctx.state === 'suspended') ctx.resume();
+    haupt.gain.value = lautstaerke;
+  };
+  const rauschBuffer = (braun) => {
+    const len = ctx.sampleRate * 4, b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0);
+    let last = 0;
+    for (let i = 0; i < len; i++) {
+      const w = Math.random() * 2 - 1;
+      if (braun) { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; } else d[i] = w;
+    }
+    return b;
+  };
+  function stopp() {
+    quellen.forEach(q => { try { q.stop(); } catch (e) {} try { q.disconnect(); } catch (e) {} });
+    quellen = [];
+    timerIds.forEach(clearInterval); timerIds = [];
+    if (sprichtAktiv) { sprichtAktiv = false; try { speechSynthesis.cancel(); } catch (e) {} }
+    if (dateiAudio) { dateiAudio.pause(); }
+  }
+  function rauschen() {
+    stopp(); start();
+    const q = ctx.createBufferSource(); q.buffer = rauschBuffer(true); q.loop = true;
+    const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1400;
+    q.connect(f); f.connect(haupt); q.start(); quellen.push(q);
+  }
+  function gemurmel() {
+    stopp(); start();
+    const buf = rauschBuffer(false);
+    for (let v = 0; v < 4; v++) {
+      const q = ctx.createBufferSource(); q.buffer = buf; q.loop = true;
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 6; bp.frequency.value = 500;
+      const bp2 = ctx.createBiquadFilter(); bp2.type = 'bandpass'; bp2.Q.value = 5; bp2.frequency.value = 1500;
+      const g = ctx.createGain(); g.gain.value = 0;
+      q.connect(bp); q.connect(bp2); bp.connect(g); bp2.connect(g); g.connect(haupt);
+      q.start(ctx.currentTime + Math.random()); quellen.push(q);
+      const id = setInterval(() => {
+        const t = ctx.currentTime, pause = Math.random() < 0.12;
+        g.gain.cancelScheduledValues(t);
+        g.gain.setTargetAtTime(pause ? 0 : 0.9 + Math.random() * 0.8, t, 0.03);
+        g.gain.setTargetAtTime(0.05, t + 0.09 + Math.random() * 0.08, 0.04);
+        bp.frequency.setTargetAtTime(300 + Math.random() * 700, t, 0.05);
+        bp2.frequency.setTargetAtTime(1000 + Math.random() * 1400, t, 0.05);
+      }, 170 + v * 23);
+      timerIds.push(id);
+    }
+  }
+  function sprechen() {
+    stopp();
+    if (!('speechSynthesis' in window)) { gemurmel(); return false; }
+    const stimmen = speechSynthesis.getVoices().filter(s => /^de/i.test(s.lang));
+    if (!stimmen.length && speechSynthesis.getVoices().length) { gemurmel(); return false; }
+    sprichtAktiv = true;
+    const los = () => {
+      if (!sprichtAktiv) return;
+      const u = new SpeechSynthesisUtterance(LD.laermText);
+      u.lang = 'de-DE'; if (stimmen[0]) u.voice = stimmen[0];
+      u.volume = Math.min(1, lautstaerke * 1.6); u.rate = 1.05;
+      u.onend = () => { if (sprichtAktiv) setTimeout(los, 300); };
+      speechSynthesis.speak(u);
+    };
+    los();
+    return true;
+  }
+  function datei(file) {
+    stopp();
+    if (dateiUrl) URL.revokeObjectURL(dateiUrl);
+    if (file) { dateiUrl = URL.createObjectURL(file); dateiAudio = new Audio(dateiUrl); dateiAudio.loop = true; }
+    if (dateiAudio) { dateiAudio.volume = lautstaerke; dateiAudio.play(); }
+  }
+  function gong() {
+    try {
+      start();
+      [523, 659, 784].forEach((f, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + i * 0.18;
+        o.frequency.value = f; o.type = 'sine';
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.5, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + 1.4);
+        o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 1.5);
+      });
+    } catch (e) {}
+  }
+  function setLautstaerke(v) {
+    lautstaerke = v;
+    if (haupt) haupt.gain.value = v;
+    if (dateiAudio) dateiAudio.volume = v;
+  }
+  return { rauschen, gemurmel, sprechen, datei, stopp, gong, setLautstaerke, get lautstaerke() { return lautstaerke; }, get hatDatei() { return !!dateiAudio; } };
+})();
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+
+/* ---------- Timer-Baustein ---------- */
+function timer(sek, opt = {}) {
+  const box = document.createElement('div');
+  box.className = 'uhr' + (opt.klein ? ' klein' : '');
+  let rest = sek, gesamt = sek, id = null;
+  box.innerHTML = `<div class="ziffern"></div>
+    <div class="zeitwahl">
+      <button class="knopf voll" data-a="start">▶ Start</button>
+      <button class="knopf" data-a="reset">↺</button>
+      ${opt.klein ? '' : '<button class="knopf klein" data-a="minus">− 1 Min.</button><button class="knopf klein" data-a="plus">+ 1 Min.</button>'}
+    </div>
+    <div class="balken"><i></i></div>`;
+  const z = $('.ziffern', box), bal = $('.balken i', box), sb = $('[data-a=start]', box);
+  const zeigen = () => {
+    const m = Math.floor(rest / 60), s = rest % 60;
+    z.textContent = m + ':' + String(s).padStart(2, '0');
+    bal.style.width = (gesamt ? rest / gesamt * 100 : 0) + '%';
+    box.classList.toggle('aus', rest === 0);
+  };
+  const halt = () => { clearInterval(id); id = null; sb.textContent = '▶ Start'; };
+  const lauf = () => {
+    if (id) { halt(); opt.onPause && opt.onPause(); return; }
+    if (rest === 0) rest = gesamt;
+    sb.textContent = '⏸ Pause';
+    opt.onStart && opt.onStart();
+    id = setInterval(() => {
+      rest = Math.max(0, rest - 1); zeigen(); opt.onTick && opt.onTick(gesamt - rest);
+      if (rest === 0) { halt(); Klang.gong(); opt.onEnde && opt.onEnde(); }
+    }, 1000);
+  };
+  box.addEventListener('click', e => {
+    const a = e.target.closest('[data-a]'); if (!a) return;
+    const was = a.dataset.a;
+    if (was === 'start') lauf();
+    if (was === 'reset') { halt(); rest = gesamt; zeigen(); opt.onReset && opt.onReset(); }
+    if (was === 'plus') { gesamt += 60; rest += 60; zeigen(); }
+    if (was === 'minus' && gesamt > 60) { gesamt -= 60; rest = Math.max(0, rest - 60); zeigen(); }
+  });
+  zeigen();
+  aufraeumer.push(() => clearInterval(id));
+  return box;
+}
+
+/* ---------- Navigation ---------- */
+let deck = null, idx = 0, deckName = '', deckModul = null;
+const buehne = $('#buehne'), fuss = $('#fuss');
+
+function decks(name) {
+  if (name === 'auftakt') return { titel: 'Auftakt', folien: LD.auftakt, modul: null };
+  if (name === 'abschluss') return { titel: 'Abschluss', folien: LD.abschluss, modul: null };
+  const m = LD.module.find(x => 'm' + x.nr === name);
+  if (m) return { titel: m.nr + ' · ' + m.titel, folien: [{ typ: 'modulstart' }].concat(m.folien), modul: m };
+  return null;
+}
+
+function oeffnen(name, i = 0) {
+  const d = decks(name);
+  if (!d) return startseite();
+  deck = d.folien; deckName = name; deckModul = d.modul; idx = Math.max(0, Math.min(i, deck.length - 1));
+  $('#titel').innerHTML = (d.modul ? d.modul.icon + ' ' : '🔍 ') + esc(d.titel) + ' <small>Lern-Detektive</small>';
+  $('#infoKnopf').hidden = !d.modul;
+  $('#druckKnopf').href = d.modul ? 'karten.html?modul=' + d.modul.nr : 'karten.html';
+  fuss.hidden = false;
+  zeigen();
+}
+
+function zeigen() {
+  aufraeumen();
+  $('#info').hidden = true;
+  history.replaceState(null, '', '#' + deckName + '/' + (idx + 1));
+  buehne.innerHTML = '';
+  const f = deck[idx];
+  const el = document.createElement('div');
+  el.className = 'folie';
+  (RENDER[f.typ] || RENDER.impuls)(f, el);
+  buehne.appendChild(el);
+  buehne.scrollTop = 0;
+  $('#punkte').innerHTML = deck.map((_, i) => `<button class="${i === idx ? 'an' : ''}" data-i="${i}" aria-label="Folie ${i + 1}"></button>`).join('');
+  $('#zurueck').disabled = idx === 0;
+  $('#weiter').disabled = idx === deck.length - 1;
+}
+
+function startseite() {
+  aufraeumen();
+  deck = null; deckName = '';
+  history.replaceState(null, '', '#');
+  fuss.hidden = true;
+  $('#infoKnopf').hidden = true; $('#info').hidden = true;
+  $('#druckKnopf').href = 'karten.html';
+  $('#titel').innerHTML = '🔍 Lern-Detektive <small>Tafel</small>';
+  const sortiert = LD.module.slice().sort((a, b) => (zustand.stimmen[b.id] || 0) - (zustand.stimmen[a.id] || 0) || a.nr - b.nr);
+  const gestimmt = Object.values(zustand.stimmen).some(v => v > 0);
+  buehne.innerHTML = `
+    <div class="hero"><div class="gross">🔍</div><div><h1>Lern-Detektive</h1>
+      <p>Wo und wie lernen wir gut? Neun Forschungsfragen – ihr entscheidet, womit wir anfangen.</p></div></div>
+    <div class="zeile">
+      <button class="knopf voll" data-oeffne="auftakt">▶ Auftakt & Angebotsmarkt</button>
+      <button class="knopf" data-oeffne="abschluss">🪪 Abschluss</button>
+      <a class="knopf" href="laptop.html" target="_blank">💻 Laptop-Stationen</a>
+      <a class="knopf" href="karten.html" target="_blank">🖨️ Karten drucken</a>
+    </div>
+    <h2 class="abschnitt">${gestimmt ? 'Module – sortiert nach euren Stimmen' : 'Module'}</h2>
+    <div class="raster">${sortiert.map(m => `
+      <button class="karte mkarte ${zustand.erledigt[m.id] ? 'erledigt' : ''}" data-oeffne="m${m.nr}">
+        ${zustand.stimmen[m.id] ? `<span class="stimmen" title="Stimmen">${zustand.stimmen[m.id]}</span>` : ''}
+        <div class="kopf"><span class="ic">${m.icon}</span><h3>${m.nr} · ${esc(m.titel)}</h3></div>
+        <div class="frage">${esc(m.frage)}</div>
+        <div class="meta"><span class="chip">⏱ ${m.dauer} Min.</span><span class="chip">${esc(m.form)}</span>${m.laptop.length ? '<span class="chip">💻 Laptop</span>' : ''}</div>
+        <span class="hak" data-hak="${m.id}" role="checkbox" aria-checked="${!!zustand.erledigt[m.id]}" title="erledigt">${zustand.erledigt[m.id] ? '✓' : ''}</span>
+      </button>`).join('')}
+    </div>`;
+}
+
+buehne.addEventListener('click', e => {
+  const hak = e.target.closest('[data-hak]');
+  if (hak) { e.stopPropagation(); const id = hak.dataset.hak; zustand.erledigt[id] = !zustand.erledigt[id]; sichern(); startseite(); return; }
+  const o = e.target.closest('[data-oeffne]');
+  if (o) oeffnen(o.dataset.oeffne);
+});
+$('#zurueck').onclick = () => { if (idx > 0) { idx--; zeigen(); } };
+$('#weiter').onclick = () => { if (idx < deck.length - 1) { idx++; zeigen(); } };
+$('#punkte').onclick = e => { const b = e.target.closest('[data-i]'); if (b) { idx = +b.dataset.i; zeigen(); } };
+$('#startKnopf').onclick = startseite;
+$('#vollKnopf').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+$('#infoKnopf').onclick = () => {
+  const inf = $('#info'), m = deckModul;
+  if (!inf.hidden) { inf.hidden = true; return; }
+  inf.innerHTML = `<div class="kicker">Für die Lehrkraft</div><h2 style="margin:.2rem 0;color:var(--blue-700)">${m.icon} ${esc(m.titel)}</h2>
+    <h3>Hintergrund</h3><p>${esc(m.hintergrund)}</p>
+    <h3>Gesprächskarten (Stuhlkreis)</h3><ol>${m.impulse.map(i => '<li>' + esc(i) + '</li>').join('')}</ol>
+    <h3>Lernplatz-Pass</h3><p>${esc(m.pass.frage)}</p>
+    <p><a class="knopf voll" href="karten.html?modul=${m.nr}" target="_blank">🖨️ Karten zu Modul ${m.nr} drucken</a></p>`;
+  inf.hidden = false;
+};
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input,textarea')) return;
+  if (e.key === 'Escape') { if (!$('#info').hidden) $('#info').hidden = true; else startseite(); }
+  if (!deck) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') $('#weiter').click();
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') $('#zurueck').click();
+  if (e.key === 'f' || e.key === 'F') $('#vollKnopf').click();
+});
+
+/* ---------- Folien-Typen ---------- */
+const RENDER = {
+  titel(f, el) {
+    el.classList.add('titelfolie');
+    el.innerHTML = `<div class="icon">${f.icon || '🔍'}</div><h1>${esc(f.titel)}</h1><div class="text">${esc(f.text || '')}</div>`;
+  },
+
+  modulstart(f, el) {
+    const m = deckModul;
+    el.innerHTML = `<div class="kicker">Modul ${m.nr} · ${m.lupen.map(id => LD.lupen.find(l => l.id === id)).map(l => l.icon + ' ' + l.name).join(' · ')}</div>
+      <div class="icon" style="margin-top:.6rem">${m.icon}</div>
+      <h1>${esc(m.frage)}</h1>
+      <div class="text">${esc(m.rueck)}</div>`;
+  },
+
+  impuls(f, el) {
+    el.innerHTML = `${f.icon ? `<div class="icon">${f.icon}</div>` : ''}<h1>${esc(f.titel)}</h1><div class="text">${esc(f.text || '')}</div>`;
+    if (f.sekunden) el.appendChild(timer(f.sekunden, { klein: true }));
+    if (f.aufdecken) {
+      const b = document.createElement('button');
+      b.className = 'knopf orange aufdecken'; b.textContent = '👁 Aufdecken';
+      b.onclick = () => { b.replaceWith(Object.assign(document.createElement('div'), { className: 'antwort', textContent: f.aufdecken })); };
+      el.appendChild(b);
+    }
+  },
+
+  linie(f, el) {
+    el.innerHTML = `<div class="kicker">Meinungslinie</div><h1>${esc(f.titel)}</h1>
+      <div class="linie"><div class="pol">${esc(f.links)}</div><div class="strich"></div><div class="pol r">${esc(f.rechts)}</div></div>
+      <div class="text" style="margin-top:1.6rem">Stellt euch auf. Fragt einen Nachbarn: Warum stehst du hier?</div>`;
+  },
+
+  lupen(f, el) {
+    el.innerHTML = `<h1>${esc(f.titel)}</h1><div class="lupen">${LD.lupen.map(l =>
+      `<div class="karte lupe"><span class="ic">${l.icon}</span><div><b>${l.name}</b><span>${esc(l.frage)}</span></div></div>`).join('')}</div>`;
+  },
+
+  markt(f, el) {
+    const render = () => {
+      const summe = Object.values(zustand.stimmen).reduce((a, b) => a + b, 0);
+      el.innerHTML = `<h1>${esc(f.titel)}</h1>
+        <div class="text" style="font-size:1.3rem;margin-bottom:1rem">Jedes Kind hat <b>3 Stimmen</b>. Kommt nach vorne und tippt auf die Fragen, die ihr erforschen wollt. · Stimmen bisher: <b>${summe}</b></div>
+        <div class="raster markt">${LD.module.map(m => `
+          <div class="karte mkarte" style="cursor:pointer" data-stimme="${m.id}">
+            ${zustand.stimmen[m.id] ? `<span class="stimmen">${zustand.stimmen[m.id]}</span>` : ''}
+            <div class="kopf"><span class="ic">${m.icon}</span><h3>${esc(m.titel)}</h3></div>
+            <div class="frage" style="font-size:1.15rem">${esc(m.frage)}</div>
+            <button class="knopf klein minus" data-minus="${m.id}" aria-label="Stimme abziehen">− 1</button>
+          </div>`).join('')}</div>
+        <div class="zeile"><button class="knopf klein" id="markt-reset">Alle Stimmen löschen</button></div>`;
+      $('#markt-reset', el).onclick = e => {
+        const b = e.currentTarget;
+        if (b.dataset.sicher) { zustand.stimmen = {}; sichern(); render(); }
+        else { b.dataset.sicher = '1'; b.textContent = 'Wirklich löschen? Nochmal tippen'; b.classList.add('orange'); }
+      };
+    };
+    el.addEventListener('click', e => {
+      const mi = e.target.closest('[data-minus]');
+      if (mi) { const id = mi.dataset.minus; zustand.stimmen[id] = Math.max(0, (zustand.stimmen[id] || 0) - 1); sichern(); render(); return; }
+      const k = e.target.closest('[data-stimme]');
+      if (k) { const id = k.dataset.stimme; zustand.stimmen[id] = (zustand.stimmen[id] || 0) + 1; sichern(); render(); }
+    });
+    render();
+  },
+
+  laptop(f, el) {
+    el.innerHTML = `<div class="laptopfolie"><div class="icon">💻</div><div>
+      <div class="kicker">Station am Laptop</div><h1>${esc(f.titel)}</h1><div class="text">${esc(f.text)}</div>
+      <div class="pfad">Laptop-Seite öffnen → „${esc(f.titel)}“</div></div></div>`;
+  },
+
+  laerm(f, el) {
+    el.innerHTML = `<h1>${esc(f.titel)}</h1><div class="text">${esc(f.text)}</div>
+      <div class="geraeusche">
+        <button data-k="stille"><span class="e">🤫</span>Stille</button>
+        <button data-k="rauschen"><span class="e">🌧️</span>Rauschen</button>
+        <button data-k="sprechen"><span class="e">🗣️</span>Jemand redet</button>
+        <button data-k="gemurmel"><span class="e">👥</span>Gemurmel</button>
+        <button data-k="datei"><span class="e">📂</span>Eigene Aufnahme</button>
+      </div>
+      <input type="file" accept="audio/*" hidden id="laermDatei">
+      <div class="lautst">🔈 <input type="range" min="0" max="1" step="0.05" value="${Klang.lautstaerke}" id="laermVol"> 🔊</div>
+      <div class="hinweis" id="laermHinweis">Erst das Geräusch wählen, dann die Uhr starten. Die Kinder starten am Laptop gleichzeitig.</div>`;
+    let wahl = 'stille';
+    const knoepfe = el.querySelectorAll('.geraeusche button');
+    const markieren = () => knoepfe.forEach(b => b.classList.toggle('an', b.dataset.k === wahl));
+    const abspielen = () => {
+      if (wahl === 'rauschen') Klang.rauschen();
+      else if (wahl === 'gemurmel') Klang.gemurmel();
+      else if (wahl === 'sprechen') { if (!Klang.sprechen()) $('#laermHinweis', el).textContent = 'Keine deutsche Stimme gefunden – es läuft Gemurmel.'; }
+      else if (wahl === 'datei' && Klang.hatDatei) Klang.datei();
+      else Klang.stopp();
+    };
+    let laeuft = false;
+    el.querySelector('.geraeusche').onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      wahl = b.dataset.k; markieren();
+      if (wahl === 'datei' && !Klang.hatDatei) { $('#laermDatei', el).click(); return; }
+      if (laeuft) abspielen(); else { abspielen(); setTimeout(() => { if (!laeuft) Klang.stopp(); }, 2500); }
+    };
+    $('#laermDatei', el).onchange = e => { const file = e.target.files[0]; if (file) { Klang.datei(file); if (!laeuft) setTimeout(() => { if (!laeuft) Klang.stopp(); }, 2500); } };
+    $('#laermVol', el).oninput = e => Klang.setLautstaerke(+e.target.value);
+    markieren();
+    el.appendChild(timer(f.sekunden || 60, {
+      onStart: () => { laeuft = true; abspielen(); },
+      onPause: () => { laeuft = false; Klang.stopp(); },
+      onEnde: () => { laeuft = false; Klang.stopp(); },
+      onReset: () => { laeuft = false; Klang.stopp(); }
+    }));
+  },
+
+  timer(f, el) {
+    el.innerHTML = `<h1>${esc(f.titel)}</h1>${f.text ? `<div class="text">${esc(f.text)}</div>` : ''}`;
+    el.appendChild(timer(f.sekunden || 300));
+  },
+
+  sammeln(f, el) {
+    const daten = zustand.sammeln[f.id] = zustand.sammeln[f.id] || f.spalten.map(() => []);
+    while (daten.length < f.spalten.length) daten.push([]);
+    let gewaehlt = null;
+    const alle = () => daten.flat();
+    const render = () => {
+      el.innerHTML = `<h1 style="margin-bottom:.4rem">${esc(f.titel)}</h1>
+        ${f.vorschlaege ? `<div class="vorschlaege">${f.vorschlaege.map((v, i) => `<button data-v="${i}" class="${gewaehlt === i ? 'gewaehlt' : ''} ${alle().includes(v) ? 'benutzt' : ''}">${esc(v)}</button>`).join('')}</div>
+        <div class="hinweis">${gewaehlt !== null ? 'Jetzt auf die passende Spalte tippen.' : 'Vorschlag antippen und dann in eine Spalte legen – oder selbst eintippen.'}</div>` : ''}
+        <div class="sammeln" style="grid-template-columns:repeat(${f.spalten.length},1fr)">${f.spalten.map((s, si) => `
+          <div class="spalte ${gewaehlt !== null ? 'ziel' : ''}" data-spalte="${si}">
+            <h3>${esc(s)}</h3>
+            <div class="notizen">${daten[si].map((n, ni) => `<span class="notiz">${esc(n)}
+              ${f.spalten.length > 1 ? `<button data-schieb="${si}:${ni}" title="in die nächste Spalte">⇄</button>` : ''}
+              <button data-weg="${si}:${ni}" title="löschen">✕</button></span>`).join('') || '<span class="leer">noch leer</span>'}</div>
+            <form class="eingabe" data-form="${si}"><input placeholder="eintippen …" aria-label="Neue Notiz in ${esc(s)}"><button class="knopf klein voll">+</button></form>
+          </div>`).join('')}</div>`;
+    };
+    el.addEventListener('click', e => {
+      const v = e.target.closest('[data-v]');
+      if (v) { gewaehlt = gewaehlt === +v.dataset.v ? null : +v.dataset.v; render(); return; }
+      const weg = e.target.closest('[data-weg]');
+      if (weg) { const [s, n] = weg.dataset.weg.split(':').map(Number); daten[s].splice(n, 1); sichern(); render(); return; }
+      const sch = e.target.closest('[data-schieb]');
+      if (sch) { const [s, n] = sch.dataset.schieb.split(':').map(Number); const [x] = daten[s].splice(n, 1); daten[(s + 1) % daten.length].push(x); sichern(); render(); return; }
+      const sp = e.target.closest('[data-spalte]');
+      if (sp && gewaehlt !== null && !e.target.closest('form')) { daten[+sp.dataset.spalte].push(f.vorschlaege[gewaehlt]); gewaehlt = null; sichern(); render(); }
+    });
+    el.addEventListener('submit', e => {
+      e.preventDefault();
+      const fo = e.target.closest('[data-form]'), inp = $('input', fo), t = inp.value.trim();
+      if (!t) return;
+      const si = +fo.dataset.form;
+      daten[si].push(t); sichern(); render();
+      const neu = el.querySelector(`[data-form="${si}"] input`); if (neu) neu.focus();
+    });
+    render();
+  },
+
+  ampel(f, el) {
+    el.innerHTML = `<h1>${esc(f.titel)}</h1><div class="ampel">
+      <div class="g"><span class="e">🟢</span>Flüstern<small>Stillarbeit, jeder für sich</small></div>
+      <div class="y"><span class="e">🟡</span>Leise reden<small>Partnerarbeit, nur mit dem Nachbarn</small></div>
+      <div class="r"><span class="e">🔴</span>Stopp!<small>Zu laut – alle kurz still</small></div></div>`;
+  },
+
+  lesen(f, el) {
+    let groesse = f.klein ? 0.8 : 1.6;
+    el.innerHTML = `<h1>${esc(f.titel)}</h1><div class="lesetext"></div>
+      <div class="groesse">Schriftgröße <button class="knopf klein" data-g="-">A−</button><button class="knopf klein" data-g="+">A+</button></div>`;
+    const t = $('.lesetext', el); t.textContent = f.text;
+    const set = () => t.style.fontSize = groesse + 'rem';
+    el.querySelector('.groesse').onclick = e => { const b = e.target.closest('[data-g]'); if (!b) return; groesse = Math.max(.5, Math.min(3, groesse + (b.dataset.g === '+' ? .2 : -.2))); set(); };
+    set();
+    if (f.sekunden) el.appendChild(timer(f.sekunden, { klein: true }));
+  },
+
+  zaehler(f, el) {
+    const z = zustand.zaehler[f.id] = zustand.zaehler[f.id] || f.phasen.map(() => 0);
+    let aktiv = 0;
+    const render = () => {
+      el.innerHTML = `<h1>${esc(f.titel)}</h1><div class="text" style="font-size:1.3rem">${esc(f.text || '')}</div>
+        <div class="zaehler">${f.phasen.map((p, i) => `<div class="karte zfeld ${i === aktiv ? 'aktiv' : ''}" data-phase="${i}">
+          <h3>${esc(p)}</h3><div class="zahl">${z[i]}</div>
+          <button class="plus" data-plus="${i}">+ 1</button>
+          <div style="margin-top:.5rem"><button class="knopf klein" data-minus="${i}">− 1</button> <button class="knopf klein" data-null="${i}">auf 0</button></div></div>`).join('')}</div>`;
+      el.appendChild(uhr);
+    };
+    const uhr = timer(f.sekunden || 300, { klein: true });
+    el.addEventListener('click', e => {
+      const p = e.target.closest('[data-plus]'), m = e.target.closest('[data-minus]'), n = e.target.closest('[data-null]'), ph = e.target.closest('[data-phase]');
+      if (p) { z[+p.dataset.plus]++; aktiv = +p.dataset.plus; }
+      else if (m) z[+m.dataset.minus] = Math.max(0, z[+m.dataset.minus] - 1);
+      else if (n) z[+n.dataset.null] = 0;
+      else if (ph && !e.target.closest('.uhr')) aktiv = +ph.dataset.phase;
+      else return;
+      sichern(); render();
+    });
+    render();
+  },
+
+  merken(f, el) {
+    const liste = LD.merklisten[f.liste];
+    const zeigeListe = () => {
+      el.innerHTML = `<h1>${esc(f.titel)} · Liste ${f.liste}</h1><div class="text" style="font-size:1.3rem">${esc(f.text)}</div>
+        <div class="woerter">${liste.map(w => `<div>${esc(w)}</div>`).join('')}</div>`;
+      el.appendChild(timer(f.sekunden, { klein: true, onEnde: abdecken }));
+    };
+    const abdecken = () => {
+      aufraeumen();
+      el.innerHTML = `<h1>${esc(f.titel)} · Liste ${f.liste}</h1>
+        <div class="abgedeckt">🙈 Abgedeckt!<br><span style="font-size:1.3rem;font-weight:600">Jetzt am Laptop eintippen: Merk-Probe, Liste ${f.liste}</span></div>
+        <div class="zeile"><button class="knopf" id="wiederZeigen">Liste wieder zeigen</button></div>`;
+      $('#wiederZeigen', el).onclick = zeigeListe;
+    };
+    el.innerHTML = `<h1>${esc(f.titel)} · Liste ${f.liste}</h1><div class="text">${esc(f.text)}</div>
+      <div class="abgedeckt">Bereit? Die Wörter erscheinen für ${f.sekunden} Sekunden.<br><br><button class="knopf voll" id="merkLos">▶ Wörter zeigen</button></div>`;
+    $('#merkLos', el).onclick = () => { zeigeListe(); el.querySelector('[data-a=start]').click(); };
+  },
+
+  bewegung(f, el) {
+    el.innerHTML = `<div class="icon">🤸</div><h1>${esc(f.titel)}</h1><div class="uebung" id="uebung">Alle aufstehen!</div>`;
+    const u = $('#uebung', el);
+    el.appendChild(timer(f.sekunden, {
+      onStart: () => { if (u.dataset.i === undefined) { u.dataset.i = 0; u.textContent = f.uebungen[0]; } },
+      onTick: t => { const i = Math.floor(t / 15) % f.uebungen.length; u.textContent = f.uebungen[i]; },
+      onEnde: () => { u.textContent = 'Geschafft! Hinsetzen und tief durchatmen.'; },
+      onReset: () => { delete u.dataset.i; u.textContent = 'Alle aufstehen!'; }
+    }));
+  },
+
+  karte(f, el) {
+    const orte = zustand.orte;
+    let wahl = orte.length ? 0 : -1, ansicht = 'bewerten';
+    const smiley = ['😊', '😐', '☹️'];
+    const render = () => {
+      el.innerHTML = `<div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap"><h1 style="margin:0">${esc(f.titel)}</h1>
+        <button class="knopf ${ansicht === 'bewerten' ? 'voll' : ''}" data-ansicht="bewerten">Ort bewerten</button>
+        <button class="knopf ${ansicht === 'uebersicht' ? 'voll' : ''}" data-ansicht="uebersicht">Übersicht</button></div>`;
+      if (ansicht === 'uebersicht') {
+        el.insertAdjacentHTML('beforeend', orte.length ? `<div style="overflow:auto;margin-top:1rem"><table class="uebersicht"><thead><tr><th>Ort</th>${LD.lupen.map(l => `<th title="${l.name}">${l.icon}<br>${l.name}</th>`).join('')}<th>Gern lernen?</th></tr></thead>
+          <tbody>${orte.map(o => `<tr><td>${esc(o.name)}${o.notiz ? `<div class="hinweis" style="font-weight:400">${esc(o.notiz)}</div>` : ''}</td>${LD.lupen.map(l => `<td>${o.bewertung[l.id] != null ? smiley[o.bewertung[l.id]] : '·'}</td>`).join('')}
+          <td>${o.gern === true ? '🟢 ja' : o.gern === false ? '🔴 nein' : '·'}</td></tr>`).join('')}</tbody></table></div>`
+          : '<p class="leer" style="font-size:1.3rem">Noch keine Orte. Wechselt zu „Ort bewerten“ und legt Orte an.</p>');
+        return;
+      }
+      const o = orte[wahl];
+      el.insertAdjacentHTML('beforeend', `<div class="orte">
+        <div class="karte ortliste">
+          ${orte.map((x, i) => `<button class="ort ${i === wahl ? 'an' : ''}" data-ort="${i}"><span>${esc(x.name)}</span><span class="ampelpunkt ${x.gern === true ? 'ja' : x.gern === false ? 'nein' : ''}"></span></button>`).join('') || '<span class="leer">Noch keine Orte</span>'}
+          <form class="eingabe" id="ortNeu" style="margin-top:.4rem"><input placeholder="neuer Ort …" aria-label="Neuer Ort"><button class="knopf klein voll">+</button></form>
+        </div>
+        <div class="karte bewertung">${o ? `
+          <h2>${esc(o.name)}</h2>
+          ${LD.lupen.map(l => `<div class="lzeile"><span class="name">${l.icon} ${l.name}</span>
+            <span class="smileys">${smiley.map((s, si) => `<button class="${o.bewertung[l.id] === si ? 'an' : ''}" data-bew="${l.id}:${si}" aria-label="${l.name}: ${s}">${s}</button>`).join('')}</span></div>`).join('')}
+          <div class="gern">Würdet ihr hier gern lernen?
+            <button class="knopf ja ${o.gern === true ? 'an' : ''}" data-gern="ja">👍 Ja</button>
+            <button class="knopf nein ${o.gern === false ? 'an' : ''}" data-gern="nein">👎 Nein</button></div>
+          <form class="eingabe" id="ortNotiz" style="margin-top:1rem"><input value="${esc(o.notiz || '')}" placeholder="weil …" aria-label="Begründung"><button class="knopf klein">speichern</button></form>
+          <div style="margin-top:1rem"><button class="knopf klein" id="ortWeg">Ort löschen</button></div>`
+          : '<p class="leer" style="font-size:1.3rem">Links einen Ort anlegen, z. B. „Bibliothek“ oder „Flur 2. Stock“.</p>'}</div></div>`);
+    };
+    el.addEventListener('click', e => {
+      const a = e.target.closest('[data-ansicht]'); if (a) { ansicht = a.dataset.ansicht; render(); return; }
+      const ort = e.target.closest('[data-ort]'); if (ort) { wahl = +ort.dataset.ort; render(); return; }
+      const bew = e.target.closest('[data-bew]');
+      if (bew) { const [l, s] = bew.dataset.bew.split(':'); const o = orte[wahl]; o.bewertung[l] = o.bewertung[l] === +s ? null : +s; sichern(); render(); return; }
+      const g = e.target.closest('[data-gern]');
+      if (g) { const o = orte[wahl], v = g.dataset.gern === 'ja'; o.gern = o.gern === v ? null : v; sichern(); render(); return; }
+      if (e.target.id === 'ortWeg') {
+        const b = e.target;
+        if (b.dataset.sicher) { orte.splice(wahl, 1); wahl = Math.min(wahl, orte.length - 1); sichern(); render(); }
+        else { b.dataset.sicher = 1; b.textContent = 'Wirklich löschen?'; b.classList.add('orange'); }
+      }
+    });
+    el.addEventListener('submit', e => {
+      e.preventDefault();
+      const inp = $('input', e.target), t = inp.value.trim();
+      if (e.target.id === 'ortNeu' && t) { orte.push({ name: t, bewertung: {}, gern: null, notiz: '' }); wahl = orte.length - 1; }
+      if (e.target.id === 'ortNotiz' && orte[wahl]) orte[wahl].notiz = t;
+      sichern(); render();
+    });
+    render();
+  }
+};
+
+/* ---------- Start ---------- */
+const vomHash = () => { const h = location.hash.slice(1); if (h) { const [n, i] = h.split('/'); oeffnen(n, (+i || 1) - 1); } else startseite(); };
+window.addEventListener('hashchange', vomHash);
+vomHash();
+})();
+</script>
+</body>
+</html>
