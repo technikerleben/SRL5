@@ -51,6 +51,11 @@ h2.abschnitt{color:var(--blue-700);margin:1.6rem 0 .8rem;font-size:1.35rem}
 .folie .text{font-size:clamp(1.3rem,2.2vw,2rem);max-width:1100px}
 .folie .icon{font-size:clamp(3.5rem,7vw,6rem);line-height:1;margin-bottom:.6rem}
 .aufdecken{margin-top:1.6rem}
+.aufzaehlung{font-size:clamp(1.3rem,2.2vw,2rem);margin:.6rem 0 0;padding-left:1.6em;max-width:1100px}
+.aufzaehlung li{margin:.35em 0;padding-left:.2em}
+ol.aufzaehlung li::marker{font-weight:800;color:var(--orange-600)}
+ul.aufzaehlung li::marker{color:var(--blue-600)}
+.antwort .aufzaehlung{font-size:inherit;margin:0}
 .antwort{margin-top:1.4rem;background:var(--calm);border-left:8px solid var(--mint-600);border-radius:var(--r-m);padding:1.2rem 1.6rem;font-size:clamp(1.3rem,2.2vw,2rem)}
 .titelfolie{align-items:center;text-align:center}
 .titelfolie .icon{font-size:8rem}
@@ -205,6 +210,7 @@ h2.abschnitt{color:var(--blue-700);margin:1.6rem 0 .8rem;font-size:1.35rem}
 const LD = window.LD;
 const SPEICHER = 'lern-detektive-tafel-v1';
 const $ = (s, el = document) => el.querySelector(s);
+const liste = (items, nummeriert) => items && items.length ? `<${nummeriert ? 'ol' : 'ul'} class="aufzaehlung">${items.map(i => `<li>${esc(i)}</li>`).join('')}</${nummeriert ? 'ol' : 'ul'}>` : '';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- Zustand ---------- */
@@ -512,12 +518,16 @@ const RENDER = {
   },
 
   impuls(f, el) {
-    el.innerHTML = `${f.icon ? `<div class="icon">${f.icon}</div>` : ''}<h1>${esc(f.titel)}</h1><div class="text">${esc(f.text || '')}</div>`;
+    el.innerHTML = `${f.icon ? `<div class="icon">${f.icon}</div>` : ''}<h1>${esc(f.titel)}</h1>${f.text ? `<div class="text">${esc(f.text)}</div>` : ''}${liste(f.liste, f.nummeriert)}`;
     if (f.sekunden) el.appendChild(timer(f.sekunden, { klein: true }));
     if (f.aufdecken) {
       const b = document.createElement('button');
       b.className = 'knopf orange aufdecken'; b.textContent = '👁 Aufdecken';
-      b.onclick = () => { b.replaceWith(Object.assign(document.createElement('div'), { className: 'antwort', textContent: f.aufdecken })); };
+      b.onclick = () => {
+        const a = document.createElement('div'); a.className = 'antwort';
+        if (Array.isArray(f.aufdecken)) a.innerHTML = liste(f.aufdecken, f.aufdeckenNummeriert); else a.textContent = f.aufdecken;
+        b.replaceWith(a);
+      };
       el.appendChild(b);
     }
   },
@@ -563,12 +573,12 @@ const RENDER = {
 
   laptop(f, el) {
     el.innerHTML = `<div class="laptopfolie"><div class="icon">💻</div><div>
-      <div class="kicker">Station am Laptop</div><h1>${esc(f.titel)}</h1><div class="text">${esc(f.text)}</div>
+      <div class="kicker">Station am Laptop</div><h1>${esc(f.titel)}</h1><div class="text">${esc(f.text)}</div>${liste(f.liste, f.nummeriert)}
       <div class="pfad">Laptop-Seite öffnen → „${esc(f.titel)}“</div></div></div>`;
   },
 
   laerm(f, el) {
-    el.innerHTML = `<h1>${esc(f.titel)}</h1><div class="text">${esc(f.text)}</div>
+    el.innerHTML = `<h1>${esc(f.titel)}</h1><div class="text">${esc(f.text)}</div>${liste(f.liste, f.nummeriert)}
       <div class="geraeusche">
         <button data-k="stille"><span class="e">🤫</span>Stille</button>
         <button data-k="rauschen"><span class="e">🌧️</span>Rauschen</button>
@@ -578,7 +588,7 @@ const RENDER = {
       </div>
       <input type="file" accept="audio/*" hidden id="laermDatei">
       <div class="lautst">🔈 <input type="range" min="0" max="1" step="0.05" value="${Klang.lautstaerke}" id="laermVol"> 🔊</div>
-      <div class="hinweis" id="laermHinweis">Erst das Geräusch wählen, dann die Uhr starten. Die Kinder starten am Laptop gleichzeitig.</div>`;
+      <div class="hinweis" id="laermHinweis">Die Kinder starten die Buchstabenjagd am Laptop gleichzeitig mit der Uhr.</div>`;
     let wahl = 'stille';
     const knoepfe = el.querySelectorAll('.geraeusche button');
     const markieren = () => knoepfe.forEach(b => b.classList.toggle('an', b.dataset.k === wahl));
@@ -608,7 +618,7 @@ const RENDER = {
   },
 
   timer(f, el) {
-    el.innerHTML = `<h1>${esc(f.titel)}</h1>${f.text ? `<div class="text">${esc(f.text)}</div>` : ''}`;
+    el.innerHTML = `<h1>${esc(f.titel)}</h1>${f.text ? `<div class="text">${esc(f.text)}</div>` : ''}${liste(f.liste, f.nummeriert)}`;
     el.appendChild(timer(f.sekunden || 300));
   },
 
