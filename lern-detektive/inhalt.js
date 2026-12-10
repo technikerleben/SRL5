@@ -366,6 +366,26 @@ window.LD = {
       text: 'Ihr wisst jetzt mehr darüber, wie ihr gut lernt. Das ist eine echte Lernstrategie – probiert sie aus!' }
   ],
 
+  /* Ergebnisse für die Kinder, die nicht in der AG sind (Orchester).
+     Am Ende jedes Moduls: Forscher-Bericht + Vorstellung planen. */
+  publikum: 'die Orchester-Kinder',
+  formen: [
+    { id: 'vorfuehren', icon: '🧪', name: 'Experiment vorführen', text: 'Die anderen machen unser Experiment selbst mit – zum Beispiel die Buchstabenjagd.' },
+    { id: 'plakat', icon: '🖼️', name: 'Plakat oder Galerie', text: 'Wir gestalten ein Plakat und erklären es an einer Station.' },
+    { id: 'interview', icon: '🎤', name: 'Forscher-Interview', text: 'Ein Kind ist Reporter und fragt, die Forscher antworten.' },
+    { id: 'aufnahme', icon: '🎬', name: 'Video oder Hörbeitrag', text: 'Wir nehmen einen kurzen Bericht auf und spielen ihn vor.' },
+    { id: 'quiz', icon: '❓', name: 'Quiz für die anderen', text: 'Erst raten lassen, dann auflösen: Was meint ihr, was stört mehr?' },
+    { id: 'theater', icon: '🎭', name: 'Szene spielen', text: 'Wir spielen vor, wie es mit und ohne Trick aussieht.' },
+    { id: 'tafel', icon: '🖥️', name: 'An der Tafel erklären', text: 'Wir zeigen unsere Ergebnisse an der Tafel und erklären sie.' },
+    { id: 'eigene', icon: '💡', name: 'Eigene Idee', text: 'Ihr habt eine ganz andere Idee? Super!' }
+  ],
+  planfragen: [
+    { id: 'wer', frage: 'Wer macht was?' },
+    { id: 'material', frage: 'Was brauchen wir?' },
+    { id: 'dauer', frage: 'Wie lange dauert es? (höchstens 5 Minuten)' },
+    { id: 'mitmachen', frage: 'Was dürfen die anderen selbst ausprobieren?' }
+  ],
+
   /* Wörterlisten für die Merk-Probe (Modul 7) */
   merklisten: {
     A: ['Apfel', 'Brücke', 'Gitarre', 'Wolke', 'Schere', 'Pferd', 'Kerze', 'Rucksack', 'Tomate', 'Leiter'],

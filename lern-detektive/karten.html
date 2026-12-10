@@ -60,7 +60,8 @@ const nurModul = +new URLSearchParams(location.search).get('modul') || 0;
 const SETS = [
   { id: 'lupen', name: '🔍 Lupen-Karte (Modul 5, eine pro Gruppe)', an: nurModul === 5 || !nurModul },
   { id: 'leiter', name: '🪜 Lese-Leiter (Modul 3, eine pro Gruppe)', an: nurModul === 3 },
-  { id: 'angebot', name: '🗳️ Angebotskarten (optional, Markt läuft an der Tafel)', an: false }
+  { id: 'angebot', name: '🗳️ Angebotskarten (optional, Markt läuft an der Tafel)', an: false },
+  { id: 'berichte', name: '📣 Forscher-Berichte aus der Tafel (zum Aufhängen oder Mitgeben)', an: false }
 ].concat(LD.module.map(m => ({ id: 'm' + m.nr, name: `${m.icon} Gesprächskarten Modul ${m.nr}: ${m.titel}`, an: nurModul ? m.nr === nurModul : true })));
 
 const fuss = t => `<div class="fuss"><span>Lern-Detektive</span><span>${esc(t)}</span></div>`;
@@ -78,6 +79,18 @@ function karten(id) {
       <div class="kick">Licht-Forscher</div><div class="gross" style="margin-bottom:2mm">🪜 Lese-Leiter</div>
       <div class="leiter">${saetze.map((s, i) => `<div><span class="nr">${i + 1}</span><span style="font-size:${groessen[i]}pt">${s}</span></div>`).join('')}</div>
       <div style="font-size:10pt;margin-top:2mm">Bis zu welcher Zeile könnt ihr an diesem Platz lesen?</div></div>${fuss('Modul 3')}</div>`];
+  }
+  if (id === 'berichte') {
+    let berichte = {};
+    try { berichte = (JSON.parse(localStorage.getItem('lern-detektive-tafel-v1') || '{}').berichte) || {}; } catch (e) {}
+    const fertig = LD.module.filter(m => berichte[m.id] && (berichte[m.id].erkenntnis || berichte[m.id].tipp));
+    if (!fertig.length) return [`<div class="a5"><div class="rahmen"><div class="gross">Noch keine Forscher-Berichte</div><div class="rueck">Die Berichte entstehen an der Tafel am Ende jedes Moduls. Diese Seite muss auf demselben Rechner geöffnet werden wie die Tafel.</div></div></div>`];
+    return fertig.map(m => { const b = berichte[m.id]; return `<div class="a5 mint"><div class="rahmen" style="justify-content:flex-start">
+      <div class="kick">Lern-Detektive berichten · Modul ${m.nr}</div>
+      <div class="gross" style="font-size:19pt">${m.icon} ${esc(m.frage)}</div>
+      ${b.erkenntnis ? `<div style="font-size:10pt;font-weight:800;color:#245688;margin-top:3mm">🔍 DAS HABEN WIR HERAUSGEFUNDEN</div><div style="font-size:15pt;margin-top:1mm">${esc(b.erkenntnis)}</div>` : ''}
+      ${b.tipp ? `<div style="font-size:10pt;font-weight:800;color:#19766f;margin-top:5mm">💡 UNSER TIPP FÜR EUCH</div><div style="font-size:15pt;margin-top:1mm">${esc(b.tipp)}</div>` : ''}
+      </div>${fuss(m.titel)}</div>`; });
   }
   if (id === 'angebot') return LD.module.map(m => `<div class="a5"><div class="rahmen">
       <div class="icon">${m.icon}</div><div class="gesp">${esc(m.frage)}</div>

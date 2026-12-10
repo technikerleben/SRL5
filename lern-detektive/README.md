@@ -29,6 +29,16 @@ Planung und Literatur: Claude-Doc „Lern-Detektive – Wahlmodule zu Lernstrate
 | 8 | Lerntrick-Test | Lerntrick-Test mit Nachtest |
 | 9 | Zusammen oder allein? | Kopfrechen-Sprint |
 
+## Ergebnisse für die Orchester-Kinder
+
+Nur ein Teil der Klasse ist in der AG, die übrigen Kinder haben parallel Orchesterprobe. Deshalb endet jedes Modul an der Tafel mit zwei Folien:
+
+1. **Forscher-Bericht** – die gesammelten Daten des Moduls erscheinen automatisch; die Kinder formulieren „Das haben wir herausgefunden“ und „Unser Tipp für euch“.
+2. **Vorstellung planen** – die Kinder wählen selbst die Form (Experiment vorführen, Plakat, Interview, Video/Hörbeitrag, Quiz, Szene, Tafel, eigene Idee) und klären: Wer macht was? Material? Dauer? Was dürfen die anderen ausprobieren?
+
+Auf der Startseite führt **📣 Ergebnisse vorstellen** durch die Vorstellung: Galerie aller Berichte, je Modul eine Präsentationsfolie, Rückmeldung der Orchester-Kinder und eine Reflexion der Vorstellenden.
+In `karten.html` lassen sich die Berichte als A5-Karten drucken (auf demselben Rechner wie die Tafel öffnen).
+
 ## Bedienung Tafel
 
 - Pfeiltasten oder ◀ ▶ blättern, `F` Vollbild, `Esc` zur Übersicht

@@ -156,6 +156,22 @@ h2.abschnitt{color:var(--blue-700);margin:1.6rem 0 .8rem;font-size:1.35rem}
 .uebersicht th:first-child,.uebersicht td:first-child{text-align:left;font-weight:700}
 .uebersicht thead th{background:var(--blue-50);color:var(--blue-700);font-size:1rem}
 
+/* Bericht & Vorstellen */
+.bericht{display:grid;grid-template-columns:1fr 1.3fr;gap:1.2rem}
+.bericht textarea,.plan textarea,.planfeld{width:100%;font:inherit;font-size:1.25rem;border:2px solid var(--line);border-radius:.8rem;padding:.6rem .8rem;resize:vertical}
+.daten{font-size:1.05rem;padding:.4rem 0;border-bottom:1px solid var(--line)}
+.daten b{color:var(--blue-700)}
+.daten .sp{font-weight:700;color:var(--muted)}
+.formen{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.form{text-align:left;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.2rem;border:3px solid transparent}
+.form .ic{font-size:2rem}
+.form b{color:var(--blue-700);font-size:1.1rem}
+.form span:last-child{color:var(--muted);font-size:.95rem}
+.form.an{border-color:var(--orange-600);background:var(--orange-50)}
+.plan{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:1rem}
+.plan .spalte{min-height:0}
+.plan h3{font-size:1.05rem}
+
 /* Info-Ebene */
 .info{position:fixed;inset:64px 0 0 auto;width:min(520px,95vw);background:#fff;box-shadow:-8px 0 30px rgba(0,0,0,.15);padding:1.4rem 1.6rem;overflow:auto;z-index:5}
 .info h3{color:var(--blue-700);margin:.8rem 0 .4rem}
@@ -192,8 +208,9 @@ const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- Zustand ---------- */
-let zustand = { stimmen: {}, erledigt: {}, sammeln: {}, zaehler: {}, orte: [] };
+let zustand = { stimmen: {}, erledigt: {}, sammeln: {}, zaehler: {}, orte: [], berichte: {} };
 try { Object.assign(zustand, JSON.parse(localStorage.getItem(SPEICHER) || '{}')); } catch (e) {}
+const bericht = id => (zustand.berichte = zustand.berichte || {}, zustand.berichte[id] = zustand.berichte[id] || { erkenntnis: '', tipp: '', form: '', eigeneForm: '', plan: {} });
 const sichern = () => { try { localStorage.setItem(SPEICHER, JSON.stringify(zustand)); } catch (e) {} };
 
 /* ---------- Aufräumen beim Folienwechsel ---------- */
@@ -344,8 +361,21 @@ const buehne = $('#buehne'), fuss = $('#fuss');
 function decks(name) {
   if (name === 'auftakt') return { titel: 'Auftakt', folien: LD.auftakt, modul: null };
   if (name === 'abschluss') return { titel: 'Abschluss', folien: LD.abschluss, modul: null };
+  if (name === 'ergebnisse') {
+    const fertig = LD.module.filter(m => { const b = zustand.berichte && zustand.berichte[m.id]; return b && (b.erkenntnis || b.tipp); });
+    return { titel: 'Ergebnisse vorstellen', modul: null, folien: [
+      { typ: 'titel', icon: '📣', titel: 'Das haben die Lern-Detektive herausgefunden', text: 'Eine Vorstellung für ' + LD.publikum },
+      { typ: 'galerie', titel: 'Unsere Forschungen' }
+    ].concat(fertig.map(m => ({ typ: 'praesentation', modul: m.id })), [
+      { typ: 'sammeln', id: 'orchester-feedback', titel: 'Was sagt ihr dazu?', kicker: 'Rückmeldung von ' + LD.publikum,
+        spalten: ['🤩 Das war spannend', '🧪 Das probiere ich aus', '❓ Unsere Fragen'] },
+      { typ: 'sammeln', id: 'vorstellen-reflexion', titel: 'Wie war unsere Vorstellung?', kicker: 'Reflexion',
+        spalten: ['👍 Das lief gut', '🔧 Das machen wir nächstes Mal anders'],
+        vorschlaege: ['laut und deutlich gesprochen', 'alle konnten mitmachen', 'gut abgesprochen', 'zu lang', 'zu schnell', 'mehr ausprobieren lassen'] }
+    ]) };
+  }
   const m = LD.module.find(x => 'm' + x.nr === name);
-  if (m) return { titel: m.nr + ' · ' + m.titel, folien: [{ typ: 'modulstart' }].concat(m.folien), modul: m };
+  if (m) return { titel: m.nr + ' · ' + m.titel, folien: [{ typ: 'modulstart' }].concat(m.folien, [{ typ: 'bericht' }, { typ: 'vorstellen' }]), modul: m };
   return null;
 }
 
@@ -376,6 +406,13 @@ function zeigen() {
   $('#weiter').disabled = idx === deck.length - 1;
 }
 
+function berichtStatus(m) {
+  const b = zustand.berichte && zustand.berichte[m.id];
+  if (!b || !(b.erkenntnis || b.tipp || b.form)) return '';
+  const f = LD.formen.find(x => x.id === b.form);
+  return `<span class="chip" style="background:var(--orange-100);border-color:var(--orange-400);color:var(--orange-700)">📣 ${f ? f.icon + ' ' + esc(f.name) : 'Bericht'}</span>`;
+}
+
 function startseite() {
   aufraeumen();
   deck = null; deckName = '';
@@ -391,6 +428,7 @@ function startseite() {
       <p>Wo und wie lernen wir gut? Neun Forschungsfragen – ihr entscheidet, womit wir anfangen.</p></div></div>
     <div class="zeile">
       <button class="knopf voll" data-oeffne="auftakt">▶ Auftakt & Angebotsmarkt</button>
+      <button class="knopf orange" data-oeffne="ergebnisse">📣 Ergebnisse vorstellen</button>
       <button class="knopf" data-oeffne="abschluss">🪪 Abschluss</button>
       <a class="knopf" href="laptop.html" target="_blank">💻 Laptop-Stationen</a>
       <a class="knopf" href="karten.html" target="_blank">🖨️ Karten drucken</a>
@@ -401,7 +439,7 @@ function startseite() {
         ${zustand.stimmen[m.id] ? `<span class="stimmen" title="Stimmen">${zustand.stimmen[m.id]}</span>` : ''}
         <div class="kopf"><span class="ic">${m.icon}</span><h3>${m.nr} · ${esc(m.titel)}</h3></div>
         <div class="frage">${esc(m.frage)}</div>
-        <div class="meta"><span class="chip">⏱ ${m.dauer} Min.</span><span class="chip">${esc(m.form)}</span>${m.laptop.length ? '<span class="chip">💻 Laptop</span>' : ''}</div>
+        <div class="meta"><span class="chip">⏱ ${m.dauer} Min.</span><span class="chip">${esc(m.form)}</span>${m.laptop.length ? '<span class="chip">💻 Laptop</span>' : ''}${berichtStatus(m)}</div>
         <span class="hak" data-hak="${m.id}" role="checkbox" aria-checked="${!!zustand.erledigt[m.id]}" title="erledigt">${zustand.erledigt[m.id] ? '✓' : ''}</span>
       </button>`).join('')}
     </div>`;
@@ -436,6 +474,27 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft' || e.key === 'PageUp') $('#zurueck').click();
   if (e.key === 'f' || e.key === 'F') $('#vollKnopf').click();
 });
+
+/* ---------- Daten eines Moduls zusammenfassen ---------- */
+function datenVon(m) {
+  const teile = [];
+  m.folien.forEach(f => {
+    if (f.typ === 'sammeln') {
+      const d = zustand.sammeln[f.id];
+      if (!d || !d.flat().length) return;
+      teile.push(`<div class="daten"><b>${esc(f.titel)}</b>${f.spalten.map((sp, i) => d[i] && d[i].length ? `<div><span class="sp">${esc(sp)}:</span> ${d[i].map(esc).join(' · ')}</div>` : '').join('')}</div>`);
+    }
+    if (f.typ === 'zaehler') {
+      const z = zustand.zaehler[f.id];
+      if (z && z.some(Boolean)) teile.push(`<div class="daten"><b>${esc(f.titel)}</b><div>${f.phasen.map((p, i) => esc(p) + ': ' + z[i]).join(' · ')}</div></div>`);
+    }
+    if (f.typ === 'karte' && zustand.orte.length) {
+      const ja = zustand.orte.filter(o => o.gern === true).map(o => esc(o.name)), nein = zustand.orte.filter(o => o.gern === false).map(o => esc(o.name));
+      teile.push(`<div class="daten"><b>Lernort-Karte</b>${ja.length ? `<div><span class="sp">🟢 gut:</span> ${ja.join(' · ')}</div>` : ''}${nein.length ? `<div><span class="sp">🔴 schwierig:</span> ${nein.join(' · ')}</div>` : ''}</div>`);
+    }
+  });
+  return teile.join('') || '<p class="leer">Noch keine Daten gesammelt.</p>';
+}
 
 /* ---------- Folien-Typen ---------- */
 const RENDER = {
@@ -559,7 +618,7 @@ const RENDER = {
     let gewaehlt = null;
     const alle = () => daten.flat();
     const render = () => {
-      el.innerHTML = `<h1 style="margin-bottom:.4rem">${esc(f.titel)}</h1>
+      el.innerHTML = `${f.kicker ? `<div class="kicker">${esc(f.kicker)}</div>` : ''}<h1 style="margin-bottom:.4rem">${esc(f.titel)}</h1>
         ${f.vorschlaege ? `<div class="vorschlaege">${f.vorschlaege.map((v, i) => `<button data-v="${i}" class="${gewaehlt === i ? 'gewaehlt' : ''} ${alle().includes(v) ? 'benutzt' : ''}">${esc(v)}</button>`).join('')}</div>
         <div class="hinweis">${gewaehlt !== null ? 'Jetzt auf die passende Spalte tippen.' : 'Vorschlag antippen und dann in eine Spalte legen – oder selbst eintippen.'}</div>` : ''}
         <div class="sammeln" style="grid-template-columns:repeat(${f.spalten.length},1fr)">${f.spalten.map((s, si) => `
@@ -662,6 +721,71 @@ const RENDER = {
       onEnde: () => { u.textContent = 'Geschafft! Hinsetzen und tief durchatmen.'; },
       onReset: () => { delete u.dataset.i; u.textContent = 'Alle aufstehen!'; }
     }));
+  },
+
+  bericht(f, el) {
+    const m = deckModul, b = bericht(m.id);
+    el.innerHTML = `<div class="kicker">Für ${esc(LD.publikum)} · Unser Forscher-Bericht</div>
+      <h1>${m.icon} ${esc(m.frage)}</h1>
+      <div class="bericht">
+        <div class="karte spalte"><h3>📊 Unsere Daten</h3>${datenVon(m)}</div>
+        <div class="karte spalte">
+          <label><h3>🔍 Das haben wir herausgefunden:</h3><textarea data-feld="erkenntnis" rows="4" placeholder="In einem oder zwei Sätzen …">${esc(b.erkenntnis)}</textarea></label>
+          <label><h3>💡 Unser Tipp für euch:</h3><textarea data-feld="tipp" rows="3" placeholder="Probiert mal …">${esc(b.tipp)}</textarea></label>
+        </div>
+      </div>`;
+    el.addEventListener('input', e => { const k = e.target.dataset.feld; if (!k) return; b[k] = e.target.value; sichern(); });
+  },
+
+  vorstellen(f, el) {
+    const m = deckModul, b = bericht(m.id);
+    const render = () => {
+      el.innerHTML = `<div class="kicker">Planung · Vorstellung für ${esc(LD.publikum)}</div>
+        <h1>Wie wollt ihr eure Ergebnisse vorstellen?</h1>
+        <div class="text" style="font-size:1.2rem;margin-bottom:.8rem">Ihr entscheidet selbst! Wählt eine Form – oder erfindet eine eigene.</div>
+        <div class="formen">${LD.formen.map(fo => `<button class="karte form ${b.form === fo.id ? 'an' : ''}" data-form-id="${fo.id}">
+          <span class="ic">${fo.icon}</span><b>${esc(fo.name)}</b><span>${esc(fo.text)}</span></button>`).join('')}</div>
+        ${b.form === 'eigene' ? `<input class="planfeld" data-eigene value="${esc(b.eigeneForm)}" placeholder="Unsere Idee …" aria-label="Eigene Idee" style="margin-top:.8rem">` : ''}
+        ${b.form ? `<div class="plan">${LD.planfragen.map(q => `<label class="karte spalte"><h3>${esc(q.frage)}</h3><textarea data-plan="${q.id}" rows="2">${esc(b.plan[q.id] || '')}</textarea></label>`).join('')}</div>` : ''}`;
+    };
+    el.addEventListener('click', e => { const fo = e.target.closest('[data-form-id]'); if (!fo) return; b.form = b.form === fo.dataset.formId ? '' : fo.dataset.formId; sichern(); render(); });
+    el.addEventListener('input', e => {
+      if (e.target.dataset.plan) { b.plan[e.target.dataset.plan] = e.target.value; sichern(); }
+      if (e.target.hasAttribute('data-eigene')) { b.eigeneForm = e.target.value; sichern(); }
+    });
+    render();
+  },
+
+  galerie(f, el) {
+    const zeile = m => {
+      const b = (zustand.berichte || {})[m.id], fo = b && LD.formen.find(x => x.id === b.form);
+      const bereit = b && (b.erkenntnis || b.tipp);
+      return `<button class="karte mkarte ${bereit ? '' : 'erledigt'}" ${bereit ? `data-sprung="${m.id}"` : 'disabled'}>
+        <div class="kopf"><span class="ic">${m.icon}</span><h3>${esc(m.titel)}</h3></div>
+        <div class="frage">${esc(m.frage)}</div>
+        <div class="meta">${fo ? `<span class="chip">${fo.icon} ${esc(b.form === 'eigene' && b.eigeneForm ? b.eigeneForm : fo.name)}</span>` : ''}
+        ${b && b.plan && b.plan.wer ? `<span class="chip">👥 ${esc(b.plan.wer)}</span>` : ''}
+        ${bereit ? '' : '<span class="chip">noch kein Bericht</span>'}</div></button>`;
+    };
+    el.innerHTML = `<div class="kicker">Durchführung</div><h1>${esc(f.titel)}</h1>
+      <div class="raster">${LD.module.map(zeile).join('')}</div>
+      <p class="hinweis" style="margin-top:1rem">Antippen springt zur Vorstellung. Berichte entstehen am Ende jedes Moduls (Folie „Forscher-Bericht“).</p>`;
+    el.addEventListener('click', e => {
+      const b = e.target.closest('[data-sprung]'); if (!b) return;
+      const i = deck.findIndex(x => x.modul === b.dataset.sprung); if (i >= 0) { idx = i; zeigen(); }
+    });
+  },
+
+  praesentation(f, el) {
+    const m = LD.module.find(x => x.id === f.modul), b = bericht(m.id), fo = LD.formen.find(x => x.id === b.form);
+    el.innerHTML = `<div class="kicker">Modul ${m.nr} · ${esc(m.titel)}${fo ? ' · ' + fo.icon + ' ' + esc(b.form === 'eigene' && b.eigeneForm ? b.eigeneForm : fo.name) : ''}${b.plan.wer ? ' · ' + esc(b.plan.wer) : ''}</div>
+      <h1 style="margin-top:.4rem">${m.icon} ${esc(m.frage)}</h1>
+      <div class="text" style="font-size:1.3rem;color:var(--muted)">So haben wir geforscht: ${esc(m.rueck)}</div>
+      ${b.erkenntnis ? `<div class="antwort" style="border-left-color:var(--blue-600);background:var(--blue-50)"><div class="kicker" style="color:var(--blue-700)">🔍 Das haben wir herausgefunden</div>${esc(b.erkenntnis)}</div>` : ''}
+      ${b.tipp ? `<div class="antwort"><div class="kicker" style="color:var(--mint-700)">💡 Unser Tipp für euch</div>${esc(b.tipp)}</div>` : ''}
+      <div class="zeile"><button class="knopf" id="datenZeigen">📊 Unsere Daten zeigen</button></div>
+      <div id="datenBox" hidden class="karte spalte" style="min-height:0">${datenVon(m)}</div>`;
+    $('#datenZeigen', el).onclick = () => { $('#datenBox', el).hidden = !$('#datenBox', el).hidden; };
   },
 
   karte(f, el) {
