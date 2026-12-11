@@ -40,6 +40,11 @@
       "source": "/lern-detektive",
       "destination": "/lern-detektive/",
       "permanent": false
+    },
+    {
+      "source": "/satzbau",
+      "destination": "/satzbau/",
+      "permanent": false
     }
   ]
 }

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Satz-Baustelle · Cümle Atölyesi – HBG</title>
+<style>
+:root{
+  --col-slate-dark:#2C3D4C;--col-slate:#3E5668;--col-slate-mid:#6A8599;--col-slate-pale:#D0DCE6;--col-slate-ghost:#EEF3F7;
+  --col-rust-dark:#9E4E22;--col-rust:#D97A4A;--col-rust-mid:#EBA882;--col-rust-pale:#F5DDD1;--col-rust-ghost:#FBF0EB;
+  --col-sage-dark:#4D8B3F;--col-sage:#7DBB6F;--col-sage-pale:#DDF0D8;--col-sage-ghost:#F0FAF0;
+  --col-warning:#C17B00;--col-warning-pale:#FFF3CC;--col-warning-text:#5C4400;
+  --col-error:#C0392B;--col-error-pale:#FDECEA;--col-error-text:#7A1B14;
+  --col-bg:#F5F4F1;--col-white:#FFFFFF;--col-text:#1E2A35;--col-text-muted:#5A6A78;--col-border:#D4D0C8;
+  --col-disabled-bg:#EBEBEA;--col-disabled-text:#7A7672;--col-focus:#3E5668;--col-shadow:rgba(62,86,104,.10);
+  --text-xs:.694rem;--text-sm:.833rem;--text-base:1rem;--text-md:1.2rem;--text-lg:1.44rem;--text-xl:1.728rem;--text-2xl:2.074rem;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;background:var(--col-bg);color:var(--col-text);
+  font-size:var(--text-base);line-height:1.5;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+  -webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--col-focus);outline-offset:3px;border-radius:4px}
+button{font-family:inherit;cursor:pointer}
+.tr{color:var(--col-text-muted);font-size:.85em;font-weight:400;display:block;line-height:1.3}
+.tr-in{color:var(--col-text-muted);font-weight:400}
+
+/* Header */
+header{background:var(--col-slate);color:#fff;padding:10px 0;flex-shrink:0}
+.hwrap{max-width:1000px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:14px}
+header h1{font-size:var(--text-lg);font-weight:700;line-height:1.15}
+header h1 small{display:block;font-size:var(--text-sm);font-weight:400;color:var(--col-slate-pale)}
+.hbg-wordmark{margin-left:auto;display:inline-flex;align-items:flex-end;gap:5px}
+.hbg-wordmark__main{font-size:var(--text-lg);font-weight:800}
+.hbg-wordmark__sub{font-size:var(--text-sm);color:var(--col-rust-mid);margin-bottom:2px}
+.hbtn{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55);border-radius:10px;min-height:44px;min-width:44px;
+  padding:4px 12px;font-size:var(--text-base);font-weight:600;line-height:1.1}
+.hbtn:hover{background:rgba(255,255,255,.12)}
+.hbtn small{display:block;font-size:var(--text-xs);font-weight:400;color:var(--col-slate-pale)}
+
+main{flex:1;width:100%;max-width:1000px;margin:0 auto;padding:18px 24px 32px}
+.card{background:var(--col-white);border-radius:14px;padding:18px 22px;box-shadow:0 2px 8px var(--col-shadow);margin-bottom:14px}
+
+/* Buttons */
+.btn{border:none;border-radius:12px;min-height:52px;min-width:52px;padding:8px 20px;font-size:var(--text-md);font-weight:700;
+  line-height:1.15;transition:background .2s,transform .1s;display:inline-flex;flex-direction:column;align-items:center;justify-content:center}
+.btn small{font-size:var(--text-sm);font-weight:400;opacity:.9}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--col-rust-dark);color:#fff}.btn-primary:hover{background:#B55E2A}
+.btn-primary:disabled{background:var(--col-disabled-bg);color:var(--col-disabled-text);cursor:not-allowed}
+.btn-success{background:var(--col-sage-dark);color:#fff}.btn-success:hover{background:#3D7032}
+.btn-secondary{background:var(--col-white);color:var(--col-slate);border:2px solid var(--col-slate)}
+.btn-secondary:hover{background:var(--col-slate-ghost)}
+.btn-secondary small{color:var(--col-text-muted)}
+
+/* Start screen */
+.intro{display:flex;gap:18px;align-items:center}
+.intro .big{font-size:3.2rem;line-height:1}
+.intro h2{font-size:var(--text-xl);line-height:1.2}
+.intro p{margin-top:4px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.level{background:var(--col-white);border:2px solid transparent;border-radius:14px;padding:16px 18px;text-align:left;
+  box-shadow:0 2px 8px var(--col-shadow);display:flex;gap:14px;align-items:flex-start;color:var(--col-text);font-size:var(--text-base);
+  border-left:6px solid var(--col-rust);transition:border-color .2s,transform .1s}
+.level:hover{border-color:var(--col-slate-pale);border-left-color:var(--col-rust)}
+.level.done{border-left-color:var(--col-sage)}
+.level .num{flex-shrink:0;width:46px;height:46px;border-radius:50%;background:var(--col-slate);color:#fff;font-weight:800;
+  font-size:var(--text-lg);display:flex;align-items:center;justify-content:center}
+.level.done .num{background:var(--col-sage-dark)}
+.level h3{font-size:var(--text-md);line-height:1.2}
+.level .ex{margin-top:6px;font-size:var(--text-sm);background:var(--col-slate-ghost);border-radius:8px;padding:4px 8px;display:inline-block}
+.level .stars{margin-top:6px;font-size:var(--text-sm);color:var(--col-text-muted)}
+.settings{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.toggle{display:inline-flex;align-items:center;gap:10px;background:var(--col-white);border:2px solid var(--col-border);border-radius:12px;
+  min-height:48px;padding:6px 14px;font-size:var(--text-base);color:var(--col-text);text-align:left}
+.toggle .sw{width:42px;height:24px;border-radius:12px;background:var(--col-disabled-bg);position:relative;flex-shrink:0;transition:background .2s}
+.toggle .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}
+.toggle[aria-pressed="true"]{border-color:var(--col-slate)}
+.toggle[aria-pressed="true"] .sw{background:var(--col-sage-dark)}
+.toggle[aria-pressed="true"] .sw::after{left:21px}
+.note{font-size:var(--text-sm);color:var(--col-text-muted);margin-top:16px}
+
+/* Game */
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.topbar .lvl{font-weight:700;color:var(--col-slate)}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--col-slate-pale)}
+.dot.ok{background:var(--col-sage)}
+.dot.now{background:var(--col-rust);box-shadow:0 0 0 3px var(--col-rust-pale)}
+.rule{background:var(--col-slate-ghost);border-left:4px solid var(--col-slate-mid);border-radius:0 10px 10px 0;padding:8px 14px;margin-bottom:12px;
+  display:flex;gap:10px;align-items:flex-start;font-size:var(--text-base)}
+.rule b{color:var(--col-slate-dark)}
+.task{display:flex;gap:18px;align-items:center}
+.task .pic{font-size:4rem;line-height:1;flex-shrink:0;width:84px;text-align:center}
+.task .what{flex:1}
+.task .what .q{font-size:var(--text-sm);color:var(--col-text-muted);text-transform:uppercase;letter-spacing:.05em}
+.task .what .trs{font-size:var(--text-xl);font-weight:700;color:var(--col-slate-dark);line-height:1.25}
+.task .what .trs.hidden{color:var(--col-disabled-text);font-weight:400;font-size:var(--text-md)}
+.icon-btn{border:2px solid var(--col-slate);background:var(--col-white);color:var(--col-slate);border-radius:12px;min-width:56px;min-height:56px;font-size:1.5rem}
+.icon-btn:hover{background:var(--col-slate-ghost)}
+
+.line{min-height:84px;border:3px dashed var(--col-slate-mid);border-radius:14px;background:var(--col-slate-ghost);
+  padding:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 6px;transition:background .2s,border-color .2s}
+.line.empty::before{content:"Tippe die Wörter in der richtigen Reihenfolge an.  ·  Kelimelere doğru sırayla dokun.";
+  color:var(--col-text-muted);font-size:var(--text-base);padding-left:6px}
+.line.solved{border-style:solid;border-color:var(--col-sage-dark);background:var(--col-sage-ghost)}
+.punct{font-size:2.4rem;font-weight:800;color:var(--col-slate-dark);margin-left:-6px;line-height:1;align-self:flex-end;padding-bottom:6px}
+.pool{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;min-height:84px;padding:10px 0}
+.tile{position:relative;background:var(--col-white);border:2px solid var(--col-slate);border-radius:12px;
+  padding:8px 16px 6px;min-height:60px;min-width:60px;font-size:1.55rem;font-weight:700;color:var(--col-text);
+  box-shadow:0 3px 0 var(--col-slate-pale);display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+  line-height:1.15;transition:transform .12s,background .2s,border-color .2s;user-select:none;-webkit-user-select:none}
+.tile:active{transform:translateY(2px);box-shadow:0 1px 0 var(--col-slate-pale)}
+.tile .gl{font-size:var(--text-sm);font-weight:400;color:var(--col-text-muted);margin-top:2px}
+.tile.verb{background:var(--col-rust-ghost);border-color:var(--col-rust-dark)}
+.tile.verb::after{content:"Verb";position:absolute;top:-10px;right:-8px;background:var(--col-rust-dark);color:#fff;font-size:.62rem;
+  font-weight:700;letter-spacing:.05em;border-radius:999px;padding:1px 7px;text-transform:uppercase}
+.tile.right{background:var(--col-sage-pale);border-color:var(--col-sage-dark)}
+.tile.right::before{content:"✓";position:absolute;top:-10px;left:-8px;background:var(--col-sage-dark);color:#fff;border-radius:50%;
+  width:22px;height:22px;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.tile.wrong{background:var(--col-error-pale);border-color:var(--col-error)}
+.tile.wrong::before{content:"✗";position:absolute;top:-10px;left:-8px;background:var(--col-error);color:#fff;border-radius:50%;
+  width:22px;height:22px;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.tile.locked{cursor:default}
+.tile.pop{animation:pop .25s ease}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+.fb{border-radius:0 10px 10px 0;padding:10px 16px;margin-top:12px;font-size:var(--text-md)}
+.fb .tr{font-size:var(--text-base)}
+.fb-ok{background:var(--col-sage-pale);border-left:5px solid var(--col-sage-dark);color:#2D5C25}
+.fb-no{background:var(--col-error-pale);border-left:5px solid var(--col-error);color:var(--col-error-text)}
+.fb-tip{background:var(--col-slate-pale);border-left:5px solid var(--col-slate-mid);color:var(--col-text)}
+.fb-ok .tr,.fb-no .tr{color:inherit;opacity:.85}
+.solved-sent{font-size:var(--text-2xl);font-weight:800;color:var(--col-slate-dark);line-height:1.2}
+.earned{font-size:1.8rem;letter-spacing:4px}
+
+/* End screen */
+.end{text-align:center;padding:28px 22px}
+.end .big{font-size:4rem}
+.end h2{font-size:var(--text-xl);margin-top:6px}
+.end .earned{font-size:2.4rem;margin:10px 0}
+.end .actions{margin-top:18px}
+.list{text-align:left;margin:16px auto 0;max-width:640px}
+.list li{list-style:none;padding:6px 0;border-bottom:1px solid var(--col-border);display:flex;gap:10px}
+.list li span:first-child{flex:1}
+
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 1.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+
+@media (max-width:700px){
+  main{padding:12px}
+  .task{flex-wrap:wrap;gap:10px}
+  .task .what{flex:1 1 100%;order:3}
+  .task .pic{font-size:3rem;width:60px;margin-right:auto}
+  .task .what .trs{font-size:var(--text-lg)}
+  .tile{font-size:1.25rem;padding:6px 12px}
+  header h1{font-size:var(--text-md)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <button class="hbtn" id="homeBtn" hidden aria-label="Zur Übersicht">← <small>Geri</small></button>
+    <h1>Satz-Baustelle <small>Cümle Atölyesi · Deutsch für den Anfang</small></h1>
+    <div class="hbg-wordmark" aria-hidden="true"><span class="hbg-wordmark__main">HBG</span><span class="hbg-wordmark__sub">5</span></div>
+  </div>
+</header>
+<main id="app"></main>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script>
+/* ------------------------------------------------------------------
+   Daten: jeder Satz = Bausteine in richtiger Reihenfolge.
+   "*" vor einem Baustein = Verb.  Baustein: [deutsch, türkisch]
+------------------------------------------------------------------- */
+const LEVELS = [
+ { title:"Über mich", trTitle:"Kendim hakkında", icon:"🙋‍♀️",
+   rule:"Das <b>Verb</b> steht auf <b>Platz 2</b>.", trRule:"Almancada fiil 2. sıradadır – Türkçede fiil sondadır!",
+   items:[
+   {e:"👋",tr:"Benim adım Elif.",p:".",t:[["Ich","ben"],["*heiße","adım …"],["Elif","Elif"]]},
+   {e:"🎂",tr:"On yaşındayım.",p:".",t:[["Ich","ben"],["*bin","-im"],["zehn Jahre","on yıl"],["alt","yaşında"]]},
+   {e:"🌍",tr:"Türkiye'den geliyorum.",p:".",t:[["Ich","ben"],["*komme","geliyorum"],["aus der Türkei","Türkiye'den"]]},
+   {e:"🏠",tr:"Dortmund'da oturuyorum.",p:".",t:[["Ich","ben"],["*wohne","oturuyorum"],["in Dortmund","Dortmund'da"]]},
+   {e:"🗣️",tr:"Türkçe konuşuyorum.",p:".",t:[["Ich","ben"],["*spreche","konuşuyorum"],["Türkisch","Türkçe"]]},
+   {e:"📚",tr:"Almanca öğreniyorum.",p:".",t:[["Ich","ben"],["*lerne","öğreniyorum"],["Deutsch","Almanca"]]},
+   {e:"👧",tr:"Bu benim arkadaşım.",p:".",t:[["Das","bu"],["*ist","-dir"],["meine Freundin","arkadaşım"]]},
+   {e:"😊",tr:"Sen naziksin.",p:".",t:[["Du","sen"],["*bist","-sin"],["nett","nazik"]]}
+ ]},
+ { title:"In der Schule", trTitle:"Okulda", icon:"🏫",
+   rule:"Wer? – <b>Verb</b> – Was?", trRule:"Kim? – fiil – Ne?  (Ich – habe – einen Stift)",
+   items:[
+   {e:"✏️",tr:"Bir kalemim var.",p:".",t:[["Ich","ben"],["*habe","sahibim"],["einen Stift","bir kalem"]]},
+   {e:"📖",tr:"Bir kitap okuyoruz.",p:".",t:[["Wir","biz"],["*lesen","okuyoruz"],["ein Buch","bir kitap"]]},
+   {e:"👩‍🏫",tr:"Öğretmen bana yardım ediyor.",p:".",t:[["Die Lehrerin","öğretmen"],["*hilft","yardım ediyor"],["mir","bana"]]},
+   {e:"✍️",tr:"Adımı yazıyorum.",p:".",t:[["Ich","ben"],["*schreibe","yazıyorum"],["meinen Namen","adımı"]]},
+   {e:"⚽",tr:"Futbol oynuyoruz.",p:".",t:[["Wir","biz"],["*spielen","oynuyoruz"],["Fußball","futbol"]]},
+   {e:"🙋",tr:"Yardıma ihtiyacım var.",p:".",t:[["Ich","ben"],["*brauche","ihtiyacım var"],["Hilfe","yardım"]]},
+   {e:"🎒",tr:"Sırt çantam mavi.",p:".",t:[["Mein Rucksack","sırt çantam"],["*ist","-dir"],["blau","mavi"]]},
+   {e:"🍎",tr:"Bir elma yiyorum.",p:".",t:[["Ich","ben"],["*esse","yiyorum"],["einen Apfel","bir elma"]]}
+ ]},
+ { title:"Fragen stellen", trTitle:"Soru sormak", icon:"❓",
+   rule:"<b>Wie? Wo? Was?</b> – <b>Verb</b> – du?  ·  Ja/Nein-Frage: <b>Verb</b> ganz vorne.", trRule:"Soru kelimesi – fiil – sen?  ·  Evet/hayır sorusu: fiil en başta.",
+   items:[
+   {e:"🙂",tr:"Adın ne?",p:"?",t:[["Wie","nasıl"],["*heißt","adın …"],["du","sen"]]},
+   {e:"🌍",tr:"Nereden geliyorsun?",p:"?",t:[["Woher","nereden"],["*kommst","geliyorsun"],["du","sen"]]},
+   {e:"🏠",tr:"Nerede oturuyorsun?",p:"?",t:[["Wo","nerede"],["*wohnst","oturuyorsun"],["du","sen"]]},
+   {e:"🎂",tr:"Kaç yaşındasın?",p:"?",t:[["Wie alt","kaç yaşında"],["*bist","-sın"],["du","sen"]]},
+   {e:"🤔",tr:"Bu ne?",p:"?",t:[["Was","ne"],["*ist","-dir"],["das","bu"]]},
+   {e:"✏️",tr:"Kalemin var mı?",p:"?",t:[["*Hast","var mı"],["du","sen"],["einen Stift","bir kalem"]]},
+   {e:"🙏",tr:"Bana yardım edebilir misin?",p:"?",t:[["*Kannst","-ebilir misin"],["du","sen"],["mir","bana"],["*helfen","yardım etmek"]]},
+   {e:"🚻",tr:"Tuvalete gidebilir miyim?",p:"?",t:[["*Darf","izin var mı"],["ich","ben"],["auf die Toilette","tuvalete"]]}
+ ]},
+ { title:"Wann? Zeit vorne", trTitle:"Ne zaman? Zaman başta", icon:"⏰",
+   rule:"<b>Zeit</b> vorne → <b>Verb</b> bleibt auf <b>Platz 2</b> → dann ich / wir.", trRule:"Zaman başta → fiil yine 2. sırada → sonra ich / wir.",
+   items:[
+   {e:"☀️",tr:"Bugün futbol oynuyoruz.",p:".",t:[["Heute","bugün"],["*spielen","oynuyoruz"],["wir","biz"],["Fußball","futbol"]]},
+   {e:"📅",tr:"Yarın Almanca dersim var.",p:".",t:[["Morgen","yarın"],["*habe","var"],["ich","ben"],["Deutsch","Almanca"]]},
+   {e:"🚌",tr:"Pazartesi okula gidiyorum.",p:".",t:[["Am Montag","pazartesi"],["*gehe","gidiyorum"],["ich","ben"],["zur Schule","okula"]]},
+   {e:"⏸️",tr:"Şimdi mola veriyoruz.",p:".",t:[["Jetzt","şimdi"],["*machen","yapıyoruz"],["wir","biz"],["eine Pause","mola"]]},
+   {e:"🥪",tr:"Teneffüste bir ekmek yiyorum.",p:".",t:[["In der Pause","teneffüste"],["*esse","yiyorum"],["ich","ben"],["ein Brot","bir ekmek"]]},
+   {e:"🌳",tr:"Okuldan sonra dışarıda oynuyorum.",p:".",t:[["Nach der Schule","okuldan sonra"],["*spiele","oynuyorum"],["ich","ben"],["draußen","dışarıda"]]},
+   {e:"📚",tr:"Cuma günü Almanca öğreniyoruz.",p:".",t:[["Am Freitag","cuma günü"],["*lernen","öğreniyoruz"],["wir","biz"],["Deutsch","Almanca"]]},
+   {e:"🌙",tr:"Akşam bir kitap okuyorum.",p:".",t:[["Am Abend","akşam"],["*lese","okuyorum"],["ich","ben"],["ein Buch","bir kitap"]]}
+ ]},
+ { title:"Ich kann · Ich möchte", trTitle:"Yapabilirim · İstiyorum", icon:"💪",
+   rule:"<b>kann / möchte</b> auf Platz 2 – das <b>zweite Verb</b> ganz am <b>Ende</b>.", trRule:"kann / möchte 2. sırada – ikinci fiil en sonda.",
+   items:[
+   {e:"🏊",tr:"Yüzebilirim.",p:".",t:[["Ich","ben"],["*kann","-ebilirim"],["*schwimmen","yüzmek"]]},
+   {e:"🎨",tr:"İyi resim yapabilirim.",p:".",t:[["Ich","ben"],["*kann","-ebilirim"],["gut","iyi"],["*malen","resim yapmak"]]},
+   {e:"💧",tr:"Su içmek istiyorum.",p:".",t:[["Ich","ben"],["*möchte","istiyorum"],["Wasser","su"],["*trinken","içmek"]]},
+   {e:"🇩🇪",tr:"Almanca öğrenmek istiyorum.",p:".",t:[["Ich","ben"],["*möchte","istiyorum"],["Deutsch","Almanca"],["*lernen","öğrenmek"]]},
+   {e:"🐱",tr:"Kedileri severim.",p:".",t:[["Ich","ben"],["*mag","severim"],["Katzen","kediler"]]},
+   {e:"🍕",tr:"Pizza yemek istiyoruz.",p:".",t:[["Wir","biz"],["*möchten","istiyoruz"],["Pizza","pizza"],["*essen","yemek"]]},
+   {e:"🔁",tr:"Bunu tekrar edebilir misin?",p:"?",t:[["*Kannst","-ebilir misin"],["du","sen"],["das","bunu"],["*wiederholen","tekrar etmek"]]},
+   {e:"🗣️",tr:"Almanca konuşmak istiyorum.",p:".",t:[["Ich","ben"],["*möchte","istiyorum"],["Deutsch","Almanca"],["*sprechen","konuşmak"]]}
+ ]}
+];
+
+/* ------------------------------------------------------------------ Speicher */
+const KEY = "hbg_satzbau_v1";
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const S = Object.assign({ stars:{}, opt:{ tr:true, gloss:true, verb:true, sound:true } }, load());
+S.opt = Object.assign({ tr:true, gloss:true, verb:true, sound:true }, S.opt);
+
+/* ------------------------------------------------------------------ Vorlesen */
+let deVoice = null;
+function pickVoice(){
+  if(!("speechSynthesis" in window)) return;
+  const v = speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang));
+  deVoice = v.find(v=>/Anna|Petra|Helena|Google/i.test(v.name)) || v[0] || null;
+}
+if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text, rate, force){
+  if((!S.opt.sound && !force) || !("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "de-DE"; if(deVoice) u.voice = deVoice; u.rate = rate || .85;
+  speechSynthesis.speak(u);
+}
+
+/* ------------------------------------------------------------------ Hilfen */
+const $app = document.getElementById("app");
+const $home = document.getElementById("homeBtn");
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const parse = it => it.t.map(([de,tr],i)=>({ id:i, de:de.replace(/^\*/,""), tr, verb:de.startsWith("*") }));
+const sentence = it => parse(it).map(x=>x.de).join(" ") + it.p;
+function starsTxt(n){ return "★".repeat(n) + "☆".repeat(3-n); }
+function levelStars(li){ const a = S.stars[li] || []; return a.reduce((s,x)=>s+(x||0),0); }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+/* ------------------------------------------------------------------ Startseite */
+function home(){
+  $home.hidden = true; if(window.speechSynthesis) speechSynthesis.cancel();
+  const toggles = [
+    ["tr","Türkisch anzeigen","Türkçe çeviriyi göster"],
+    ["gloss","Wortbedeutung unter den Wörtern","Kelimelerin altında anlamı"],
+    ["verb","Verben markieren","Fiilleri işaretle"],
+    ["sound","Vorlesen","Sesli okuma"]
+  ];
+  $app.innerHTML = `
+  <section class="card intro">
+    <div class="big" aria-hidden="true">🧱</div>
+    <div>
+      <h2>Baue deutsche Sätze! <span class="tr">Almanca cümleler kur!</span></h2>
+      <p>Tippe die Wörter in die richtige Reihenfolge. Dann tippe auf <b>Prüfen</b>.
+      <span class="tr">Kelimelere doğru sırayla dokun. Sonra <b>Prüfen</b>'e (kontrol et) dokun.</span></p>
+    </div>
+  </section>
+  <div class="levels">
+    ${LEVELS.map((L,i)=>{
+      const st = levelStars(i), max = L.items.length*3, done = (S.stars[i]||[]).filter(Boolean).length===L.items.length;
+      return `<button class="level ${done?"done":""}" data-l="${i}">
+        <span class="num">${done?"✓":i+1}</span>
+        <span><h3>${L.icon} ${esc(L.title)} <span class="tr">${esc(L.trTitle)}</span></h3>
+        <span class="ex">${esc(sentence(L.items[0]))}</span>
+        <div class="stars">${st ? `★ ${st} / ${max}` : "Noch nicht gespielt · Henüz oynanmadı"}</div></span>
+      </button>`;}).join("")}
+  </div>
+  <section class="card" style="margin-top:14px">
+    <h3 style="font-size:var(--text-md)">Einstellungen <span class="tr-in">· Ayarlar</span></h3>
+    <div class="settings">
+      ${toggles.map(([k,de,tr])=>`<button class="toggle" data-opt="${k}" aria-pressed="${S.opt[k]}"><span class="sw" aria-hidden="true"></span><span>${de}<span class="tr">${tr}</span></span></button>`).join("")}
+    </div>
+    <p class="note">Die türkischen Texte wurden mit KI-Hilfe übersetzt. · Türkçe metinler yapay zekâ yardımıyla çevrildi.</p>
+  </section>`;
+  $app.querySelectorAll(".level").forEach(b=>b.onclick=()=>startLevel(+b.dataset.l));
+  $app.querySelectorAll(".toggle").forEach(b=>b.onclick=()=>{
+    const k=b.dataset.opt; S.opt[k]=!S.opt[k]; b.setAttribute("aria-pressed",S.opt[k]); save();
+  });
+}
+
+/* ------------------------------------------------------------------ Spiel */
+let G = null;
+function startLevel(li){
+  G = { li, idx:0, results:[] };
+  $home.hidden = false;
+  newTask();
+}
+function newTask(){
+  const it = LEVELS[G.li].items[G.idx];
+  const tiles = parse(it);
+  let pool = shuffle(tiles);
+  if(tiles.length>1){ let n=0; while(pool.every((x,i)=>x.id===i) && n++<10) pool = shuffle(tiles); }
+  Object.assign(G, { it, tiles, pool, placed:[], mistakes:0, helps:0, solved:false, trShown:S.opt.tr, fb:null });
+  render();
+}
+function tileHTML(x, where, i){
+  let cls = "tile";
+  if(S.opt.verb && x.verb) cls += " verb";
+  if(x.state) cls += " " + x.state;
+  if(x.fresh) cls += " pop";
+  return `<button class="${cls}" data-w="${where}" data-i="${i}" aria-label="${esc(x.de)}">${esc(x.de)}${S.opt.gloss?`<span class="gl">${esc(x.tr)}</span>`:""}</button>`;
+}
+function render(){
+  const L = LEVELS[G.li], it = G.it, n = L.items.length;
+  const dots = L.items.map((_,i)=>`<span class="dot ${i<G.idx?"ok":i===G.idx?"now":""}"></span>`).join("");
+  let fbHTML = "";
+  if(G.fb) fbHTML = `<div class="fb fb-${G.fb.t}" role="${G.fb.t==="no"?"alert":"status"}">${G.fb.html}</div>`;
+  $app.innerHTML = `
+  <div class="topbar">
+    <span class="lvl">${L.icon} Stufe ${G.li+1}: ${esc(L.title)} <span class="tr-in">· ${esc(L.trTitle)}</span></span>
+    <span class="dots" aria-label="Satz ${G.idx+1} von ${n}">${dots}</span>
+  </div>
+  <div class="rule"><span aria-hidden="true">💡</span><span>${L.rule}<span class="tr">${esc(L.trRule)}</span></span></div>
+  <section class="card">
+    <div class="task">
+      <div class="pic" aria-hidden="true">${it.e}</div>
+      <div class="what">
+        <div class="q">Sag auf Deutsch · Almanca söyle</div>
+        ${G.trShown ? `<div class="trs">${esc(it.tr)}</div>` : `<div class="trs hidden">Türkçe gizli · Türkisch versteckt</div>`}
+      </div>
+      <button class="icon-btn" id="trBtn" aria-label="Türkisch zeigen oder verstecken" title="Türkçe">🇹🇷</button>
+      <button class="icon-btn" id="sayBtn" aria-label="Satz anhören" title="Anhören · Dinle">🔊</button>
+    </div>
+    <div class="line ${G.placed.length?"":"empty"} ${G.solved?"solved":""}" id="line" aria-label="Dein Satz">
+      ${G.placed.map((x,i)=>tileHTML(x,"line",i)).join("")}
+      ${G.placed.length?`<span class="punct">${it.p}</span>`:""}
+    </div>
+    ${G.solved ? "" : `<div class="pool" id="pool" aria-label="Wörter">${G.pool.map((x,i)=>tileHTML(x,"pool",i)).join("")}</div>`}
+    ${fbHTML}
+    <div class="actions">
+      ${G.solved
+        ? `<button class="btn btn-success" id="nextBtn">${G.idx+1<n?"Weiter":"Fertig"} → <small>${G.idx+1<n?"Devam":"Bitti"}</small></button>`
+        : `<button class="btn btn-secondary" id="resetBtn">↺ Neu <small>Yeniden</small></button>
+           <button class="btn btn-secondary" id="helpBtn">🪄 Hilfe <small>Yardım</small></button>
+           <button class="btn btn-primary" id="checkBtn" ${G.pool.length?"disabled":""}>Prüfen ✓ <small>Kontrol et</small></button>`}
+    </div>
+  </section>`;
+  G.placed.forEach(x=>delete x.fresh);
+  bind();
+}
+function bind(){
+  $app.querySelectorAll(".tile").forEach(b=>b.onclick=()=>tap(b.dataset.w, +b.dataset.i));
+  const q = id => document.getElementById(id);
+  q("trBtn").onclick = ()=>{ G.trShown=!G.trShown; render(); };
+  q("sayBtn").onclick = ()=>{ if(!G.solved){ G.helps++; } speak(sentence(G.it), .85, true); };
+  if(G.solved){ q("nextBtn").onclick = next; q("nextBtn").focus(); return; }
+  q("resetBtn").onclick = ()=>{ G.pool = shuffle(G.tiles.map(x=>({...x}))); G.placed=[]; G.fb=null; render(); };
+  q("helpBtn").onclick = help;
+  q("checkBtn").onclick = check;
+}
+function clearMarks(){ G.placed.forEach(x=>{ if(x.state!=="right"||!x.locked) delete x.state; }); }
+function tap(where, i){
+  if(G.solved) return;
+  if(where==="pool"){
+    const x = G.pool.splice(i,1)[0];
+    clearMarks(); delete x.state; x.fresh = true; G.placed.push(x); G.fb = null;
+    speak(x.de, .9);
+  } else {
+    const x = G.placed[i];
+    if(x.locked) { speak(x.de,.9); return; }
+    G.placed.splice(i,1); delete x.state; G.pool.push(x); clearMarks(); G.fb = null;
+  }
+  render();
+}
+function help(){
+  G.helps++;
+  // ersten falschen Platz finden und richtigen Baustein dorthin legen
+  let k = 0; while(k<G.placed.length && G.placed[k].id===k) k++;
+  if(k>=G.tiles.length){ return check(); }
+  // alles ab k zurück in den Pool
+  const back = G.placed.splice(k);
+  back.forEach(x=>{ delete x.state; G.pool.push(x); });
+  const pi = G.pool.findIndex(x=>x.id===k);
+  const x = G.pool.splice(pi,1)[0];
+  x.state="right"; x.locked=true; x.fresh=true; G.placed.push(x);
+  G.placed.forEach(p=>{ if(p.id===G.placed.indexOf(p)){ p.state="right"; p.locked=true; } });
+  G.fb = { t:"tip", html:`Das nächste Wort ist <b>${esc(x.de)}</b>.<span class="tr">Sıradaki kelime: <b>${esc(x.de)}</b> (${esc(x.tr)}).</span>` };
+  speak(x.de,.9);
+  if(G.pool.length===0) return check();
+  render();
+}
+function check(){
+  const ok = G.placed.every((x,i)=>x.id===i) && G.placed.length===G.tiles.length;
+  if(ok){
+    G.solved = true;
+    const st = (G.mistakes===0 && G.helps===0) ? 3 : (G.mistakes+G.helps<=1 ? 2 : 1);
+    G.results[G.idx] = st;
+    const arr = S.stars[G.li] || []; arr[G.idx] = Math.max(arr[G.idx]||0, st); S.stars[G.li] = arr; save();
+    G.placed.forEach(x=>{ x.state="right"; x.locked=true; });
+    const praise = st===3 ? ["Super! Alles richtig.","Harika! Hepsi doğru."] : st===2 ? ["Gut gemacht!","Aferin!"] : ["Geschafft!","Başardın!"];
+    G.fb = { t:"ok", html:`<div class="earned" aria-label="${st} von 3 Sternen">${starsTxt(st)}</div>
+      ${praise[0]}<span class="tr">${praise[1]}</span>
+      <div class="solved-sent" style="margin-top:8px">${esc(sentence(G.it))}</div>
+      <span class="tr">${esc(G.it.tr)}</span>` };
+    render(); speak(sentence(G.it)); if(st===3) confetti(30);
+    return;
+  }
+  G.mistakes++;
+  let wrongVerb = false;
+  G.placed.forEach((x,i)=>{ x.state = x.id===i ? "right" : "wrong"; if(x.state==="wrong" && x.verb) wrongVerb = true; });
+  const tipDe = wrongVerb ? "Schau auf das <b>Verb</b>. Wo steht es?" : "Die grünen Wörter sind richtig. Tippe die roten an und versuch es nochmal.";
+  const tipTr = wrongVerb ? "Fiile bak. Nerede durmalı?" : "Yeşil kelimeler doğru. Kırmızılara dokun ve tekrar dene.";
+  G.fb = { t:"no", html:`Fast! <span class="tr">Neredeyse!</span><div style="font-size:var(--text-base);margin-top:4px">${tipDe}<span class="tr">${tipTr}</span></div>` };
+  render();
+  const line = document.getElementById("line"); line.classList.add("shake");
+}
+function next(){
+  const L = LEVELS[G.li];
+  if(G.idx+1 < L.items.length){ G.idx++; newTask(); window.scrollTo({top:0,behavior:"smooth"}); }
+  else end();
+}
+function end(){
+  const L = LEVELS[G.li], tot = G.results.reduce((a,b)=>a+(b||0),0), max = L.items.length*3, pct = tot/max;
+  const msg = pct>=.9 ? ["Ausgezeichnet!","Mükemmel!","🏆"] : pct>=.7 ? ["Gut gemacht!","Aferin!","🎉"] : ["Weiter üben!","Çalışmaya devam!","💪"];
+  const hasNext = G.li+1 < LEVELS.length;
+  $app.innerHTML = `
+  <section class="card end">
+    <div class="big" aria-hidden="true">${msg[2]}</div>
+    <h2>${msg[0]} <span class="tr">${msg[1]}</span></h2>
+    <div class="earned">★ ${tot} / ${max}</div>
+    <p>Lies die Sätze noch einmal laut. Tippe auf 🔊.<span class="tr">Cümleleri bir kez daha yüksek sesle oku. 🔊'e dokun.</span></p>
+    <ul class="list">${L.items.map((it,i)=>`<li><span><b>${esc(sentence(it))}</b><span class="tr">${esc(it.tr)}</span></span>
+      <span aria-label="${G.results[i]||0} Sterne" style="color:var(--col-rust-dark)">${starsTxt(G.results[i]||0)}</span>
+      <button class="icon-btn" data-say="${i}" aria-label="Anhören">🔊</button></li>`).join("")}</ul>
+    <div class="actions">
+      <button class="btn btn-secondary" id="againBtn">↺ Nochmal <small>Tekrar</small></button>
+      <button class="btn btn-secondary" id="overBtn">Übersicht <small>Genel bakış</small></button>
+      ${hasNext?`<button class="btn btn-primary" id="nextLvl">Stufe ${G.li+2} → <small>Seviye ${G.li+2}</small></button>`:""}
+    </div>
+  </section>`;
+  if(pct>=.7) confetti(60);
+  $app.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>speak(sentence(L.items[+b.dataset.say]), .85, true));
+  document.getElementById("againBtn").onclick = ()=>startLevel(G.li);
+  document.getElementById("overBtn").onclick = home;
+  if(hasNext) document.getElementById("nextLvl").onclick = ()=>startLevel(G.li+1);
+}
+function confetti(n){
+  const box = document.getElementById("confetti"), cols = ["#D97A4A","#7DBB6F","#3E5668","#EBA882","#A8D49D"];
+  for(let i=0;i<n;i++){
+    const c = document.createElement("i");
+    c.style.left = Math.random()*100+"vw"; c.style.background = cols[i%cols.length];
+    c.style.animationDelay = Math.random()*.5+"s"; c.style.animationDuration = 1.2+Math.random()*1+"s";
+    box.appendChild(c); setTimeout(()=>c.remove(), 2800);
+  }
+}
+$home.onclick = home;
+home();
+</script>
+</body>
+</html>
