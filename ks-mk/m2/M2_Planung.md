@@ -72,31 +72,32 @@ Das Passwort-Labor speichert und sendet nichts; die Bewertung läuft nur im Brow
 
 ---
 
-## Stunde 3 · Wer darf was? + M2-Check (LAPTOP KURZ)
+## Stunde 3 · Wer darf was? (LAPTOP NÖTIG) – Input + Lernmodul + IServ-Abgabe
 
 Ziel: *Ich kann prüfen, welche Rechte eine App wirklich braucht.*
+Kein Arbeitsblatt (Seite 5/6 der M2-PDF entfällt bzw. bleibt optional; der M2-Check fällt damit weg).
 
 | Zeit | Phase | Ablauf |
 |---|---|---|
-| 0–5 | Einstieg | Kurzes Beispiel: Eine Taschenlampen-App fragt „Darf ich deinen Standort verwenden?“ – Handzeichen: erlauben oder nicht? |
-| 5–12 | A1 allein | Symbole und Bedeutungen verbinden. |
-| 12–22 | A2 allein | App-Check: ja/nein pro Berechtigung. |
-| 22–30 | A3 zu zweit | Laptop: IServ-Aufgabe, Internet-ABC-Lernmodul. |
-| 30–40 | M2-Check | allein, ohne Hilfe; Profi parallel für Schnelle. |
-| 40–45 | Abschluss | Check gemeinsam auflösen, M2 im Lernpass eintragen. |
+| 0–8 | Input | Präsentation `wer-darf-was/`: Taschenlampen-App fragt nach Standort · sechs Berechtigungen · App-Check laut gedacht · Merksatz · Auftrag |
+| 8–35 | Lernmodul zu zweit | Laptop: Internet-ABC „Mobil im Internet – Tablets und Smartphones“; Pflichtteil „Schutz für mobile Geräte – und für dich“ |
+| 35–40 | Abgabe | Frage im Abgabefeld der IServ-Aufgabe beantworten, beide Vornamen; abmelden, zuklappen |
+| 40–45 | Abschluss | Letzte Folie (Taste Ende): 2–3 Abgaben vorlesen, sichern; M2 im Lernpass eintragen |
 
-**IServ-Aufgabe „M2 · Wer darf was?“**
+**IServ-Aufgabe „M2 · Wer darf was?“** (Abgabe: Text)
 
-> Arbeitet zu zweit an einem Laptop. Ihr habt 8 Minuten.
-> 1. Öffnet die Lernmodule vom Internet-ABC: https://www.internet-abc.de/lernmodule
-> 2. Wählt „Mobil im Internet – Tablets und Smartphones“.
-> 3. Sucht den Teil über Einstellungen und Sicherheit.
-> 4. Schreibt bei Aufgabe 3 eine Einstellung auf, die euch schützt.
+> Arbeitet zu zweit an einem Laptop. Ihr habt 25 Minuten.
+>
+> 1. Öffnet das Lernmodul vom Internet-ABC:
+> [KLICK HIER -> Mobil im Internet – Tablets und Smartphones](https://www.internet-abc.de/lm/mobil-im-internet-tablets-und-smartphones/ueberblick-bei-mobilen-geraeten/1)
+> 2. Klickt euch mit „Weiter“ durch. Stellt den Ton leise.
+> 3. Wichtig: Bearbeitet unbedingt den Teil „Schutz für mobile Geräte – und für dich“.
+> 4. Beantwortet dann die Frage im Abgabefeld. Schreibt eure beiden Vornamen dazu.
+>
+> **Frage:** Ein Spiel möchte auf euer Telefonbuch und euren Standort zugreifen. Was macht ihr? Begründet eure Antwort.
+>
+> Ihr seid fertig? Meldet euch am Laptop ab und klappt ihn zu.
 
-Lehrkraft: Das Modul lässt sich vorab unter www.internet-abc.de/lk-1-4 einstellen.
+**Erwartungshorizont:** nicht erlauben (oder vorher Eltern fragen), weil ein Spiel Telefonbuch und Standort für seine Aufgabe nicht braucht; Daten könnten weitergegeben oder für Werbung genutzt werden. Das Fallbeispiel (Rennspiel greift auf Telefonbuch und Standort zu) steht im Lernmodul selbst.
 
-**Lösungen**
-- A1: Kamera – Bilder aufnehmen · Mikrofon – hören · Standort – weiß, wo ich bin · Kontakte – Telefonnummern · Fotos – sieht meine Bilder · Mitteilungen – Nachrichten schicken
-- A2: Blitzlicht – alles nein · Wegfinder – Standort ja, Fotos nein, Kontakte nein · Filterfee – Kamera ja, Fotos ja, Standort nein · Burgen-Kampf – alles nein (Mitteilungen = Klingel-Trick)
-- Profi: Daten sind die Bezahlung – Werbung, Weiterverkauf.
-- Check: 1 Adresse, Passwort · 2 Ich+mag=3Wolken! · 3 nicht erlauben / andere App wählen · 4 nicht antworten, Erwachsenen Bescheid geben, melden oder blockieren
+**Hinweise:** Das Lernmodul ist vertont – Ton leise oder Kopfhörer. Das gesamte Modul ist auf zwei Unterrichtsstunden angelegt; 25 Minuten reichen nicht für alles, daher der Pflichtteil. Teile lassen sich vorab unter www.internet-abc.de/lk-1-4 einstellen.
