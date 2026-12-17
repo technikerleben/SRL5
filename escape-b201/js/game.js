@@ -254,7 +254,7 @@ const HS = {
     item: (i) => i === 'flasche_leer' ? fillBottle() : i === 'flasche_voll' ? 'Die ist schon voll.' : null },
   regal_links: { name: 'Eigentumsboxen',
     look: () => S.f.lampe ? 'Unsere Eigentumsboxen. In jeder steckt ein kleines Chaos.' : 'Unsere Eigentumsboxen. Aus einer schaut etwas aus Holz heraus.',
-    take: () => S.f.lampe ? 'Wir schauen in ein paar Boxen. Stifte, Hefte, ein Radiergummi in Pizzaform. Nichts Wichtiges.' : pick('taschenlampe', 'lampe', 'Eine Taschenlampe aus dem Technikunterricht! Aber sie leuchtet nicht. Das Birnchen fehlt.'),
+    take: () => S.f.lampe ? 'Wir schauen in ein paar Boxen. Stifte, Hefte, ein Radiergummi in Pizzaform. Nichts Wichtiges.' : pick('taschenlampe', 'lampe', 'Eine Taschenlampe aus dem Technikunterricht! Aber sie leuchtet nicht. Das Birnchen ist durchgebrannt.'),
     use: () => HS.regal_links.take() },
   regal_rechts: { name: 'Eigentumsboxen',
     look: () => S.f.postkarte ? 'Noch mehr Boxen. Die Post ist raus.' : 'Noch mehr Eigentumsboxen. Aus einer schaut eine Postkarte heraus!',
@@ -563,7 +563,7 @@ async function combine(a, b) {
   if (ZETTEL.includes(a) && ZETTEL.includes(b)) return me('Zwei Zettel, zwei Ziffern. Die gehören bestimmt zu einem Zahlenschloss.');
   if (k === 'gluehbirne+taschenlampe') {
     take('gluehbirne'); take('taschenlampe'); sfx.click(); await wait(300); give('lampe_an'); renderInv(); sfx.sparkle();
-    return me('Birnchen rein, Schalter an … Licht! Wir sind doch Technikprofis.');
+    return me('Altes Birnchen raus, neues rein, Schalter an … Licht! Wir sind doch Technikprofis.');
   }
   if (k === 'birnchen2+taschenlampe') return me('Das Birnchen ist viel zu klein für die Taschenlampe.');
   if (k === 'flasche_voll+gluehbirne' || k === 'flasche_leer+gluehbirne') return me('Wasser und Strom? Lieber nicht. Wir sind doch Technikprofis.');
@@ -573,7 +573,7 @@ async function useAlone(it) {
   if (it === 'flasche_voll') return me('Ein Schluck für uns? Nein, das Wasser brauchen wir noch.');
   if (it === 'flasche_leer') return me('Leer. Irgendwo im Raum gibt es bestimmt Wasser.');
   if (it === 'postkarte') return me(ITEMS.postkarte.look);
-  if (it === 'taschenlampe') return me('Klick. Klick. Nichts. Ohne Birnchen kein Licht.');
+  if (it === 'taschenlampe') return me('Klick. Klick. Nichts. Das Birnchen ist durchgebrannt.');
   if (it === 'lampe_an') return S.f.zettelWeg && !S.f.rot ? me('Wo ist es denn richtig dunkel? Unter dem Notebookwagen!') : me('Wir leuchten herum. Sehr hell. Sehr schön.');
   if (it === 'gloeckchen') { sfx.jingle(); return me('Klingeling! Das hört der Wichtel bestimmt gern.'); }
   if (ZETTEL.includes(it)) { await me(ITEMS[it].look); return me('Wo gibt es etwas in dieser Farbe zum Einstellen?'); }

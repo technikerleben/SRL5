@@ -81,7 +81,7 @@ export const ITEMS = {
   postkarte: { name: 'Postkarte', emoji: '🏔️', look: 'Eine Postkarte mit Schnee und Nordlicht. Hinten steht: „Grüße aus der Heimat, wo es im Winter nie hell wird. Dein Opa-Wichtel aus Lappland.“' },
   gluehbirne: { name: 'Glühbirne', emoji: '💡', look: 'Ein winziges Birnchen. Das passt in eine Taschenlampe.' },
   birnchen2: { name: 'Lichterketten-Birnchen', img: 'gluehbirne', emoji: '💡', look: 'Noch ein Birnchen. Ganz klein, wie für eine Lichterkette.' },
-  taschenlampe: { name: 'Taschenlampe (ohne Birnchen)', emoji: '🔦', look: 'Eine selbst gebaute Taschenlampe aus dem Technikunterricht. Leider fehlt das Birnchen.' },
+  taschenlampe: { name: 'Taschenlampe (kaputt)', emoji: '🔦', look: 'Eine selbst gebaute Taschenlampe aus dem Technikunterricht. Leider ist das Birnchen durchgebrannt.' },
   lampe_an: { name: 'Taschenlampe', img: 'taschenlampe', emoji: '🔦', look: 'Die Taschenlampe leuchtet! Selbst gebaut und selbst repariert.' },
   gloeckchen: { name: 'Glöckchen', emoji: '🔔', look: 'Ein goldenes Glöckchen an einem roten Band. Es klingelt bei jeder Bewegung.' },
   schluessel: { name: 'Schlüssel', emoji: '🔑', look: 'Der Schlüssel für die Klassentür! Endlich!' },
