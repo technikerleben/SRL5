@@ -1,7 +1,7 @@
 // Escape B201 – Der Wichtel hat den Schlüssel versteckt.
 // Point-and-Click-Abenteuer für die ganze Klasse am Smartboard. Engine nach „Der leere Baum“.
-import { NAMES, LINES, VOICED, ITEMS, LOCK, LEITER, PLAN, QUIZ } from './texte.js';
-import { initAudio, setMusic, setSfx, setVoice, startMusic, sfx, duckMusic, loadVoice, playVoice, stopVoiceAudio } from './audio.js';
+import { NAMES, LINES, VOICED, ITEMS, LOCK, LEITER, PLAN, QUIZ } from './texte.js?v=20261217d';
+import { initAudio, setMusic, setSfx, setVoice, startMusic, sfx, duckMusic, loadVoice, playVoice, stopVoiceAudio } from './audio.js?v=20261217d';
 
 // ================= Einstellungen =================
 const params = new URLSearchParams(location.search);
@@ -64,7 +64,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const rnd = (a) => a[Math.floor(Math.random() * a.length)];
 
 // ================= Sprechen =================
-let skipFn = null, skipAt = 0;
+let skipFn = null, skipAt = 0, sayHide = null;
 const justSkipped = () => Date.now() - skipAt < 450;
 let deVoice = null;
 function pickVoice() {
@@ -96,8 +96,9 @@ async function voice(id, text, who, cancelled) {
 async function say(who, text, id) {
   hideMenu();
   const clean = text.replace(/\[[^\]]*\]\s*/g, '');
-  sayEl.className = who; // feste Position, keine Sprechblase am Sprecher
-  sayEl.querySelector('b').textContent = NAMES[who] || '';
+  clearTimeout(sayHide);
+  sayEl.className = who; // feste Position, feste Größe
+  sayEl.querySelector('b').textContent = NAMES[who] || '\u00a0';
   sayEl.querySelector('span').textContent = clean;
   sayEl.style.display = 'block';
   S.talking = true;
@@ -113,7 +114,8 @@ async function say(who, text, id) {
     });
   });
   if (who !== 'me') duckMusic(false);
-  sayEl.style.display = 'none'; S.talking = false; skipFn = null;
+  // kurz stehen lassen: folgt gleich die nächste Zeile, blinkt der Kasten nicht
+  sayHide = setTimeout(() => { sayEl.style.display = 'none'; }, 350); S.talking = false; skipFn = null;
 }
 const me = (t) => say('me', t);
 const line = (id) => say(LINES[id][0], LINES[id][1], id);
@@ -666,7 +668,7 @@ async function globeShow(on) {
   if (on && !globeCanvas) {
     globeCanvas = document.createElement('canvas'); globeCanvas.id = 'globe';
     try {
-      const { createGlobe } = await import('./globe.js');
+      const { createGlobe } = await import('./globe.js?v=20261217d');
       globe = createGlobe(globeCanvas, { texture: 'assets/img/objekte/globus_textur.jpg', onAligned: () => run(globeOpen) });
       if (DEBUG) window.__globe = globe;
     } catch (err) { console.warn('Globus nicht verfügbar', err); }
