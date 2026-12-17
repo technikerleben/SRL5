@@ -45,6 +45,11 @@
       "source": "/satzbau",
       "destination": "/satzbau/",
       "permanent": false
+    },
+    {
+      "source": "/escape-b201",
+      "destination": "/escape-b201/",
+      "permanent": false
     }
   ]
 }

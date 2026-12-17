@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0b1230">
+  <title>Der Wichtel-Schlüssel – Escape B201</title>
+  <meta name="description" content="Die Weihnachtsferien stehen an, aber die Tür ist zu. Der Wichtel hat den Schlüssel versteckt.">
+  <link rel="preload" href="assets/fonts/alegreya-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": { "three": "./js/vendor/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <div id="scene"></div>
+    <div id="layer"></div>
+    <canvas id="snow"></canvas>
+
+    <div id="label"></div>
+    <div id="say" role="status" aria-live="polite"><b></b><span></span></div>
+    <div id="menu"></div>
+    <div id="choices"></div>
+
+    <div id="hud">
+      <button id="btnHint" title="Lösungsleiter" aria-label="Lösungsleiter: Tipp vom Wichtel"><span>🪜</span>Lösungsleiter</button>
+      <button id="btnMusic" class="round" title="Musik an/aus" aria-label="Musik an oder aus" aria-pressed="true">🎵</button>
+      <button id="btnSound" class="round" title="Geräusche an/aus" aria-label="Geräusche an oder aus" aria-pressed="true">🔊</button>
+      <button id="btnVoice" class="round" title="Stimmen an/aus" aria-label="Stimmen an oder aus" aria-pressed="true">🗣️</button>
+      <button id="btnFull" class="round" title="Vollbild" aria-label="Vollbild an oder aus">⛶</button>
+    </div>
+    <button id="btnBack">◀ Zurück</button>
+    <button id="btnLeft" class="arrow" aria-label="Nach links drehen">◀</button>
+    <button id="btnRight" class="arrow" aria-label="Nach rechts drehen">▶</button>
+
+    <div id="inv">
+      <div id="invItems"></div>
+      <div id="invActions">
+        <button data-a="look">Ansehen</button>
+        <button data-a="use">Benutzen</button>
+        <button data-a="drop">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
