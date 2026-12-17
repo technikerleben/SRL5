@@ -93,13 +93,10 @@ async function voice(id, text, who, cancelled) {
   return playVoice(buf);
 }
 // Sprechblase am Sprecher, wenn er im Bild ist
-const BUBBLE = { wichtel: { scene: 'fenster', cls: 'pos-wichtel' }, otter: { scene: 'regal', cls: 'pos-otter' } };
 async function say(who, text, id) {
   hideMenu();
   const clean = text.replace(/\[[^\]]*\]\s*/g, '');
-  const b = BUBBLE[who];
-  const bubble = b && S.scene === b.scene && !document.body.classList.contains('hide-ui');
-  sayEl.className = who + (bubble ? ' bubble ' + b.cls : '');
+  sayEl.className = who; // feste Position, keine Sprechblase am Sprecher
   sayEl.querySelector('b').textContent = NAMES[who] || '';
   sayEl.querySelector('span').textContent = clean;
   sayEl.style.display = 'block';
