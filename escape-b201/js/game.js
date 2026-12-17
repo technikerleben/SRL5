@@ -1,6 +1,6 @@
 // Escape B201 – Der Wichtel hat den Schlüssel versteckt.
 // Point-and-Click-Abenteuer für die ganze Klasse am Smartboard. Engine nach „Der leere Baum“.
-import { NAMES, LINES, VOICED, ITEMS, LOCK, LEITER, PLAN } from './texte.js';
+import { NAMES, LINES, VOICED, ITEMS, LOCK, LEITER, PLAN, SPIELER_ID } from './texte.js';
 import { initAudio, setMusic, setSfx, setVoice, startMusic, sfx, duckMusic, loadVoice, playVoice, stopVoiceAudio } from './audio.js';
 
 // ================= Einstellungen =================
@@ -85,10 +85,12 @@ function speakTTS(text, who) {
   });
 }
 async function voice(id, text, who, cancelled) {
-  if (!S.voice || who === 'me' || !VOICED.has(id)) return 'off';
+  if (who === 'me') id = SPIELER_ID.get(text);
+  if (!S.voice || !id || (who !== 'me' && !VOICED.has(id))) return 'off';
   const buf = await Promise.race([loadVoice(id), wait(8000).then(() => null)]);
   if (cancelled() || !S.voice) return 'off';
-  return buf ? playVoice(buf) : speakTTS(text, who);
+  if (!buf) return who === 'me' ? 'off' : speakTTS(text, who); // Spielerzeilen ohne Datei bleiben stumm
+  return playVoice(buf);
 }
 // Sprechblase am Sprecher, wenn er im Bild ist
 const BUBBLE = { wichtel: { scene: 'fenster', cls: 'pos-wichtel' }, otter: { scene: 'regal', cls: 'pos-otter' } };
@@ -533,7 +535,7 @@ async function useAlone(it) {
   if (it === 'flasche_leer') return me('Leer. Irgendwo im Raum gibt es bestimmt Wasser.');
   if (it === 'postkarte') return me(ITEMS.postkarte.look);
   if (it === 'gloeckchen') { sfx.jingle(); return me('Klingeling! Das hört der Wichtel bestimmt gern.'); }
-  if (ZETTEL.includes(it)) return me(`${ITEMS[it].look} Wo gibt es etwas in dieser Farbe zum Einstellen?`);
+  if (ZETTEL.includes(it)) { await me(ITEMS[it].look); return me('Wo gibt es etwas in dieser Farbe zum Einstellen?'); }
   if (it === 'schluessel') return S.scene === 'tuer' ? finale() : me('Der passt bestimmt in die Klassentür.');
   return me('Damit allein können wir nichts anfangen.');
 }
