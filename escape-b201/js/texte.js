@@ -45,7 +45,7 @@ export const LINES = {
   o_hallo: ['otter', '[gähnt] Hmm? Oh. Hallo. Ich bin hier nur zum Kuscheln.'],
   o_gloeckchen: ['otter', 'Das Glöckchen? Hab ich gefunden. Klingelt so schön. [seufzt]'],
   o_durst: ['otter', 'Ich gebe es euch. Aber ich hab solchen Durst. Ich möchte trinken. Steht doch sogar an der Tafel.'],
-  o_danke: ['otter', '[schlürft] Aaah. Danke. Hier, nehmt das Glöckchen. [gähnt] Ich mach jetzt Winterschlaf.'],
+  o_danke: ['otter', '[schlürft] Aaah. Danke. Hier, nehmt das Glöckchen. Und eure Flasche. [gähnt] Ich mach jetzt Winterschlaf.'],
   o_danach: ['otter', '[schnarcht leise] Chrrr … Pssst.'],
 };
 

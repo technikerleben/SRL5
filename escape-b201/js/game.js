@@ -252,7 +252,7 @@ const HS = {
   tafel_hinten: { name: 'Tafel', look: 'Die Tafel hinten mit unseren Namensschildern und der Papierkette.' },
   wuerfelregal: { name: 'Regal', look: 'Ein kleines Regal mit roten Schubladen. Oben drauf sitzt unser Kuschel-Otter.', use: 'In den Schubladen: Kleber, Scheren, Tesafilm. Kein Schlüssel.' },
   otter: { name: 'Kuschel-Otter',
-    look: () => S.f.otter ? 'Der Kuschel-Otter schläft. Mit einer Trinkflasche im Arm.' : 'Unser Kuschel-Otter. Um den Hals trägt er ein goldenes Glöckchen!',
+    look: () => S.f.otter ? 'Der Kuschel-Otter schläft. Satt und zufrieden.' : 'Unser Kuschel-Otter. Um den Hals trägt er ein goldenes Glöckchen!',
     take: () => S.f.otter ? 'Psst. Er schläft.' : 'Wir wollen ihm das Glöckchen abnehmen. Er hält es ganz fest. Erst mal reden?',
     use: () => talkOtter(), talk: () => talkOtter(),
     item: (i) => i === 'flasche_voll' ? giveOtter() : i === 'flasche_leer' ? 'Der Otter schaut in die leere Flasche. Dann schaut er uns an. Enttäuscht.' : null },
@@ -655,7 +655,8 @@ async function giveOtter() {
   if (S.f.otter) return 'Er schläft schon.';
   take('flasche_voll'); S.oFace = 'trinkt'; render(); sfx.slurp(); await wait(800);
   await line('o_danke');
-  S.f.otter = true; S.oFace = 'ohne'; give('gloeckchen'); sfx.jingle(); render();
+  // Flasche zurückgeben, sonst kann man den Ficus danach nicht mehr gießen
+  S.f.otter = true; S.oFace = 'ohne'; give('gloeckchen'); give('flasche_leer'); sfx.jingle(); render();
   await line('w_winterschlaf');
 }
 async function giveWichtel(i) {

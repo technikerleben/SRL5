@@ -55,6 +55,9 @@ async def main():
         await verb('flasche', 'take')
         await go('Left'); assert await scene() == 'regal'
         await use('flasche_leer', 'waschbecken')
+        # Otter zuerst tränken: Flasche muss zurückkommen
+        await use('flasche_voll', 'otter'); assert 'flasche_leer' in await inv(), await inv()
+        await use('flasche_leer', 'waschbecken')
         await pg.screenshot(path=f'{OUT}/03_regal.png')
         await go('Right'); assert await scene() == 'fenster'
         await use('flasche_voll', 'ficus')
@@ -82,7 +85,7 @@ async def main():
         # Kette Globus + Easter Egg
         await go('Right'); assert await scene() == 'regal'
         await verb('regal_rechts', 'take'); await verb('sitzecke', 'use')
-        await verb('otter', 'talk'); await tap('#choices button >> nth=1'); await idle()
+        await verb('otter', 'talk')
         await tap('#scene [data-id="globus"]'); await idle(); assert await scene() == 'globus'
         await pg.wait_for_timeout(1200)
         await pg.screenshot(path=f'{OUT}/08_globus.png')
@@ -93,8 +96,6 @@ async def main():
         await pg.screenshot(path=f'{OUT}/09_globus_lappland.png')
         assert 'zettel_rot' in await inv(), await inv()
         await tap('#btnBack'); await idle()
-        # Otter
-        await use('flasche_leer', 'waschbecken'); await use('flasche_voll', 'otter')
         assert 'gloeckchen' in await inv()
         # Lichterkette
         await go('Right'); await use('gluehbirne', 'lichterkette')
