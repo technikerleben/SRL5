@@ -11,7 +11,7 @@ const CONFIG = {
 };
 const W = 1672, H = 941;
 // Vorhandene Videos in assets/video/. Neue Datei hinzugefügt? Hier eintragen.
-const VIDEOS = new Set([]);
+const VIDEOS = new Set(['intro', 'finale']);
 const DEBUG = params.has('debug');
 if (DEBUG) document.body.classList.add('debug');
 
