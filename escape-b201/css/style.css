@@ -189,3 +189,19 @@ button { font-family: inherit; cursor: pointer; }
 #say.wichtel b { color: #b3261e; }
 #say.otter b { color: #8a5a1c; }
 #say.me { font-style: normal; color: #2a1a0c; }
+
+/* Smartboard-Passwort */
+.board.pw { display: flex; flex-direction: column; align-items: center; gap: 26px; }
+.pwfield { margin-top: 10px; font: 700 72px/1 monospace; letter-spacing: .1em; color: #fff; background: rgba(0,0,0,.3); padding: 16px 40px; border-radius: 18px; min-width: 520px; text-align: center; }
+.keys { display: grid; grid-template-columns: repeat(10, 96px); gap: 12px; }
+.keys button { height: 86px; font-size: 40px; font-weight: 700; color: #2a1a0c; background: #fffaf0; border: 3px solid #e0b264; border-radius: 16px; }
+.keys button.wide { grid-column: span 2; }
+.keys button.ok { background: linear-gradient(#ffe08a, #e9a93b); }
+
+/* Unter dem Notebookwagen */
+.sc-dunkel .bg { transform: scale(2.6); transform-origin: 52% 92%; filter: brightness(.55) saturate(.7); }
+.darkness { position: absolute; inset: 0; pointer-events: none !important; background: rgba(4, 3, 10, .985); }
+.darkness.lit { background: radial-gradient(circle at var(--lx) var(--ly), rgba(255, 240, 200, .05) 0, rgba(0, 0, 0, .1) 120px, rgba(4, 3, 10, .97) 230px); }
+.floornote { position: absolute; width: 74px; height: 74px; margin: -37px; background: #e2574c; transform: rotate(18deg); box-shadow: 2px 4px 8px rgba(0,0,0,.6); pointer-events: none !important; }
+.floorhit { position: absolute; inset: 0 0 128px 0; }
+#choices h4 { margin: 4px 10px 10px; font-size: 36px; color: #fff3dc; }

@@ -41,6 +41,25 @@ export const LINES = {
   t_finale_3: ['wichtel', 'Füllt die Flasche nochmal und gebt sie dem Otter. Das Glöckchen bringt ihr dann mir.'],
   t_tuer: ['wichtel', 'Na? Ihr habt den Schlüssel. Und da ist eine Tür. [kichert] Ich sag ja nix.'],
 
+  // --- Wichtel: Erweiterung (Taschenlampe, Passwort, Quiz) ---
+  w_zettel_weg: ['wichtel', '[erschrocken] Oh nein, mein roter Zettel! [kichert] Der ist unter den Notebookwagen gerutscht. Da unten ist es stockdunkel.'],
+  w_dunkel: ['wichtel', '[flüstert] Da unten ist es stockdunkel. Ohne Licht findet ihr da nix.'],
+  w_passwort: ['wichtel', "[kichert] Passwort vergessen? Ich hab's geändert. Ein kleiner Tipp: Schaut mal an die Tür."],
+  w_passwort_falsch: ['wichtel', 'Falsch! [kichert] Denkt an euer Klassentier.'],
+  w_quiz_start: ['wichtel', '[kichert] Moment! Fast vergessen. Erst beantwortet ihr mir drei Fragen. Dann gehört der Schlüssel euch.'],
+  w_quiz_1: ['wichtel', 'Frage eins: Was macht ihr auf der ersten Stufe der Lösungsleiter?'],
+  w_quiz_2: ['wichtel', 'Frage zwei: Mit welcher Lesestrategie findet ihr das Wichtigste in einem Text?'],
+  w_quiz_3: ['wichtel', 'Frage drei: Wie heißen die drei Phasen beim selbstregulierten Lernen?'],
+  w_quiz_richtig: ['wichtel', 'Richtig! [klatscht]'],
+  w_quiz_falsch: ['wichtel', '[kichert] Nee, nee, nee. Nochmal überlegen!'],
+  w_quiz_ende: ['wichtel', '[seufzt] Na gut. Alles richtig. Jetzt gehört der Schlüssel wirklich euch.'],
+  t_lampe_1: ['wichtel', 'Mein roter Zettel liegt unter dem Notebookwagen. Ihr braucht Licht.'],
+  t_lampe_2: ['wichtel', 'In euren Boxen liegt eine Taschenlampe. Und in der Kuschelecke kullert ein Birnchen herum.'],
+  t_lampe_3: ['wichtel', 'Steckt das Birnchen in die Taschenlampe und leuchtet unter den Notebookwagen.'],
+  t_pw_1: ['wichtel', 'Das Smartboard will ein Passwort. Lest mal, was an der Tür hängt.'],
+  t_pw_2: ['wichtel', 'Mein neues Passwort ist das Tier eurer Klasse. Fünf Buchstaben.'],
+  t_pw_3: ['wichtel', 'Tippt O, T, T, E, R.'],
+
   // --- Otter ---
   o_hallo: ['otter', '[gähnt] Hmm? Oh. Hallo. Ich bin hier nur zum Kuscheln.'],
   o_gloeckchen: ['otter', 'Das Glöckchen? Hab ich gefunden. Klingelt so schön. [seufzt]'],
@@ -60,7 +79,10 @@ export const ITEMS = {
   stecker: { name: 'Stromkabel', emoji: '🔌', look: 'Ein Stromkabel. Daran klebt ein Zettel: „Gehört zum Smartboard. Nicht wegwerfen!“ Tja.' },
   karte_ferien: { name: 'Ferien-Karte', emoji: '❄️', look: 'Eine Magnetkarte mit Schneeflocken. Darauf steht: FERIEN. Die schönste Karte im ganzen Stundenplan.' },
   postkarte: { name: 'Postkarte', emoji: '🏔️', look: 'Eine Postkarte mit Schnee und Nordlicht. Hinten steht: „Grüße aus der Heimat, wo es im Winter nie hell wird. Dein Opa-Wichtel aus Lappland.“' },
-  gluehbirne: { name: 'Glühbirne', emoji: '💡', look: 'Ein winziges Birnchen für eine Lichterkette.' },
+  gluehbirne: { name: 'Glühbirne', emoji: '💡', look: 'Ein winziges Birnchen. Das passt in eine Taschenlampe.' },
+  birnchen2: { name: 'Lichterketten-Birnchen', img: 'gluehbirne', emoji: '💡', look: 'Noch ein Birnchen. Ganz klein, wie für eine Lichterkette.' },
+  taschenlampe: { name: 'Taschenlampe (ohne Birnchen)', emoji: '🔦', look: 'Eine selbst gebaute Taschenlampe aus dem Technikunterricht. Leider fehlt das Birnchen.' },
+  lampe_an: { name: 'Taschenlampe', img: 'taschenlampe', emoji: '🔦', look: 'Die Taschenlampe leuchtet! Selbst gebaut und selbst repariert.' },
   gloeckchen: { name: 'Glöckchen', emoji: '🔔', look: 'Ein goldenes Glöckchen an einem roten Band. Es klingelt bei jeder Bewegung.' },
   schluessel: { name: 'Schlüssel', emoji: '🔑', look: 'Der Schlüssel für die Klassentür! Endlich!' },
   zettel_rot: { name: 'Roter Zettel', note: '#e2574c', digit: 2, look: 'Ein roter Zettel mit einer 2.' },
@@ -97,3 +119,10 @@ export const PLAN = {
     ['NW', 'Lernzeit', 'Klassenrat', 'KS-MK', null],
   ],
 };
+
+// Wichtel-Quiz vor dem Schlüssel: Antwort 0 ist jeweils richtig (wird gemischt)
+export const QUIZ = [
+  { id: 'w_quiz_1', frage: 'Was macht ihr auf der ersten Stufe der Lösungsleiter?', antworten: ['Ich lese die Aufgabe noch einmal.', 'Ich frage sofort die Lehrkraft.', 'Ich rate einfach.'] },
+  { id: 'w_quiz_2', frage: 'Mit welcher Lesestrategie findet ihr das Wichtigste in einem Text?', antworten: ['Schlüsselwörter finden', 'Nur die Bilder anschauen', 'Den Text ganz schnell weglegen'] },
+  { id: 'w_quiz_3', frage: 'Wie heißen die drei Phasen beim selbstregulierten Lernen?', antworten: ['Planung – Durchführung – Reflexion', 'Lesen – Schreiben – Rechnen', 'Aufstehen – Frühstücken – Losgehen'] },
+];

@@ -1,6 +1,6 @@
 // Escape B201 – Der Wichtel hat den Schlüssel versteckt.
 // Point-and-Click-Abenteuer für die ganze Klasse am Smartboard. Engine nach „Der leere Baum“.
-import { NAMES, LINES, VOICED, ITEMS, LOCK, LEITER, PLAN } from './texte.js';
+import { NAMES, LINES, VOICED, ITEMS, LOCK, LEITER, PLAN, QUIZ } from './texte.js';
 import { initAudio, setMusic, setSfx, setVoice, startMusic, sfx, duckMusic, loadVoice, playVoice, stopVoiceAudio } from './audio.js';
 
 // ================= Einstellungen =================
@@ -39,8 +39,8 @@ const ZETTEL = ['zettel_rot', 'zettel_gelb', 'zettel_gruen', 'zettel_blau'];
 const S = {
   scene: 'titel', inv: [], sel: null, busy: false, talking: false,
   wFace: 'neutral', oFace: 'gloeckchen', pop: new Set(), newItem: null,
-  hint: { ficus: 0, board: 0, plan: 0, globus: 0, pult: 0, finale: 0 }, hintsUsed: 0,
-  f: {}, voice: true, lockVals: [0, 0, 0, 0], leiter: [null, null, null, null], leiterSel: null,
+  hint: { ficus: 0, board: 0, plan: 0, globus: 0, pult: 0, finale: 0, lampe: 0, pw: 0 }, hintsUsed: 0,
+  f: {}, voice: true, lockVals: [0, 0, 0, 0], leiter: [null, null, null, null], leiterSel: null, pw: '', light: { x: 836, y: 420 },
 };
 const has = (i) => S.inv.includes(i);
 if (DEBUG) window.__S = S;
@@ -180,6 +180,11 @@ const SCENES = {
     bg: null, back: 'tuer', rects: [], sprites: () => [],
     extra: () => boardHTML(),
   },
+  dunkel: {
+    bg: 'bg_tuer', back: 'tuer', rects: [],
+    sprites: () => [],
+    extra: () => darkHTML(),
+  },
   globus: {
     bg: null, back: 'regal', rects: [], sprites: () => [],
     extra: () => `<div class="globehint">${S.f.globus ? 'Der Globus ist aufgeklappt.' : 'Zum Drehen über den Globus wischen.'}</div>`,
@@ -202,12 +207,12 @@ const HS = {
   tafel: { name: 'Tafel', look: 'Die Tafel. Oben drauf sitzt der Wichtel und baumelt mit den Beinen.', use: 'Wir könnten etwas an die Tafel schreiben. „Wichtel, gib den Schlüssel her!“ Bringt aber nichts.' },
   lichterkette: { name: 'Lichterkette', look: () => S.f.lichter ? 'Die Lichterkette leuchtet. Sehr gemütlich.' : 'Eine Lichterkette an der Tafel. Sie bleibt dunkel. In der Mitte fehlt ein Birnchen.',
     use: () => S.f.lichter ? 'Die leuchtet schon.' : 'Ohne das fehlende Birnchen bleibt alles dunkel.',
-    item: (i) => i === 'gluehbirne' ? fixLights() : null },
+    item: (i) => i === 'birnchen2' ? fixLights() : i === 'gluehbirne' ? 'Das Birnchen ist zu groß für die Lichterkette. Das gehört eher in eine Taschenlampe.' : null },
   pult: { name: 'Lehrerpult', look: () => S.f.schublade ? 'Die Schublade ist offen und leer.' : 'Das Lehrerpult. Die Schublade hat ein Zahlenschloss mit vier bunten Rädern!', go: 'pult' },
   tische: { name: 'Tische', look: 'Unsere Gruppentische. Alle Stühle sind schon hochgestellt. Ferien!', take: 'Den Tisch nehmen wir nicht mit in die Ferien.' },
   wichtel: { name: 'Der Wichtel', look: 'Der Wichtel. Rote Mütze, weißer Bart, Ringelbeine. Und er grinst. Man sieht es nicht, aber man spürt es.',
     take: async () => { sfx.giggle(); return 'Wir greifen nach ihm. Er kichert und zieht die Beine hoch. Zu hoch!'; },
-    use: () => hint(), talk: () => hint(),
+    use: () => S.f.quiz && !S.f.schluessel ? runQuiz() : hint(), talk: () => S.f.quiz && !S.f.schluessel ? runQuiz() : hint(),
     item: (i) => giveWichtel(i) },
   ficus: { name: 'Ficus', look: () => S.f.ficus ? 'Der Ficus steht wieder stramm. Gut gemacht.' : 'Ein Ficus. Die Blätter hängen traurig runter. Der hat seit Wochen nichts getrunken.',
     take: 'Der Topf ist viel zu schwer.', use: () => S.f.ficus ? 'Dem geht es gut.' : 'Wir streicheln die Blätter. Er bleibt traurig. Er braucht etwas anderes.',
@@ -223,15 +228,19 @@ const HS = {
     use: () => S.f.kabel ? goTo('board') : 'Wir drücken auf den Knopf. Nichts. Das Kabel fehlt!',
     take: 'Das Smartboard ist auf Rollen. Aber durch die Tür kommen wir damit auch nicht.',
     item: (i) => i === 'stecker' ? plugIn() : null },
-  notebookwagen: { name: 'Notebookwagen', look: 'Notebookwagen 2. Abgeschlossen. Darin schlafen die Laptops schon in den Ferien.', use: 'Abgeschlossen. Und der Wichtel hat den Schlüssel bestimmt auch nicht.' },
+  notebookwagen: { name: 'Notebookwagen',
+    look: () => S.f.zettelWeg && !S.f.rot ? 'Unter dem Notebookwagen ist ein schmaler, dunkler Spalt. Da liegt bestimmt der rote Zettel.' : 'Notebookwagen 2. Abgeschlossen. Darin schlafen die Laptops schon in den Ferien.',
+    use: () => S.f.zettelWeg && !S.f.rot ? goTo('dunkel') : 'Abgeschlossen. Und der Wichtel hat den Schlüssel bestimmt auch nicht.',
+    item: (i) => i === 'lampe_an' && S.f.zettelWeg && !S.f.rot ? goTo('dunkel') : i === 'lampe_an' ? 'Wir leuchten unter den Wagen. Staubmäuse. Sonst nichts.' : null },
   tuer: { name: 'Klassentür', look: () => S.f.tuerOffen ? 'Die Tür ist offen!' : 'Die Klassentür. Abgeschlossen. Dahinter warten die Ferien.',
     use: async () => { if (S.f.tuerOffen) return; sfx.thud(); return 'Wir rütteln an der Klinke. Zu. Ganz eindeutig zu.'; },
     item: (i) => i === 'schluessel' ? finale() : null },
-  wunschliste: { name: 'Wichtel-Wunschliste', item: (i) => i === 'schluessel' ? finale() : null, look: 'Unsere Wichtel-Wunschliste. Da hat jemand ganz klein dazugeschrieben: „Wichtel wünscht sich: sein Glöckchen zurück.“', take: 'Die bleibt hängen. Wir sind ja nicht der Wichtel.' },
+  wunschliste: { name: 'Wichtel-Wunschliste', item: (i) => i === 'schluessel' ? finale() : null, look: 'Unsere Wichtel-Wunschliste. Ganz klein steht darunter: „Wichtel wünscht sich: sein Glöckchen zurück.“ Und noch kleiner: „Mein neues Smartboard-Passwort: das Tier eurer Klasse!“', take: 'Die bleibt hängen. Wir sind ja nicht der Wichtel.' },
   urkunde: { name: 'Urkunde', look: 'Eine Urkunde über der Tür. Sehr offiziell. Sehr eingerahmt.' },
   papierkorb: { name: 'Papierkorb',
-    look: () => S.f.stecker ? 'Nur noch Papierschnipsel.' : 'Ein Papierkorb. Ganz unten liegt etwas Schwarzes, Langes.',
-    take: () => S.f.stecker ? 'Da ist nur noch Papier drin.' : (sfx.paper(), pick('stecker', 'stecker', 'Ein Stromkabel! Wer wirft denn so was weg? Ach so. Der Wichtel.')),
+    look: () => !S.f.stecker ? 'Ein Papierkorb. Ganz unten liegt etwas Schwarzes, Langes.' : !S.f.birne2 ? 'Papierschnipsel. Dazwischen glitzert etwas Kleines.' : 'Nur noch Papierschnipsel.',
+    take: () => !S.f.stecker ? (sfx.paper(), pick('stecker', 'stecker', 'Ein Stromkabel! Wer wirft denn so was weg? Ach so. Der Wichtel.'))
+      : !S.f.birne2 ? (sfx.paper(), pick('birnchen2', 'birne2', 'Zwischen den Schnipseln liegt ein winziges Birnchen. Wie für eine Lichterkette.')) : 'Da ist nur noch Papier drin.',
     use: () => HS.papierkorb.take() },
 
   // --- Regalwand ---
@@ -243,7 +252,10 @@ const HS = {
   waschbecken: { name: 'Waschbecken', look: 'Ein Waschbecken. Fließend Wasser, kalt. Und nur kalt.',
     use: async () => { sfx.water(); return 'Wir waschen uns die Hände. Sauber. Aber immer noch eingeschlossen.'; },
     item: (i) => i === 'flasche_leer' ? fillBottle() : i === 'flasche_voll' ? 'Die ist schon voll.' : null },
-  regal_links: { name: 'Eigentumsboxen', look: 'Unsere Eigentumsboxen. In jeder steckt ein kleines Chaos.', use: 'Wir schauen in ein paar Boxen. Stifte, Hefte, ein Radiergummi in Pizzaform. Nichts Wichtiges.' },
+  regal_links: { name: 'Eigentumsboxen',
+    look: () => S.f.lampe ? 'Unsere Eigentumsboxen. In jeder steckt ein kleines Chaos.' : 'Unsere Eigentumsboxen. Aus einer schaut etwas aus Holz heraus.',
+    take: () => S.f.lampe ? 'Wir schauen in ein paar Boxen. Stifte, Hefte, ein Radiergummi in Pizzaform. Nichts Wichtiges.' : pick('taschenlampe', 'lampe', 'Eine Taschenlampe aus dem Technikunterricht! Aber sie leuchtet nicht. Das Birnchen fehlt.'),
+    use: () => HS.regal_links.take() },
   regal_rechts: { name: 'Eigentumsboxen',
     look: () => S.f.postkarte ? 'Noch mehr Boxen. Die Post ist raus.' : 'Noch mehr Eigentumsboxen. Aus einer schaut eine Postkarte heraus!',
     take: () => S.f.postkarte ? 'Mehr Post gibt es nicht.' : pick('postkarte', 'postkarte', 'Eine Postkarte! Mit Schnee und Nordlicht drauf.'),
@@ -270,6 +282,15 @@ const HS = {
     use: () => S.f.plan ? 'Passt.' : has('karte_ferien') ? placeCard() : 'Wir haben nichts, was da hinpasst.',
     item: (i) => i === 'karte_ferien' ? placeCard() : null },
 };
+
+// Lichtkegel der Taschenlampe folgt Finger bzw. Maus
+function moveLight(e) {
+  const dk = sceneEl.querySelector('.darkness'); if (!dk) return;
+  const p = toBase(e); S.light = { x: p.x, y: p.y };
+  dk.style.setProperty('--lx', p.x + 'px'); dk.style.setProperty('--ly', p.y + 'px');
+}
+sceneEl.addEventListener('pointermove', moveLight);
+sceneEl.addEventListener('pointerdown', moveLight);
 
 // ================= Rendern =================
 function spriteEl(sp) {
@@ -389,7 +410,11 @@ function planHTML() {
   });
   return h + '</div>';
 }
+const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 function boardHTML() {
+  if (!S.f.passwort) return `<div class="board pw"><h2>Smartboard gesperrt. Bitte Passwort eingeben.</h2>
+    <div class="pwfield">${(S.pw || '').padEnd(5, '·').split('').join(' ')}</div>
+    <div class="keys">${ABC.split('').map((c) => `<button data-key="${c}">${c}</button>`).join('')}<button data-key="DEL" class="wide">⌫</button><button data-key="OK" class="wide ok">OK</button></div></div>`;
   if (S.f.leiter) return `<div class="board done"><div class="ladder">${LEITER.map((t, i) => `<div class="rung ok" style="order:${4 - i}"><em>${i + 1}</em>${t}</div>`).join('')}</div>
     <div class="boardmsg">Geschafft! Die Lösungsleiter steht.</div></div>`;
   const placed = new Set(S.leiter.filter((x) => x !== null));
@@ -416,6 +441,18 @@ function bindExtra(x) {
     if (S.leiterSel === null) return run(() => me('Erst eine Karte antippen, dann die Sprosse.'));
     run(() => placeRung(+b.dataset.rung));
   }));
+  x.querySelectorAll('[data-key]').forEach((b) => b.addEventListener('click', (e) => {
+    e.stopPropagation(); if (S.busy || S.talking || justSkipped()) return;
+    const k = b.dataset.key;
+    if (k === 'OK') return run(checkPw);
+    sfx.tick();
+    S.pw = k === 'DEL' ? S.pw.slice(0, -1) : (S.pw + k).slice(0, 8);
+    x.querySelector('.pwfield').textContent = S.pw.padEnd(5, '·').split('').join(' ');
+  }));
+  x.querySelector('[data-floor]')?.addEventListener('click', (e) => {
+    e.stopPropagation(); moveLight(e); if (S.busy || S.talking || justSkipped() || !tapOk()) return;
+    run(findRed);
+  });
   x.querySelector('.boardon')?.addEventListener('click', (e) => { e.stopPropagation(); if (!S.busy && !S.talking) goTo('board'); });
 }
 
@@ -524,6 +561,11 @@ async function pick(item, flag, text) {
 async function combine(a, b) {
   const k = [a, b].sort().join('+');
   if (ZETTEL.includes(a) && ZETTEL.includes(b)) return me('Zwei Zettel, zwei Ziffern. Die gehören bestimmt zu einem Zahlenschloss.');
+  if (k === 'gluehbirne+taschenlampe') {
+    take('gluehbirne'); take('taschenlampe'); sfx.click(); await wait(300); give('lampe_an'); renderInv(); sfx.sparkle();
+    return me('Birnchen rein, Schalter an … Licht! Wir sind doch Technikprofis.');
+  }
+  if (k === 'birnchen2+taschenlampe') return me('Das Birnchen ist viel zu klein für die Taschenlampe.');
   if (k === 'flasche_voll+gluehbirne' || k === 'flasche_leer+gluehbirne') return me('Wasser und Strom? Lieber nicht. Wir sind doch Technikprofis.');
   sfx.wrong(); return me('Das passt nicht zusammen.');
 }
@@ -531,6 +573,8 @@ async function useAlone(it) {
   if (it === 'flasche_voll') return me('Ein Schluck für uns? Nein, das Wasser brauchen wir noch.');
   if (it === 'flasche_leer') return me('Leer. Irgendwo im Raum gibt es bestimmt Wasser.');
   if (it === 'postkarte') return me(ITEMS.postkarte.look);
+  if (it === 'taschenlampe') return me('Klick. Klick. Nichts. Ohne Birnchen kein Licht.');
+  if (it === 'lampe_an') return S.f.zettelWeg && !S.f.rot ? me('Wo ist es denn richtig dunkel? Unter dem Notebookwagen!') : me('Wir leuchten herum. Sehr hell. Sehr schön.');
   if (it === 'gloeckchen') { sfx.jingle(); return me('Klingeling! Das hört der Wichtel bestimmt gern.'); }
   if (ZETTEL.includes(it)) { await me(ITEMS[it].look); return me('Wo gibt es etwas in dieser Farbe zum Einstellen?'); }
   if (it === 'schluessel') return S.scene === 'tuer' ? finale() : me('Der passt bestimmt in die Klassentür.');
@@ -579,6 +623,35 @@ async function placeRung(r) {
   }
 }
 
+async function checkPw() {
+  if (S.pw === 'OTTER') {
+    S.f.passwort = true; S.pw = ''; sfx.boardOn(); render();
+    return me('Passwort richtig! Das Smartboard ist entsperrt. Da ist die Leiter.');
+  }
+  sfx.wrong(); S.pw = ''; render();
+  if (!S.f.pwFalsch) { S.f.pwFalsch = true; return line('w_passwort_falsch'); }
+  return me('Falsches Passwort. Das Feld ist wieder leer.');
+}
+
+// Unter dem Notebookwagen: Taschenlampe als Lichtkegel
+const RED_AT = { x: 1180, y: 600 };
+function darkHTML() {
+  const lit = has('lampe_an');
+  return `${S.f.rot ? '' : `<div class="floornote" style="left:${RED_AT.x}px;top:${RED_AT.y}px"></div>`}
+    <div class="darkness ${lit ? 'lit' : ''}" style="--lx:${S.light.x}px;--ly:${S.light.y}px"></div>
+    <div class="floorhit" data-floor="1"></div>
+    <div class="globehint">${lit ? 'Mit dem Finger leuchten. Den Zettel antippen!' : 'Hier ist es stockdunkel.'}</div>`;
+}
+async function findRed() {
+  if (S.f.rot) return me('Hier liegen nur noch Staubmäuse.');
+  if (!has('lampe_an')) return line('w_dunkel');
+  const d = Math.hypot(S.light.x - RED_AT.x, S.light.y - RED_AT.y);
+  if (d > 190) return me(rnd(['Staubmäuse.', 'Ein alter Radiergummi. Kein Zettel.', 'Nur Staub. Weiterleuchten!']));
+  S.f.rot = true; render();
+  await me('Da ist er! Der rote Zettel lag ganz hinten unter dem Wagen.');
+  await zettel('zettel_rot');
+}
+
 // Kette Stundenplan
 async function placeCard() {
   if (S.f.plan) return 'Die Karte hängt schon.';
@@ -605,8 +678,10 @@ async function globeShow(on) {
 async function globeOpen() {
   if (S.f.globus) return;
   S.f.globus = true; sfx.lid(); await wait(400); sfx.sparkle(); render();
-  await me(S.f.postkarte ? 'Lappland! Der Globus klickt und klappt auf. Darin liegt ein roter Zettel.' : 'Finnland, ganz oben! Der Globus klickt und klappt auf. Darin liegt ein roter Zettel.');
-  await zettel('zettel_rot');
+  await me(S.f.postkarte ? 'Lappland! Der Globus klickt und klappt auf. Ein roter Zettel flattert heraus …' : 'Finnland, ganz oben! Der Globus klickt und klappt auf. Ein roter Zettel flattert heraus …');
+  S.f.zettelWeg = true; sfx.whoosh();
+  await me('… segelt durch den ganzen Raum und rutscht unter den Notebookwagen!');
+  S.wFace = 'erschrocken'; await line('w_zettel_weg'); S.wFace = 'neutral'; render();
 }
 
 // Zahlenschloss am Pult
@@ -623,11 +698,11 @@ async function tryLock() {
 }
 
 // Finale-Kette: Otter, Glöckchen, Wichtel
-function choose(options) {
+function choose(options, title) {
   return new Promise((res) => {
-    choicesEl.innerHTML = '';
-    options.forEach(([text], i) => {
-      const b = document.createElement('button'); b.textContent = text;
+    choicesEl.innerHTML = title ? `<h4>${title}</h4>` : '';
+    options.forEach(([text, orig], i) => {
+      const b = document.createElement('button'); b.textContent = text; b.dataset.i = orig ?? i;
       b.addEventListener('click', (e) => { e.stopPropagation(); choicesEl.style.display = 'none'; res(i); });
       choicesEl.appendChild(b);
     });
@@ -661,13 +736,29 @@ async function giveOtter() {
 async function giveWichtel(i) {
   if (i === 'gloeckchen') {
     if (!S.f.schublade) { sfx.jingle(); return 'Der Wichtel streckt die Hand aus. „Mein Glöckchen! Behaltet es noch. Erst knackt ihr meine Schublade.“'; }
-    take('gloeckchen'); sfx.jingle(); S.wFace = 'winkend'; render();
+    take('gloeckchen'); sfx.jingle(); S.wFace = 'winkend'; S.f.quiz = true; render();
     await line('w_gloeckchen_da');
-    give('schluessel'); S.f.schluessel = true; renderInv(); sfx.sparkle();
-    return;
+    return runQuiz();
   }
   if (ZETTEL.includes(i)) return 'Der Wichtel kichert. „Den Zettel will ich nicht zurück. Zu spät!“';
   return null;
+}
+
+async function runQuiz() {
+  S.wFace = 'frech'; render();
+  await line('w_quiz_start');
+  for (const q of QUIZ) {
+    for (;;) {
+      await line(q.id);
+      const order = [0, 1, 2].sort(() => Math.random() - 0.5);
+      const i = await choose(order.map((o) => [q.antworten[o], o]), q.frage);
+      if (order[i] === 0) { sfx.sparkle(); S.wFace = 'lachend'; render(); await line('w_quiz_richtig'); S.wFace = 'frech'; render(); break; }
+      sfx.wrong(); S.wFace = 'lachend'; render(); await line('w_quiz_falsch'); S.wFace = 'frech'; render();
+    }
+  }
+  S.wFace = 'winkend'; render();
+  await line('w_quiz_ende');
+  give('schluessel'); S.f.schluessel = true; renderInv(); sfx.sparkle();
 }
 
 // Easter Egg: Lichterkette reparieren
@@ -680,17 +771,20 @@ async function fixLights() {
 // ================= Lösungsleiter (Tipps) =================
 const CHAINS = [
   { k: 'ficus', done: () => S.f.ficus, started: () => S.f.flasche },
-  { k: 'board', done: () => S.f.leiter, started: () => S.f.stecker },
+  { k: 'board', done: () => S.f.leiter, started: () => S.f.kabel || S.f.stecker },
   { k: 'plan', done: () => S.f.plan, started: () => S.f.karte },
-  { k: 'globus', done: () => S.f.globus, started: () => S.f.postkarte },
+  { k: 'globus', done: () => S.f.rot, started: () => S.f.postkarte || S.f.zettelWeg },
 ];
 async function hint() {
   hideMenu(); S.hintsUsed++;
   if (has('schluessel')) return wl('t_tuer');
+  if (S.f.quiz && !S.f.schluessel) return runQuiz();
   let k;
   if (S.f.schublade) k = 'finale';
   else if (CHAINS.every((c) => c.done())) k = 'pult';
   else k = (CHAINS.find((c) => c.started() && !c.done()) || CHAINS.find((c) => !c.done())).k;
+  if (k === 'globus' && S.f.zettelWeg) k = 'lampe';
+  if (k === 'board' && S.f.kabel && !S.f.passwort) k = 'pw';
   S.hint[k] = Math.min(3, S.hint[k] + 1);
   const face = S.wFace;
   await wl(`t_${k}_${S.hint[k]}`, 'zeigend');
@@ -703,6 +797,8 @@ async function goTo(scene) {
   sfx.steps();
   S.scene = scene; S.leiterSel = null;
   render(); saveGame();
+  if (scene === 'board' && !S.f.passwort && !S.f.pwInfo) { S.f.pwInfo = true; S.wFace = 'frech'; await line('w_passwort'); S.wFace = 'neutral'; }
+  if (scene === 'dunkel') { if (has('lampe_an')) { if (!S.f.lampeInfo) { S.f.lampeInfo = true; await me('Wir knipsen die Taschenlampe an und leuchten unter den Wagen.'); } } else await line('w_dunkel'); }
   if (scene === 'globus' && !S.f.globusInfo) { S.f.globusInfo = true; await me('Ein Globus zum Drehen. Wischt darüber, um ihn zu drehen.'); }
 }
 $('#btnBack').addEventListener('click', (e) => { e.stopPropagation(); if (!S.busy && !S.talking && tapOk()) goTo(SCENES[S.scene].back); });
@@ -781,7 +877,7 @@ function preload() {
   ['bg_fenster', 'bg_tuer', 'bg_regal', 'bg_pult', 'bg_stundenplan', 'bg_tuer_offen',
     'wichtel_neutral', 'wichtel_frech', 'wichtel_lachend', 'wichtel_zeigend', 'wichtel_erschrocken', 'wichtel_schluessel', 'wichtel_winkend',
     'otter_gloeckchen', 'otter_durstig', 'otter_trinkt', 'otter_ohne', 'ficus_trocken', 'ficus_frisch', 'kabel_steckt', 'schublade_offen',
-    ...Object.keys(ITEMS).filter((k) => !ITEMS[k].note)].forEach((n) => loadImg(n));
+    ...Object.keys(ITEMS).filter((k) => !ITEMS[k].note).map((k) => ITEMS[k].img || k)].forEach((n) => loadImg(n));
 }
 async function startGame(t, saved) {
   initAudio(); startMusic();
@@ -809,7 +905,7 @@ async function startGame(t, saved) {
 async function continueGame(t, d) {
   S.busy = true;
   Object.assign(S, { scene: d.scene, inv: d.inv, f: d.f || {}, hint: { ...S.hint, ...d.hint }, hintsUsed: d.hintsUsed || 0, leiter: d.leiter || S.leiter });
-  S.wFace = S.f.schublade && !S.f.schluessel ? 'schluessel' : 'neutral';
+  S.wFace = S.f.quiz && !S.f.schluessel ? 'frech' : S.f.schublade && !S.f.schluessel ? 'schluessel' : 'neutral';
   S.oFace = S.f.otter ? 'ohne' : 'gloeckchen';
   playMs = d.playMs || 0;
   render();

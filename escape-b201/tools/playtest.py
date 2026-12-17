@@ -74,6 +74,11 @@ async def main():
         await verb('papierkorb', 'take'); await use('stecker', 'smartboard')
         await pg.screenshot(path=f'{OUT}/05_tuer_board_an.png')
         await tap('.boardon'); await idle(); assert await scene() == 'board'
+        await pg.screenshot(path=f'{OUT}/06a_passwort.png')
+        for c in 'OTTA': await tap(f'[data-key="{c}"]')
+        await tap('[data-key="OK"]'); await idle()
+        for c in 'OTTER': await tap(f'[data-key="{c}"]')
+        await tap('[data-key="OK"]'); await idle()
         await pg.screenshot(path=f'{OUT}/06_board.png')
         # falsche Karte zuerst
         await tap('[data-card="3"]'); await tap('[data-rung="0"]'); await idle()
@@ -84,7 +89,9 @@ async def main():
         await tap('#btnBack'); await idle()
         # Kette Globus + Easter Egg
         await go('Right'); assert await scene() == 'regal'
-        await verb('regal_rechts', 'take'); await verb('sitzecke', 'use')
+        await verb('regal_rechts', 'take'); await verb('sitzecke', 'use'); await verb('regal_links', 'take')
+        await tap('.item[data-id="taschenlampe"]'); await tap('.item[data-id="gluehbirne"]'); await idle()
+        assert 'lampe_an' in await inv(), await inv()
         await verb('otter', 'talk')
         await tap('#scene [data-id="globus"]'); await idle(); assert await scene() == 'globus'
         await pg.wait_for_timeout(1200)
@@ -94,11 +101,22 @@ async def main():
         print('facing', await pg.evaluate('window.__globe._facing()'))
         await idle()
         await pg.screenshot(path=f'{OUT}/09_globus_lappland.png')
-        assert 'zettel_rot' in await inv(), await inv()
         await tap('#btnBack'); await idle()
+        # Roter Zettel unter dem Notebookwagen
+        await go('Left'); assert await scene() == 'tuer'
+        await verb('papierkorb', 'take')
+        await verb('notebookwagen', 'use'); assert await scene() == 'dunkel'
+        await pg.evaluate("document.querySelector('.floorhit').dispatchEvent(new PointerEvent('pointerdown', {bubbles: true, clientX: 10, clientY: 10}))")
+        await tap('.floorhit'); await idle()
+        r = await pg.evaluate("(() => { const s = document.querySelector('#stage').getBoundingClientRect(); const k = s.width / 1672; return {x: s.left + 1180 * k, y: s.top + 600 * k}; })()")
+        await pg.mouse.move(r['x'], r['y']); await pg.wait_for_timeout(300)
+        await pg.screenshot(path=f'{OUT}/09b_dunkel.png')
+        await pg.wait_for_timeout(400); await pg.mouse.click(r['x'], r['y']); await idle()
+        assert 'zettel_rot' in await inv(), await inv()
+        await tap('#btnBack'); await idle(); await go('Right')
         assert 'gloeckchen' in await inv()
         # Lichterkette
-        await go('Right'); await use('gluehbirne', 'lichterkette')
+        await go('Right'); await use('birnchen2', 'lichterkette')
         await pg.screenshot(path=f'{OUT}/10_lichter.png')
         # Pult
         await tap('#scene [data-id="pult"]'); await idle()
@@ -109,7 +127,14 @@ async def main():
         await tap('.lock .open'); await idle()
         assert await scene() == 'fenster'
         await pg.screenshot(path=f'{OUT}/12_wichtel_schluessel.png')
-        await use('gloeckchen', 'wichtel'); assert 'schluessel' in await inv()
+        await tap('.item[data-id="gloeckchen"]'); await tap('#scene [data-id="wichtel"]')
+        for q in range(3):
+            await idle()
+            if q == 0:
+                await pg.locator('#choices button[data-i="2"]').click(); await idle()   # einmal falsch
+            await pg.screenshot(path=f'{OUT}/12b_quiz.png')
+            await pg.locator('#choices button[data-i="0"]').click()
+        await idle(); assert 'schluessel' in await inv(), await inv()
         await go('Right'); await use('schluessel', 'tuer')
         await pg.wait_for_timeout(4000); await idle()
         await pg.screenshot(path=f'{OUT}/13_ende.png')
