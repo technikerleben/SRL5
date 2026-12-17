@@ -91,7 +91,7 @@ button { font-family: inherit; cursor: pointer; }
 @keyframes kbin { to { transform: scale(2.6); } }
 .kb-out { animation: kbout 9s ease-out forwards; transform-origin: 55% 58%; }
 @keyframes kbout { from { transform: scale(2.2); } to { transform: scale(1); } }
-.endcard { position: absolute; left: 0; right: 0; top: 70px; text-align: center; opacity: 0; transition: opacity 2s; }
+.endcard { position: absolute; left: 0; right: 0; top: 0; padding: 60px 0 50px; text-align: center; opacity: 0; transition: opacity 2s; background: linear-gradient(rgba(10, 8, 24, .72), rgba(10, 8, 24, .45) 70%, rgba(10, 8, 24, 0)); }
 .endcard.on { opacity: 1; }
 .endcard h1 { margin: 0; font-family: 'Berkshire Swash', serif; font-weight: 400; font-size: 118px; color: #ffe4a3; text-shadow: 0 6px 24px rgba(0, 0, 0, .8), 0 0 40px rgba(255, 190, 90, .6); }
 .endcard p { margin: 10px 0 0; font-size: 52px; color: #fff; text-shadow: 0 2px 12px #000; }
@@ -105,8 +105,8 @@ button { font-family: inherit; cursor: pointer; }
 #say.bubble { transform: none; min-width: 0; max-width: 760px; border-radius: 34px; background: #fffaf0; color: #2a1a0c; border: 4px solid #e0b264; }
 #say.bubble::before { content: ''; position: absolute; right: -40px; top: 40px; border: 18px solid transparent; border-left: 24px solid #e0b264; }
 #say.bubble::after { content: ''; position: absolute; right: -30px; top: 43px; border: 15px solid transparent; border-left: 20px solid #fffaf0; }
-#say.pos-wichtel { left: 430px; top: 40px; }
-#say.pos-otter { left: 70px; top: 120px; }
+#say.pos-wichtel { left: auto; right: 560px; top: 150px; max-width: 700px; }
+#say.pos-otter { left: auto; right: 1000px; top: 330px; max-width: 620px; }
 #say.bubble.wichtel b { color: #b3261e; }
 #say.bubble.otter b { color: #8a5a1c; }
 
@@ -142,7 +142,7 @@ button { font-family: inherit; cursor: pointer; }
 @keyframes twinkle { from { opacity: .4; transform: scale(.7); } to { opacity: 1; transform: scale(1.2); } }
 
 /* Smartboard an */
-.boardon { position: absolute; left: 275px; top: 285px; width: 405px; height: 245px; border-radius: 8px; cursor: pointer;
+.boardon { position: absolute; left: 256px; top: 244px; width: 452px; height: 278px; border-radius: 8px; cursor: pointer;
   background: radial-gradient(ellipse at 50% 45%, #5aa7e8, #1d4f8c 70%); box-shadow: 0 0 40px rgba(110, 180, 255, .6);
   display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; animation: fadein .8s; }
 .boardon span { font-size: 90px; }
@@ -162,24 +162,27 @@ button { font-family: inherit; cursor: pointer; }
 .boardmsg { position: absolute; left: 0; right: 0; bottom: 34px; text-align: center; font-size: 40px; color: #ffe4a3; }
 
 /* Nahaufnahme Pult: Zahlenschloss */
-.lock { position: absolute; left: 50%; top: 290px; transform: translateX(-50%); display: flex; gap: 26px; align-items: center; padding: 30px 40px; border-radius: 30px; background: linear-gradient(#c9a14a, #8a6a26); border: 5px solid #f3d58a; box-shadow: 0 14px 34px rgba(0, 0, 0, .55); }
+.lock { position: absolute; left: 50%; top: 190px; transform: translateX(-50%); display: flex; gap: 26px; align-items: center; padding: 30px 40px; border-radius: 30px; background: linear-gradient(#c9a14a, #8a6a26); border: 5px solid #f3d58a; box-shadow: 0 14px 34px rgba(0, 0, 0, .55); }
 .wheel { width: 150px; height: 270px; border-radius: 24px; border: 6px solid var(--c); background: linear-gradient(#fff, #e8e2d4 50%, #fff); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 10px 0; color: #2a1a0c; }
 .wheel b { font-size: 96px; line-height: 1; }
 .wheel .up, .wheel .dn { font-size: 34px; color: var(--c); padding: 4px 30px; }
 .wheel small { font-size: 22px; font-weight: 700; color: var(--c); }
 .lock .open { margin-left: 16px; padding: 26px 34px; font-size: 40px; font-weight: 700; color: #3a1d06; background: linear-gradient(#ffe08a, #e9a93b); border: 4px solid #fff1c4; border-radius: 30px; }
 
-/* Nahaufnahme Stundenplan */
-.plan { position: absolute; left: 260px; top: 135px; width: 1150px; display: flex; flex-direction: column; gap: 10px; }
-.plan .row { display: grid; grid-template-columns: 70px repeat(5, 1fr); gap: 10px; }
-.plan i { font-style: normal; display: grid; place-items: center; height: 84px; font-size: 32px; font-weight: 700; }
-.plan .head i { height: 54px; color: #2a1a0c; font-size: 34px; background: rgba(255, 250, 240, .85); border-radius: 10px; }
-.plan .head i:first-child { background: none; }
-.plan .nr { color: #2a1a0c; background: rgba(255, 250, 240, .7); border-radius: 50%; width: 60px; height: 60px; margin: auto; }
-.plan .card { background: #fffaf0; color: #2a1a0c; border: 3px solid #9ab; border-radius: 10px; box-shadow: 0 3px 6px rgba(0, 0, 0, .25); }
-.plan .gap { background: rgba(255, 255, 255, .15); border: 4px dashed #e2574c; color: #e2574c; cursor: pointer; font-size: 54px; }
-.plan .ferien { background: #dff0ff; color: #1d4f8c; border-color: #4a8fd8; animation: pop .6s; }
-.sc-plan.nobg .plan .head i, .sc-plan.nobg .plan .nr { background: rgba(255, 250, 240, .9); }
+/* Nahaufnahme Stundenplan: Karten liegen auf den gemalten Feldern */
+.sc-plan { background: linear-gradient(90deg, #5a3a22, #7a5534 50%, #5a3a22); }
+.sc-plan .bg { left: 226px !important; width: 1220px !important; height: 813px !important; object-fit: fill !important; }
+.plan { position: absolute; inset: 0; }
+.plan .pc { position: absolute; font-style: normal; display: grid; place-items: center; font-weight: 700; font-size: 27px; border-radius: 8px; }
+.plan .head { background: #2c5e8f; color: #fff; font-size: 32px; }
+.plan .nr { width: 54px; height: 54px; border-radius: 50%; background: #fffaf0; color: #2a1a0c; font-size: 28px; box-shadow: 0 2px 5px rgba(0,0,0,.4); }
+.plan .card { background: #fffaf0; color: #2a1a0c; border: 3px solid #9ab; box-shadow: 0 3px 6px rgba(0, 0, 0, .25); }
+.plan .gap { background: rgba(255, 255, 255, .25); border: 4px dashed #e2574c; color: #e2574c; cursor: pointer; font-size: 46px; box-shadow: none; }
+.plan .ferien { background: #dff0ff; color: #1d4f8c; border-color: #4a8fd8; }
+
+/* Otter-Schilder in den gemalten Rahmen */
+.sign { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px; text-align: center; font: 700 14px/1.1 'Alegreya', serif; color: #2c4a6b; pointer-events: none !important; }
+.sign i { font-style: normal; font-size: 34px; line-height: 1; }
 
 /* Nahaufnahme Globus */
 .sc-globus { background: radial-gradient(ellipse at 50% 45%, #6b4a2c, #2a1a0c 75%); }

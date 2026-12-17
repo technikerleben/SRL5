@@ -132,45 +132,45 @@ const SCENES = {
   fenster: {
     bg: 'bg_fenster', left: 'regal', right: 'tuer',
     rects: [
-      ['fenster', 0, 60, 520, 500], ['beamer', 990, 50, 190, 100], ['stundenplan', 850, 230, 230, 220],
-      ['plakate', 1175, 150, 300, 125], ['tafel', 1090, 300, 450, 230], ['lichterkette', 1090, 470, 450, 70],
-      ['pult', 540, 550, 330, 190], ['tische', 200, 745, 1300, 68],
+      ['fenster', 0, 130, 620, 470], ['beamer', 990, 15, 145, 110], ['stundenplan', 850, 300, 240, 205],
+      ['plakate', 1190, 228, 330, 115], ['tafel', 1110, 345, 480, 125], ['lichterkette', 1150, 470, 420, 110],
+      ['pult', 760, 560, 320, 150], ['tische', 580, 712, 760, 101],
     ],
     sprites: () => [
-      { hs: 'wichtel', img: ['wichtel_' + S.wFace, 'wichtel_neutral'], x: 1310, y: 318, h: 175, emoji: '🎅', cls: 'wichtel' },
-      { hs: 'ficus', img: S.f.ficus ? ['ficus_frisch', 'ficus_trocken'] : 'ficus_trocken', x: 470, y: 790, h: 250, emoji: S.f.ficus ? '🌿' : '🥀' },
-      !S.f.flasche && { hs: 'flasche', img: 'flasche_leer', x: 1010, y: 770, w: 56, emoji: '🫙' },
+      { hs: 'wichtel', img: ['wichtel_' + S.wFace, 'wichtel_neutral'], x: 1160, y: 374, h: 165, emoji: '🎅', cls: 'wichtel' },
+      { hs: 'ficus', img: S.f.ficus ? ['ficus_frisch', 'ficus_trocken'] : 'ficus_trocken', x: 708, y: 578, h: 235, emoji: S.f.ficus ? '🌿' : '🥀' },
+      !S.f.flasche && { hs: 'flasche', img: 'flasche_leer', x: 1010, y: 790, w: 34, emoji: '🫙' },
     ],
-    extra: () => S.f.lichter ? lightsHTML() : '',
+    extra: () => signsHTML() + (S.f.lichter ? lightsHTML() : ''),
   },
   tuer: {
     bg: 'bg_tuer', bgAlt: () => S.f.tuerOffen ? 'bg_tuer_offen' : null, left: 'fenster', right: 'regal',
     rects: [
-      ['tafel_rest', 0, 130, 250, 420], ['smartboard', 262, 275, 430, 265], ['notebookwagen', 695, 463, 208, 330],
-      ['tuer', 975, 206, 205, 600], ['wunschliste', 985, 342, 168, 220], ['urkunde', 1035, 130, 85, 95],
-      ['papierkorb', 70, 630, 185, 140],
+      ['tafel_rest', 0, 105, 240, 440], ['schrank', 715, 220, 100, 480], ['smartboard', 248, 237, 468, 293],
+      ['notebookwagen', 735, 405, 245, 400], ['tuer', 1040, 125, 280, 690], ['wunschliste', 1070, 270, 215, 250],
+      ['urkunde', 1120, 35, 100, 110], ['papierkorb', 40, 615, 200, 140], ['tisch_tuer', 1180, 720, 492, 93],
     ],
     sprites: () => [
-      S.f.kabel && { hs: 'smartboard', img: 'kabel_steckt', x: 520, y: 805, w: 300, emoji: '🔌' },
-      S.f.tuerOffen && { hs: 'tuer', img: ['wichtel_winkend', 'wichtel_neutral'], x: 1270, y: 800, h: 190, emoji: '🎅' },
+      S.f.kabel && { hs: 'smartboard', img: 'kabel_steckt', x: 660, y: 770, w: 380, emoji: '🔌' },
+      S.f.tuerOffen && { hs: 'tuer', img: ['wichtel_winkend', 'wichtel_neutral'], x: 1200, y: 800, h: 190, emoji: '🎅' },
     ],
     extra: () => S.f.kabel ? `<div class="boardon"><span>🪜</span><b>Lösungsleiter</b></div>` : '',
   },
   regal: {
     bg: 'bg_regal', left: 'tuer', right: 'fenster',
     rects: [
-      ['uhr', 330, 195, 80, 75], ['papierspender', 410, 235, 100, 95], ['waschbecken', 320, 340, 220, 130],
-      ['regal_links', 570, 220, 170, 230], ['tafel_hinten', 740, 225, 290, 170], ['wuerfelregal', 770, 430, 230, 100],
-      ['regal_rechts', 1030, 230, 160, 220], ['globus', 1125, 145, 100, 90], ['sitzecke', 1180, 430, 260, 150],
-      ['fenster_r', 1450, 70, 222, 390], ['tische_r', 120, 620, 900, 193],
+      ['uhr', 95, 283, 70, 80], ['papierspender', 205, 300, 95, 110], ['waschbecken', 130, 465, 160, 95],
+      ['regal_links', 390, 295, 220, 300], ['tafel_hinten', 620, 295, 360, 205], ['wuerfelregal', 632, 505, 330, 155],
+      ['regal_rechts', 995, 295, 220, 310], ['globus', 1120, 195, 100, 105], ['sitzecke', 1210, 500, 290, 200],
+      ['fenster_r', 1410, 130, 262, 400], ['tische_r', 0, 600, 780, 213],
     ],
     sprites: () => [
-      { hs: 'otter', img: ['otter_' + S.oFace, 'otter_gloeckchen'], x: 885, y: 432, h: 130, emoji: '🦦' },
+      { hs: 'otter', img: ['otter_' + S.oFace, 'otter_gloeckchen'], x: 712, y: 514, h: 118, emoji: '🦦' },
     ],
   },
   pult: {
     bg: 'bg_pult', back: 'fenster', rects: [],
-    sprites: () => [S.f.schublade && { hs: 'schublade', img: 'schublade_offen', x: 836, y: 900, w: 760, emoji: '🗄️' }],
+    sprites: () => [S.f.schublade && { hs: 'schublade', img: 'schublade_offen', x: 836, y: 600, w: 1100, emoji: '🗄️' }],
     extra: () => S.f.schublade ? '' : lockHTML(),
   },
   plan: {
@@ -216,6 +216,8 @@ const HS = {
   flasche: { name: 'Trinkflasche', look: 'Eine Trinkflasche auf dem Tisch. Leer. Die hat jemand vergessen.', take: () => pick('flasche_leer', 'flasche', 'Eine leere Trinkflasche. Kann man bestimmt brauchen.'), use: () => HS.flasche.take() },
 
   // --- Türseite ---
+  schrank: { name: 'Schrank', look: 'Ein Holzschrank. Hier wohnen Bastelsachen, die keiner mehr findet.', use: 'Abgeschlossen. Natürlich.' },
+  tisch_tuer: { name: 'Tisch', look: 'Ein Tisch mit einer schwarzen Filzmatte. Hier wird sonst gelötet und gebastelt.' },
   tafel_rest: { name: 'Tafel', look: 'Die andere Hälfte der Tafel. Hier stehen noch die Namen vom Tafeldienst.' },
   smartboard: { name: 'Smartboard',
     look: () => S.f.kabel ? 'Das Smartboard leuchtet! Darauf ist eine Leiter zu sehen.' : 'Das Smartboard ist schwarz. Wir sehen nur unser Spiegelbild. Ziemlich gut sehen wir aus. Aber das hilft nicht.',
@@ -357,11 +359,15 @@ function lightsHTML() {
   const cols = ['#ffd56b', '#ff6b6b', '#7bd3ff', '#9dff8a', '#ffb3f0'];
   let h = '<div class="lights">';
   for (let i = 0; i < 16; i++) {
-    const t = i / 15, x = 1100 + t * 430, y = 360 + Math.sin(t * Math.PI) * 120;
+    const t = i / 15, x = 1124 + t * 456, y = 372 + Math.sin(t * Math.PI) * 182 - (t > .5 ? (t - .5) * 30 : 0);
     const c = cols[i % cols.length];
     h += `<i style="left:${x}px;top:${y}px;background:${c};box-shadow:0 0 16px 5px ${c};animation-delay:${(i * 0.23) % 1.6}s"></i>`;
   }
   return h + '</div>';
+}
+function signsHTML() {
+  const sg = [[1200, 247, 78, 93, 'Ich bin still'], [1308, 237, 82, 100, 'Ich muss zur Toilette'], [1423, 232, 87, 101, 'Ich möchte trinken']];
+  return sg.map(([x, y, w, h, t]) => `<div class="sign" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><i>🦦</i>${t}</div>`).join('');
 }
 function lockHTML() {
   return `<div class="lock">${LOCK.map((w, i) => `
@@ -369,15 +375,18 @@ function lockHTML() {
       <span class="up">▲</span><b>${S.lockVals[i]}</b><span class="dn">▼</span><small>${w.farbe}</small></button>`).join('')}
     <button class="open" data-open="1">Öffnen</button></div>`;
 }
+// Gemaltes Raster in bg_stundenplan (Bild 1536×1024, auf 813 px Höhe eingepasst, links 226 px Rand)
+const PLAN_X = [412, 589, 764, 942, 1120], PLAN_Y = [106, 193, 280, 368, 455, 541, 629], PLAN_W = 157, PLAN_H = 70;
 function planHTML() {
-  let h = '<div class="plan"><div class="row head"><i></i>' + PLAN.tage.map((t) => `<i>${t}</i>`).join('') + '</div>';
+  const cell = (r, c, cls, txt, extra = '') => `<i class="pc ${cls}" ${extra} style="left:${PLAN_X[c]}px;top:${PLAN_Y[r]}px;width:${PLAN_W}px;height:${PLAN_H}px">${txt}</i>`;
+  let h = '<div class="plan">';
+  PLAN.tage.forEach((t, c) => { h += cell(0, c, 'head', t); });
   PLAN.stunden.forEach((row, r) => {
-    h += `<div class="row"><i class="nr">${r + 1}</i>`;
+    h += `<i class="pc nr" style="left:${PLAN_X[0] - 70}px;top:${PLAN_Y[r + 1] + 8}px">${r + 1}</i>`;
     row.forEach((f, c) => {
-      if (f) h += `<i class="card">${f}</i>`;
-      else h += S.f.plan ? '<i class="card ferien">FERIEN</i>' : '<i class="card gap" data-hs="luecke" data-id="luecke">?</i>';
+      if (f) h += cell(r + 1, c, 'card', f);
+      else h += S.f.plan ? cell(r + 1, c, 'card ferien', 'FERIEN') : cell(r + 1, c, 'card gap', '?', 'data-hs="luecke" data-id="luecke"');
     });
-    h += '</div>';
   });
   return h + '</div>';
 }
