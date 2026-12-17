@@ -1,6 +1,6 @@
 // Escape B201 – Der Wichtel hat den Schlüssel versteckt.
 // Point-and-Click-Abenteuer für die ganze Klasse am Smartboard. Engine nach „Der leere Baum“.
-import { NAMES, LINES, VOICED, ITEMS, LOCK, LEITER, PLAN, SPIELER_ID } from './texte.js';
+import { NAMES, LINES, VOICED, ITEMS, LOCK, LEITER, PLAN } from './texte.js';
 import { initAudio, setMusic, setSfx, setVoice, startMusic, sfx, duckMusic, loadVoice, playVoice, stopVoiceAudio } from './audio.js';
 
 // ================= Einstellungen =================
@@ -85,11 +85,11 @@ function speakTTS(text, who) {
   });
 }
 async function voice(id, text, who, cancelled) {
-  if (who === 'me') id = SPIELER_ID.get(text);
-  if (!S.voice || !id || (who !== 'me' && !VOICED.has(id))) return 'off';
+  // Spieler bleibt Lesetext; Wichtel und Otter sprechen, wenn es eine Datei gibt
+  if (!S.voice || who === 'me' || !VOICED.has(id)) return 'off';
   const buf = await Promise.race([loadVoice(id), wait(8000).then(() => null)]);
   if (cancelled() || !S.voice) return 'off';
-  if (!buf) return who === 'me' ? 'off' : speakTTS(text, who); // Spielerzeilen ohne Datei bleiben stumm
+  if (!buf) return 'off'; // ohne Datei nur Sprechblase
   return playVoice(buf);
 }
 // Sprechblase am Sprecher, wenn er im Bild ist
@@ -776,7 +776,6 @@ async function titleScreen() {
     <button class="startbtn">${saved ? 'Weiterspielen' : 'Los geht’s'}</button>
     ${saved ? '<button class="newbtn">Neu beginnen</button>' : ''}
     <div class="loading">Tippt auf Dinge, um sie anzusehen, zu nehmen oder zu benutzen.</div>`);
-  snow(true);
   preload();
   t.querySelector('.startbtn').addEventListener('click', (e) => { e.stopPropagation(); startGame(t, saved); }, { once: true });
   t.querySelector('.newbtn')?.addEventListener('click', (e) => { e.stopPropagation(); clearGame(); startGame(t, null); }, { once: true });
