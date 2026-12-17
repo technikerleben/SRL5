@@ -1,7 +1,7 @@
 // Escape B201 – Der Wichtel hat den Schlüssel versteckt.
 // Point-and-Click-Abenteuer für die ganze Klasse am Smartboard. Engine nach „Der leere Baum“.
-import { NAMES, LINES, VOICED, ITEMS, LOCK, LEITER, PLAN, QUIZ } from './texte.js?v=20261217d';
-import { initAudio, setMusic, setSfx, setVoice, startMusic, sfx, duckMusic, loadVoice, playVoice, stopVoiceAudio } from './audio.js?v=20261217d';
+import { NAMES, LINES, VOICED, ITEMS, LOCK, LEITER, PLAN, QUIZ } from './texte.js?v=20261217e';
+import { initAudio, setMusic, setSfx, setVoice, startMusic, sfx, duckMusic, loadVoice, playVoice, stopVoiceAudio } from './audio.js?v=20261217e';
 
 // ================= Einstellungen =================
 const params = new URLSearchParams(location.search);
@@ -668,7 +668,7 @@ async function globeShow(on) {
   if (on && !globeCanvas) {
     globeCanvas = document.createElement('canvas'); globeCanvas.id = 'globe';
     try {
-      const { createGlobe } = await import('./globe.js?v=20261217d');
+      const { createGlobe } = await import('./globe.js?v=20261217e');
       globe = createGlobe(globeCanvas, { texture: 'assets/img/objekte/globus_textur.jpg', onAligned: () => run(globeOpen) });
       if (DEBUG) window.__globe = globe;
     } catch (err) { console.warn('Globus nicht verfügbar', err); }
@@ -818,7 +818,6 @@ function toggleBtn(sel, key, setter) {
   });
 }
 S.music = true; S.sfx = true;
-toggleBtn('#btnMusic', 'music', setMusic);
 toggleBtn('#btnSound', 'sfx', setSfx);
 toggleBtn('#btnVoice', 'voice', setVoice);
 $('#btnFull').addEventListener('click', (e) => { e.stopPropagation(); toggleFull(); });
@@ -882,7 +881,7 @@ function preload() {
     ...Object.keys(ITEMS).filter((k) => !ITEMS[k].note).map((k) => ITEMS[k].img || k)].forEach((n) => loadImg(n));
 }
 async function startGame(t, saved) {
-  initAudio(); startMusic();
+  initAudio(); // keine Musik
   VOICED.forEach((id) => { if (!id.startsWith('t_')) loadVoice(id); }); // Tipps erst bei Bedarf laden
   if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }
   if (!DEBUG) { try { await document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }); } catch {} }

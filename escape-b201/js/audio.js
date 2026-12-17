@@ -39,6 +39,7 @@ export function initAudio() {
   noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
   const nd = noise.getChannelData(0);
   for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  loadSamples();
 }
 
 const fade = (node, v) => { if (ctx && node) node.gain.setTargetAtTime(v, ctx.currentTime, 0.05); };
@@ -176,6 +177,25 @@ export const sfx = {
 };
 
 // ---------- Sprachaufnahmen (über Web Audio, damit sie auch auf iPhones zuverlässig starten) ----------
+// Echte Geräusche (assets/audio/sfx/<name>.mp3) ersetzen die erzeugten, sobald die Datei da ist
+const SAMPLE_NAMES = ['water', 'paper', 'plug', 'boardOn', 'drawer', 'unlock', 'door', 'slurp', 'jingle', 'lid', 'steps', 'thud', 'whoosh'];
+const samples = new Map();
+function loadSamples() {
+  for (const n of SAMPLE_NAMES) {
+    fetch(`assets/audio/sfx/${n}.mp3`).then((r) => (r.ok ? r.arrayBuffer() : null))
+      .then((ab) => ab && ctx.decodeAudioData(ab)).then((b) => { if (b) samples.set(n, b); }).catch(() => {});
+  }
+}
+for (const n of SAMPLE_NAMES) {
+  const synth = sfx[n];
+  sfx[n] = (...a) => {
+    const b = samples.get(n);
+    if (!b) return synth?.(...a);
+    if (!ok()) return;
+    const src = ctx.createBufferSource(); src.buffer = b; src.connect(sfxBus); src.start();
+  };
+}
+
 const voiceBuf = new Map();
 export function loadVoice(id) {
   if (!ctx) return Promise.resolve(null);
