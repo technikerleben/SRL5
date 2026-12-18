@@ -207,3 +207,18 @@ button { font-family: inherit; cursor: pointer; }
 .floornote { position: absolute; width: 74px; height: 74px; margin: -37px; background: #e2574c; transform: rotate(18deg); box-shadow: 2px 4px 8px rgba(0,0,0,.6); pointer-events: none !important; }
 .floorhit { position: absolute; inset: 0 0 128px 0; }
 #choices h4 { margin: 4px 10px 10px; font-size: 36px; color: #fff3dc; }
+#say.top { top: 122px; }
+
+/* Smartboard: Inhalt endet über dem Sprechtext-Kasten (y < 552) */
+.board { padding: 190px 90px 261px; box-sizing: border-box; }
+.ladder { height: 352px; gap: 10px; }
+.rung { min-height: 0; font-size: 26px; }
+.rung em { font-size: 38px; }
+.cards { gap: 12px; }
+.lcard { padding: 14px 24px; font-size: 27px; }
+.board.pw { gap: 16px; padding-top: 180px; }
+.pwfield { margin-top: 0; font-size: 60px; padding: 10px 40px; }
+.keys button { height: 74px; font-size: 36px; }
+.keys { gap: 10px; }
+.board.done .ladder { height: 330px; }
+.boardmsg { bottom: auto; top: 560px; }

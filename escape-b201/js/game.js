@@ -1,7 +1,7 @@
 // Escape B201 – Der Wichtel hat den Schlüssel versteckt.
 // Point-and-Click-Abenteuer für die ganze Klasse am Smartboard. Engine nach „Der leere Baum“.
-import { NAMES, LINES, VOICED, ITEMS, LOCK, LEITER, PLAN, QUIZ } from './texte.js?v=20261218a';
-import { initAudio, setMusic, setSfx, setVoice, startMusic, sfx, duckMusic, loadVoice, playVoice, stopVoiceAudio } from './audio.js?v=20261218a';
+import { NAMES, LINES, VOICED, ITEMS, LOCK, LEITER, PLAN, QUIZ } from './texte.js?v=20261218c';
+import { initAudio, setMusic, setSfx, setVoice, startMusic, sfx, duckMusic, loadVoice, playVoice, stopVoiceAudio } from './audio.js?v=20261218c';
 
 // ================= Einstellungen =================
 const params = new URLSearchParams(location.search);
@@ -112,7 +112,8 @@ async function say(who, text, id) {
   hideMenu();
   const clean = text.replace(/\[[^\]]*\]\s*/g, '');
   clearTimeout(sayHide);
-  sayEl.className = who; // feste Position, feste Größe
+  // feste Größe; oben, wo unten das Wichtige liegt (Nahaufnahmen)
+  sayEl.className = who + (SCENES[S.scene]?.sayTop ? ' top' : '');
   sayEl.querySelector('b').textContent = NAMES[who] || '\u00a0';
   sayEl.querySelector('span').textContent = clean;
   sayEl.style.display = 'block';
@@ -190,7 +191,7 @@ const SCENES = {
     extra: () => S.f.schublade ? '' : lockHTML(),
   },
   plan: {
-    bg: 'bg_stundenplan', back: 'fenster', rects: [], sprites: () => [],
+    bg: 'bg_stundenplan', back: 'fenster', sayTop: true, rects: [], sprites: () => [],
     extra: () => planHTML(),
   },
   board: {
@@ -198,7 +199,7 @@ const SCENES = {
     extra: () => boardHTML(),
   },
   dunkel: {
-    bg: 'bg_tuer', back: 'tuer', rects: [],
+    bg: 'bg_tuer', back: 'tuer', sayTop: true, rects: [],
     sprites: () => [],
     extra: () => darkHTML(),
   },
@@ -683,7 +684,7 @@ async function globeShow(on) {
   if (on && !globeCanvas) {
     globeCanvas = document.createElement('canvas'); globeCanvas.id = 'globe';
     try {
-      const { createGlobe } = await import('./globe.js?v=20261218a');
+      const { createGlobe } = await import('./globe.js?v=20261218c');
       globe = createGlobe(globeCanvas, { texture: 'assets/img/objekte/globus_textur.jpg', onAligned: () => run(globeOpen) });
       if (DEBUG) window.__globe = globe;
     } catch (err) { console.warn('Globus nicht verfügbar', err); }
@@ -985,4 +986,5 @@ async function finale() {
   out.appendChild(again);
 }
 
+if (DEBUG) window.__dbg = { goTo, render, me, S };
 titleScreen();
