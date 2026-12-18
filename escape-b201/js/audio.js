@@ -196,6 +196,19 @@ for (const n of SAMPLE_NAMES) {
   };
 }
 
+// Tonspuren der Videos (laufen über den Geräusch-Kanal, damit der Ton-Schalter gilt)
+const clipBuf = new Map();
+export function loadClip(name) {
+  if (!ctx) return Promise.resolve(null);
+  if (!clipBuf.has(name)) clipBuf.set(name, fetch(`assets/audio/sfx/video_${name}.mp3`).then((r) => (r.ok ? r.arrayBuffer() : null)).then((ab) => ab && ctx.decodeAudioData(ab)).catch(() => null));
+  return clipBuf.get(name);
+}
+export async function playClip(name) {
+  const b = await loadClip(name);
+  if (!b || !ok()) return;
+  const src = ctx.createBufferSource(); src.buffer = b; src.connect(sfxBus); src.start();
+}
+
 const voiceBuf = new Map();
 export function loadVoice(id) {
   if (!ctx) return Promise.resolve(null);

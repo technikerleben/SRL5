@@ -1,7 +1,7 @@
 // Escape B201 – Der Wichtel hat den Schlüssel versteckt.
 // Point-and-Click-Abenteuer für die ganze Klasse am Smartboard. Engine nach „Der leere Baum“.
-import { NAMES, LINES, VOICED, ITEMS, LOCK, LEITER, PLAN, QUIZ } from './texte.js?v=20261218h';
-import { initAudio, setMusic, setSfx, setVoice, startMusic, sfx, duckMusic, loadVoice, playVoice, stopVoiceAudio } from './audio.js?v=20261218h';
+import { NAMES, LINES, VOICED, ITEMS, LOCK, LEITER, PLAN, QUIZ } from './texte.js?v=20261218i';
+import { initAudio, setMusic, setSfx, setVoice, startMusic, sfx, duckMusic, loadVoice, playVoice, stopVoiceAudio, loadClip, playClip } from './audio.js?v=20261218i';
 
 // ================= Einstellungen =================
 const params = new URLSearchParams(location.search);
@@ -686,7 +686,7 @@ async function globeShow(on) {
   if (on && !globeCanvas) {
     globeCanvas = document.createElement('canvas'); globeCanvas.id = 'globe';
     try {
-      const { createGlobe } = await import('./globe.js?v=20261218h');
+      const { createGlobe } = await import('./globe.js?v=20261218i');
       globe = createGlobe(globeCanvas, { texture: 'assets/img/objekte/globus_textur.jpg', onAligned: () => run(globeOpen) });
       if (DEBUG) window.__globe = globe;
     } catch (err) { console.warn('Globus nicht verfügbar', err); }
@@ -889,7 +889,7 @@ function playVideo(name) {
     v.setAttribute('playsinline', ''); v.src = `assets/video/${name}.mp4`;
     let started = false;
     const fail = () => { if (!started) { d.remove(); res(null); } };
-    v.addEventListener('playing', () => { started = true; });
+    v.addEventListener('playing', () => { if (!started) playClip(name); started = true; });
     v.addEventListener('ended', () => res(d));
     v.addEventListener('error', fail);
     setTimeout(fail, 9000);
@@ -921,6 +921,7 @@ function preload() {
 }
 async function startGame(t, saved) {
   initAudio(); // keine Musik
+  loadClip('intro'); loadClip('finale');
   VOICED.forEach((id) => { if (!id.startsWith('t_')) loadVoice(id); }); // Tipps erst bei Bedarf laden
   if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }
   if (!DEBUG) { const el = document.documentElement; try { await (el.requestFullscreen?.({ navigationUI: 'hide' }) ?? el.webkitRequestFullscreen?.()); } catch {} }
