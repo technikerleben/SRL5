@@ -1,7 +1,7 @@
 // Escape B201 – Der Wichtel hat den Schlüssel versteckt.
 // Point-and-Click-Abenteuer für die ganze Klasse am Smartboard. Engine nach „Der leere Baum“.
-import { NAMES, LINES, VOICED, ITEMS, LOCK, LEITER, PLAN, QUIZ } from './texte.js?v=20261218d';
-import { initAudio, setMusic, setSfx, setVoice, startMusic, sfx, duckMusic, loadVoice, playVoice, stopVoiceAudio } from './audio.js?v=20261218d';
+import { NAMES, LINES, VOICED, ITEMS, LOCK, LEITER, PLAN, QUIZ } from './texte.js?v=20261218e';
+import { initAudio, setMusic, setSfx, setVoice, startMusic, sfx, duckMusic, loadVoice, playVoice, stopVoiceAudio } from './audio.js?v=20261218e';
 
 // ================= Einstellungen =================
 const params = new URLSearchParams(location.search);
@@ -684,7 +684,7 @@ async function globeShow(on) {
   if (on && !globeCanvas) {
     globeCanvas = document.createElement('canvas'); globeCanvas.id = 'globe';
     try {
-      const { createGlobe } = await import('./globe.js?v=20261218d');
+      const { createGlobe } = await import('./globe.js?v=20261218e');
       globe = createGlobe(globeCanvas, { texture: 'assets/img/objekte/globus_textur.jpg', onAligned: () => run(globeOpen) });
       if (DEBUG) window.__globe = globe;
     } catch (err) { console.warn('Globus nicht verfügbar', err); }
