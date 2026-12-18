@@ -1,7 +1,7 @@
 // Escape B201 – Der Wichtel hat den Schlüssel versteckt.
 // Point-and-Click-Abenteuer für die ganze Klasse am Smartboard. Engine nach „Der leere Baum“.
-import { NAMES, LINES, VOICED, ITEMS, LOCK, LEITER, PLAN, QUIZ } from './texte.js?v=20261218g';
-import { initAudio, setMusic, setSfx, setVoice, startMusic, sfx, duckMusic, loadVoice, playVoice, stopVoiceAudio } from './audio.js?v=20261218g';
+import { NAMES, LINES, VOICED, ITEMS, LOCK, LEITER, PLAN, QUIZ } from './texte.js?v=20261218h';
+import { initAudio, setMusic, setSfx, setVoice, startMusic, sfx, duckMusic, loadVoice, playVoice, stopVoiceAudio } from './audio.js?v=20261218h';
 
 // ================= Einstellungen =================
 const params = new URLSearchParams(location.search);
@@ -108,8 +108,10 @@ async function voice(id, text, who, cancelled) {
   return playVoice(buf);
 }
 // Sprechblase am Sprecher, wenn er im Bild ist
+let lastSaid = null;
 async function say(who, text, id) {
   hideMenu();
+  lastSaid = [who, text, id];
   const clean = text.replace(/\[[^\]]*\]\s*/g, '');
   clearTimeout(sayHide);
   // feste Größe; oben, wo unten das Wichtige liegt (Nahaufnahmen)
@@ -684,7 +686,7 @@ async function globeShow(on) {
   if (on && !globeCanvas) {
     globeCanvas = document.createElement('canvas'); globeCanvas.id = 'globe';
     try {
-      const { createGlobe } = await import('./globe.js?v=20261218g');
+      const { createGlobe } = await import('./globe.js?v=20261218h');
       globe = createGlobe(globeCanvas, { texture: 'assets/img/objekte/globus_textur.jpg', onAligned: () => run(globeOpen) });
       if (DEBUG) window.__globe = globe;
     } catch (err) { console.warn('Globus nicht verfügbar', err); }
@@ -837,6 +839,14 @@ S.music = true; S.sfx = true;
 toggleBtn('#btnSound', 'sfx', setSfx);
 toggleBtn('#btnVoice', 'voice', setVoice);
 $('#btnFull').addEventListener('click', (e) => { e.stopPropagation(); toggleFull(); });
+// 🔁 Letzten Text noch einmal zeigen und abspielen
+$('#btnRepeat').addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (!lastSaid || S.busy || S.talking || S.scene === 'titel') return;
+  const [who, text, id] = lastSaid;
+  run(() => say(who, text, id));
+});
+
 // Zahnrad: Spiel von vorn starten (mit Ja/Nein-Abfrage)
 const confirmEl = $('#confirm');
 $('#btnGear').addEventListener('click', (e) => { e.stopPropagation(); hideMenu(); confirmEl.classList.add('on'); });
