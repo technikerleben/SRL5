@@ -1,7 +1,7 @@
 // Escape B201 – Der Wichtel hat den Schlüssel versteckt.
 // Point-and-Click-Abenteuer für die ganze Klasse am Smartboard. Engine nach „Der leere Baum“.
-import { NAMES, LINES, VOICED, ITEMS, LOCK, LEITER, PLAN, QUIZ } from './texte.js?v=20261218f';
-import { initAudio, setMusic, setSfx, setVoice, startMusic, sfx, duckMusic, loadVoice, playVoice, stopVoiceAudio } from './audio.js?v=20261218f';
+import { NAMES, LINES, VOICED, ITEMS, LOCK, LEITER, PLAN, QUIZ } from './texte.js?v=20261218g';
+import { initAudio, setMusic, setSfx, setVoice, startMusic, sfx, duckMusic, loadVoice, playVoice, stopVoiceAudio } from './audio.js?v=20261218g';
 
 // ================= Einstellungen =================
 const params = new URLSearchParams(location.search);
@@ -684,7 +684,7 @@ async function globeShow(on) {
   if (on && !globeCanvas) {
     globeCanvas = document.createElement('canvas'); globeCanvas.id = 'globe';
     try {
-      const { createGlobe } = await import('./globe.js?v=20261218f');
+      const { createGlobe } = await import('./globe.js?v=20261218g');
       globe = createGlobe(globeCanvas, { texture: 'assets/img/objekte/globus_textur.jpg', onAligned: () => run(globeOpen) });
       if (DEBUG) window.__globe = globe;
     } catch (err) { console.warn('Globus nicht verfügbar', err); }
@@ -837,6 +837,15 @@ S.music = true; S.sfx = true;
 toggleBtn('#btnSound', 'sfx', setSfx);
 toggleBtn('#btnVoice', 'voice', setVoice);
 $('#btnFull').addEventListener('click', (e) => { e.stopPropagation(); toggleFull(); });
+// Zahnrad: Spiel von vorn starten (mit Ja/Nein-Abfrage)
+const confirmEl = $('#confirm');
+$('#btnGear').addEventListener('click', (e) => { e.stopPropagation(); hideMenu(); confirmEl.classList.add('on'); });
+confirmEl.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const c = e.target.dataset.c;
+  if (c === 'ja') { S.done = true; stopVoice(); clearGame(); location.reload(); }
+  else if (c === 'nein' || e.target === confirmEl) confirmEl.classList.remove('on');
+});
 async function toggleFull() {
   const d = document, el = d.documentElement;
   try {
