@@ -10,7 +10,7 @@ body { font-family: 'Alegreya', Georgia, serif; font-weight: 500; color: #fff7e6
 button { font-family: inherit; cursor: pointer; }
 
 /* Die Bühne hat feste Maße (Bildpixel) und wird per JS skaliert. */
-#stage { position: absolute; left: 50%; top: 50%; width: 1672px; height: 941px; transform-origin: 50% 50%; transform: translate(-50%, -50%); overflow: hidden; background: #000; }
+#stage { position: fixed; left: 0; top: 0; width: 1672px; height: 941px; transform-origin: 0 0; transform: none; overflow: hidden; background: #000; }
 #scene, #layer { position: absolute; inset: 0; }
 #scene .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 #layer { pointer-events: none; z-index: 10; }

@@ -1,7 +1,7 @@
 // Escape B201 – Der Wichtel hat den Schlüssel versteckt.
 // Point-and-Click-Abenteuer für die ganze Klasse am Smartboard. Engine nach „Der leere Baum“.
-import { NAMES, LINES, VOICED, ITEMS, LOCK, LEITER, PLAN, QUIZ } from './texte.js?v=20261217e';
-import { initAudio, setMusic, setSfx, setVoice, startMusic, sfx, duckMusic, loadVoice, playVoice, stopVoiceAudio } from './audio.js?v=20261217e';
+import { NAMES, LINES, VOICED, ITEMS, LOCK, LEITER, PLAN, QUIZ } from './texte.js?v=20261218a';
+import { initAudio, setMusic, setSfx, setVoice, startMusic, sfx, duckMusic, loadVoice, playVoice, stopVoiceAudio } from './audio.js?v=20261218a';
 
 // ================= Einstellungen =================
 const params = new URLSearchParams(location.search);
@@ -51,11 +51,26 @@ const stage = $('#stage'), sceneEl = $('#scene'), layer = $('#layer');
 const sayEl = $('#say'), menuEl = $('#menu'), choicesEl = $('#choices'), labelEl = $('#label');
 const invItems = $('#invItems'), invActions = $('#invActions');
 let scale = 1;
+// Die Bühne wird links oben verankert und mit genauen Pixelwerten mittig gesetzt.
+// Gemessen wird ein unsichtbares Vollflächen-Element: Das stimmt auch im iPad-Vollbild,
+// wo innerWidth/innerHeight und 50 %-Werte manchmal noch die alte Größe melden.
+const vp = document.createElement('div');
+vp.style.cssText = 'position:fixed;inset:0;pointer-events:none;visibility:hidden';
+document.body.appendChild(vp);
 function fit() {
-  scale = Math.min(innerWidth / W, innerHeight / H);
-  stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+  const r = vp.getBoundingClientRect();
+  const vw = r.width || innerWidth, vh = r.height || innerHeight;
+  scale = Math.min(vw / W, vh / H);
+  const x = Math.round((vw - W * scale) / 2), y = Math.round((vh - H * scale) / 2);
+  stage.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
 }
-addEventListener('resize', fit); fit();
+const refit = () => { fit(); [100, 350, 800, 1500].forEach((t) => setTimeout(fit, t)); };
+addEventListener('resize', refit);
+addEventListener('orientationchange', refit);
+document.addEventListener('fullscreenchange', refit);
+document.addEventListener('webkitfullscreenchange', refit);
+window.visualViewport?.addEventListener('resize', refit);
+fit();
 function toBase(ev) {
   const r = stage.getBoundingClientRect();
   return { x: (ev.clientX - r.left) / scale, y: (ev.clientY - r.top) / scale };
@@ -668,7 +683,7 @@ async function globeShow(on) {
   if (on && !globeCanvas) {
     globeCanvas = document.createElement('canvas'); globeCanvas.id = 'globe';
     try {
-      const { createGlobe } = await import('./globe.js?v=20261217e');
+      const { createGlobe } = await import('./globe.js?v=20261218a');
       globe = createGlobe(globeCanvas, { texture: 'assets/img/objekte/globus_textur.jpg', onAligned: () => run(globeOpen) });
       if (DEBUG) window.__globe = globe;
     } catch (err) { console.warn('Globus nicht verfügbar', err); }
@@ -822,8 +837,12 @@ toggleBtn('#btnSound', 'sfx', setSfx);
 toggleBtn('#btnVoice', 'voice', setVoice);
 $('#btnFull').addEventListener('click', (e) => { e.stopPropagation(); toggleFull(); });
 async function toggleFull() {
-  try { document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen(); } catch {}
-  setTimeout(fit, 200);
+  const d = document, el = d.documentElement;
+  try {
+    if (d.fullscreenElement || d.webkitFullscreenElement) await (d.exitFullscreen?.() ?? d.webkitExitFullscreen?.());
+    else await (el.requestFullscreen?.() ?? el.webkitRequestFullscreen?.());
+  } catch {}
+  refit();
 }
 
 // ================= Schnee (three.js) =================
@@ -884,8 +903,8 @@ async function startGame(t, saved) {
   initAudio(); // keine Musik
   VOICED.forEach((id) => { if (!id.startsWith('t_')) loadVoice(id); }); // Tipps erst bei Bedarf laden
   if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }
-  if (!DEBUG) { try { await document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }); } catch {} }
-  fit();
+  if (!DEBUG) { const el = document.documentElement; try { await (el.requestFullscreen?.({ navigationUI: 'hide' }) ?? el.webkitRequestFullscreen?.()); } catch {} }
+  refit();
   t.querySelector('.startbtn').remove(); t.querySelector('.newbtn')?.remove(); t.querySelector('.loading')?.remove();
   if (saved) return continueGame(t, saved);
   t.querySelectorAll('.title, .subtitle, .tonhinweis').forEach((el) => { el.style.transition = 'opacity 1s'; el.style.opacity = 0; });
