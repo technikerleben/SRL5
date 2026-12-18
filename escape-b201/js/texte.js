@@ -49,7 +49,7 @@ export const LINES = {
   w_quiz_start: ['wichtel', '[kichert] Moment! Fast vergessen. Erst beantwortet ihr mir drei Fragen. Dann gehört der Schlüssel euch.'],
   w_quiz_1: ['wichtel', 'Frage eins: Was macht ihr auf der ersten Stufe der Lösungsleiter?'],
   w_quiz_2: ['wichtel', 'Frage zwei: Mit welcher Lesestrategie findet ihr das Wichtigste in einem Text?'],
-  w_quiz_3: ['wichtel', 'Frage drei: Wie heißen die drei Phasen beim selbstregulierten Lernen?'],
+  w_quiz_3: ['wichtel', 'Frage drei: Mit welchen Worten fangen viele Märchen an?'],
   w_quiz_richtig: ['wichtel', 'Richtig! [klatscht]'],
   w_quiz_falsch: ['wichtel', '[kichert] Nee, nee, nee. Nochmal überlegen!'],
   w_quiz_ende: ['wichtel', '[seufzt] Na gut. Alles richtig. Jetzt gehört der Schlüssel wirklich euch.'],
@@ -124,5 +124,5 @@ export const PLAN = {
 export const QUIZ = [
   { id: 'w_quiz_1', frage: 'Was macht ihr auf der ersten Stufe der Lösungsleiter?', antworten: ['Ich lese die Aufgabe noch einmal.', 'Ich frage sofort die Lehrkraft.', 'Ich rate einfach.'] },
   { id: 'w_quiz_2', frage: 'Mit welcher Lesestrategie findet ihr das Wichtigste in einem Text?', antworten: ['Schlüsselwörter finden', 'Nur die Bilder anschauen', 'Den Text ganz schnell weglegen'] },
-  { id: 'w_quiz_3', frage: 'Wie heißen die drei Phasen beim selbstregulierten Lernen?', antworten: ['Planung – Durchführung – Reflexion', 'Lesen – Schreiben – Rechnen', 'Aufstehen – Frühstücken – Losgehen'] },
+  { id: 'w_quiz_3', frage: 'Mit welchen Worten fangen viele Märchen an?', antworten: ['„Es war einmal …“', '„Achtung, fertig, los!“', '„Liebe Eltern, …“'] },
 ];
